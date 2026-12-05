@@ -23,6 +23,18 @@
 {% block tabs %}
   {{ super() }}
   {% include "partials/mh-hero.html" %}
+  <div class="mh-brandbar">
+    <span class="mh-brandbar__rule" aria-hidden="true"></span>
+    <div class="mh-brandbar__lockup">
+      <img src="{{ 'assets/sre-agent-logo.svg' | url }}" alt="" width="52" height="52">
+      <span class="mh-brandbar__sep" aria-hidden="true"></span>
+      <div class="mh-brandbar__text">
+        <span class="mh-brandbar__name">Azure SRE Agent</span>
+        <span class="mh-brandbar__tag">Your AI teammate for site reliability</span>
+      </div>
+    </div>
+    <span class="mh-brandbar__rule" aria-hidden="true"></span>
+  </div>
 {% endblock %}
 
 {% block content %}
