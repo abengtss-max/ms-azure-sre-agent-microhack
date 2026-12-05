@@ -1,0 +1,142 @@
+{#-
+  Azure SRE Agent MicroHack: Home page template (redesign proposal).
+  Used by docs/index.md through `template: home.html`. index.md holds the text
+  as front matter; this template lays it out.
+  - The hero sits under the navigation tabs, full width (partials/mh-hero.html).
+  - The challenge cards are built from each challenge page's own front matter
+    (mh_challenge, mh_act, mh_card, mh_time, mh_mode), so they never go stale.
+  - journey.js turns the cards and the hero button into "Done", "Up next" and
+    "Continue: Challenge N" from the progress that progress.js stores.
+  - Anything written in the body of index.md is rendered after the sections.
+-#}
+{% extends "main.html" %}
+
+{% macro icon(name) -%}
+  <span class="mh-i" aria-hidden="true">{% include ".icons/mh/" ~ name ~ ".svg" ignore missing %}</span>
+{%- endmacro %}
+
+{% macro head(eyebrow, title, lead, action=none) -%}
+  <div class="mh-section__head"><div><span class="mh-eyebrow">{{ eyebrow }}</span><h2>{{ title }}</h2>{% if lead %}<p>{{ lead }}</p>{% endif %}</div>
+  {%- if action %}<a class="mh-btn mh-btn--outline" href="{{ action.link | url }}">{{ action.text }} {{ icon("arrow-right") }}</a>{% endif %}</div>
+{%- endmacro %}
+
+{% block tabs %}
+  {{ super() }}
+  {% include "partials/mh-hero.html" %}
+{% endblock %}
+
+{% block content %}
+  {%- set m = page.meta -%}
+
+  {#- 1. How the day works -#}
+  {%- if m.mh_stages %}
+  <section class="mh-section" id="how">
+    {{ head("How the day works", m.mh_stages_title, m.mh_stages_lead) }}
+    <ol class="mh-flow">
+      {%- for s in m.mh_stages %}
+      <li>
+        <div class="mh-flow__top"><span class="mh-iconbox">{{ icon(s.icon) }}</span><span class="mh-flow__n">Stage {{ loop.index }}</span></div>
+        <h3>{{ s.title }}</h3><p>{{ s.text }}</p>
+        {%- if s.chip %}<span class="mh-chip">{{ icon(s.chip_icon | default("clock")) }}{{ s.chip }}</span>{% endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+
+  {#- 2. Before you start -#}
+  {%- if m.mh_needs %}
+  <section class="mh-section" id="before-you-start">
+    {{ head("Before you start", m.mh_needs_title, m.mh_needs_lead) }}
+    <div class="mh-needs">
+      <div class="mh-card"><h3>{{ icon("clipboard-check") }} You need</h3>
+        <ul class="mh-checklist">
+          {%- for n in m.mh_needs %}
+          <li>{{ n.text }}<small>{{ n.note }}{% if n.link %} <a href="{{ n.link | url }}">{{ n.link_text }}</a>{% endif %}</small></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="mh-card"><h3>{{ icon("info") }} Good to know</h3>
+        <ul class="mh-facts-list">
+          {%- for g in m.mh_good_to_know | default([]) %}
+          <li>{{ icon(g.icon) }}<span><b>{{ g.lead }}</b> {{ g.text }}{% if g.link %} <a href="{{ g.link | url }}">{{ g.link_text }}</a>{% endif %}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
+  {#- 3. The challenges, from the challenge pages' front matter -#}
+  {%- set challenges = [] -%}
+  {%- set extras = [] -%}
+  {%- set finish = [] -%}
+  {%- for p in nav.pages if p.meta -%}
+    {%- if p.meta.mh_challenge is defined -%}
+      {%- if p.meta.mh_challenge | string in ["1", "2", "3", "4", "5", "6"] -%}{%- set _ = challenges.append(p) -%}
+      {%- else -%}{%- set _ = extras.append(p) -%}{%- endif -%}
+    {%- elif p.meta.mh_step is defined and p.meta.mh_step == "finish" -%}{%- set _ = finish.append(p) -%}
+    {%- endif -%}
+  {%- endfor %}
+  <section class="mh-section" id="challenges">
+    {{ head("The challenges", m.mh_cards_title | default("Your shift: six challenges"), m.mh_cards_lead, m.mh_cards_action) }}
+    <div class="mh-ccards">
+      {%- for p in challenges | sort(attribute="meta.mh_challenge") %}
+      {%- set c = p.meta %}
+      {%- set auto = (c.mh_mode | default("Review")).startswith("Autonomous") %}
+      <a class="mh-ccard{{ ' mh-ccard--auto' if auto }}" href="{{ p.url | url }}" data-challenge="{{ c.mh_challenge }}">
+        <div class="mh-ccard__top"><span class="mh-ccard__num">{{ c.mh_challenge }}</span><span class="mh-ccard__status"></span></div>
+        <h3>{{ p.title }}</h3>
+        <p>{{ c.mh_card }}</p>
+        <div class="mh-ccard__meta">
+          <span class="mh-chip {{ 'mh-chip--auto' if auto else 'mh-chip--review' }}">{{ icon("sparkles" if auto else "user-check") }}{{ "Autonomous" if auto else "Review" }}</span>
+          {%- if c.mh_time %}<span class="mh-chip">{{ icon("clock") }}{{ c.mh_time }}</span>{% endif %}
+        </div>
+      </a>
+      {%- endfor %}
+    </div>
+    <div class="mh-ccards mh-ccards--extras">
+      {%- for p in extras | sort(attribute="meta.mh_challenge") %}
+      <a class="mh-ccard mh-ccard--extra" href="{{ p.url | url }}" data-challenge="{{ p.meta.mh_challenge }}">
+        <div class="mh-ccard__top"><span class="mh-ccard__num">{{ p.meta.mh_challenge }}</span><span class="mh-ccard__act">Optional extra</span></div>
+        <h3>{{ p.title }}</h3><p>{{ p.meta.mh_card }}</p>
+        <div class="mh-ccard__meta"><span class="mh-chip mh-chip--optional">{{ icon("sparkles") }}If you finish early</span></div>
+      </a>
+      {%- endfor %}
+      {%- for p in finish %}
+      <a class="mh-ccard" href="{{ p.url | url }}">
+        <div class="mh-ccard__top"><span class="mh-iconbox mh-iconbox--warn">{{ icon("power-off") }}</span><span class="mh-ccard__act">Wrap up</span></div>
+        <h3>{{ p.title }}</h3><p>{{ p.meta.mh_card }}</p>
+        <div class="mh-ccard__meta"><span class="mh-chip mh-chip--warn">{{ icon("flag") }}Last step for everyone</span></div>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  {#- 4. The three moves -#}
+  {%- if m.mh_moves %}
+  <section class="mh-section" id="every-challenge">
+    {{ head("Every challenge", m.mh_moves_title, m.mh_moves_lead) }}
+    <div class="mh-loop">
+      {%- for v in m.mh_moves %}
+      <div class="mh-card"><span class="mh-iconbox{{ (' mh-iconbox--' ~ v.tone) if v.tone }}">{{ icon(v.icon) }}</span><div><h3>{{ loop.index }} · {{ v.title }}</h3><p>{{ v.text | safe }}</p></div></div>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {#- 5. Help -#}
+  {%- if m.mh_help %}
+  <section class="mh-section" id="help">
+    {{ head("Help", m.mh_help_title, none) }}
+    <div class="mh-gcards">
+      {%- for h in m.mh_help %}
+      <a class="mh-gcard" href="{{ h.link | url }}"><span class="mh-iconbox{{ (' mh-iconbox--' ~ h.tone) if h.tone }}">{{ icon(h.icon) }}</span><span class="mh-gcard__body"><b>{{ h.title }}</b><span class="mh-gcard__desc">{{ h.text }}</span></span></a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {#- The hero holds the page's h1, so the theme's content partial is not used here. -#}
+  {{ page.content }}
+{% endblock %}

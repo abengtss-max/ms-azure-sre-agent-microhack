@@ -1,0 +1,30 @@
+{#-
+  Page header for the Get ready pages, Finish and the Help pages. Holds the page's h1.
+  Front matter (mh_phead):
+    eyebrow, title (default: page title), lead, art_path (picture under docs/), art_alt, art_w, art_h,
+    plain (true: no picture), chips: [{text, icon, kind}], search (true: show the search box).
+    A page without art_path gets the plain header.
+-#}
+{%- set p = page.meta.mh_phead -%}
+{%- macro icon(name) -%}<span class="mh-i" aria-hidden="true">{% include ".icons/mh/" ~ name ~ ".svg" ignore missing %}</span>{%- endmacro -%}
+<header class="mh-phead{{ ' mh-phead--plain' if p.plain or not p.art_path }}">
+  <div>
+    <span class="mh-eyebrow">{{ p.eyebrow }}</span>
+    <h1>{{ p.title | default(page.title) }}</h1>
+    {%- if p.lead %}<p class="mh-lead"{% if p.lead_when_complete %} data-mh-when-complete{% endif %}>{{ p.lead }}</p>{% endif %}
+    {%- if p.chips %}
+    <div class="mh-chips">
+      {%- for c in p.chips %}<span class="mh-chip{{ (' mh-chip--' ~ c.kind) if c.kind }}">{{ icon(c.icon | default("info")) }}{% if c.summary_text %}<span data-mh-summary-text>{{ c.text }}</span>{% else %}{{ c.text }}{% endif %}</span>{% endfor %}
+    </div>
+    {%- endif %}
+    {%- if p.search %}
+    <div class="mh-filter" style="margin:1rem 0 0"><label class="mh-filter__search" for="__search">{{ icon("search") }}Search guides and troubleshooting<kbd style="margin-left:auto">/</kbd></label></div>
+    {%- endif %}
+  </div>
+  {%- if p.art_path and not p.plain %}
+  <div class="mh-phead__art"><a class="mh-phead__link" href="{{ p.art_path | url }}" data-mh-enlarge title="Select the picture to enlarge it"><img src="{{ p.art_path | url }}" alt="{{ p.art_alt | default('') }}" width="{{ p.art_w | default(1280) }}" height="{{ p.art_h | default(853) }}" loading="lazy"></a></div>
+  {%- endif %}
+  {%- if p.summary %}
+  <div class="mh-summary" data-mh-summary><div class="mh-ring" style="--p:0"><div><b data-mh-summary-count>0/6</b><small>challenges</small></div></div></div>
+  {%- endif %}
+</header>

@@ -1,0 +1,27 @@
+{
+  "name": "MicroHack attendee tools",
+  "image": "docker.io/library/node:24-bookworm@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623",
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {},
+    "ghcr.io/devcontainers/features/powershell:1": {},
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
+      "version": "1.35.9",
+      "minikube": "none"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "remoteUser": "node",
+  "remoteEnv": {
+    "AZURE_EXTENSION_USE_DYNAMIC_INSTALL": "yes_without_prompt",
+    "AZURE_EXTENSION_RUN_AFTER_DYNAMIC_INSTALL": "true"
+  },
+  "postCreateCommand": "npm --prefix app ci && (az extension add --name application-insights --yes --only-show-errors; az extension add --name log-analytics --yes --only-show-errors; az extension add --name amg --yes --only-show-errors; true)",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.powershell"],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "pwsh"
+      }
+    }
+  }
+}

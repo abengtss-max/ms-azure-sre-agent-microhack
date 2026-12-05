@@ -1,0 +1,27 @@
+{#- Home hero. Text comes from docs/index.md front matter (mh_hero_*), with defaults. -#}
+{%- set m = page.meta if page and page.meta else {} -%}
+<section class="mh-hero" aria-labelledby="mh-hero-title">
+  <div class="mh-hero__inner md-grid">
+    <div class="mh-hero__copy">
+      <span class="mh-hero__eyebrow"><span class="mh-dot"></span>{{ config.site_name }}</span>
+      <h1 id="mh-hero-title">{{ m.mh_hero_title | default("Keep an airline flying with your") }} <span class="mh-grad">{{ m.mh_hero_highlight | default("AI reliability teammate") }}</span></h1>
+      <p class="mh-hero__lead">{{ m.mh_hero_lead | default("") }}</p>
+      <ul class="mh-hero__facts">
+        {%- for f in m.mh_hero_facts | default([]) %}
+        <li><span class="mh-i">{% include ".icons/mh/" ~ f.icon ~ ".svg" ignore missing %}</span>{{ f.text }}</li>
+        {%- endfor %}
+      </ul>
+      <div class="mh-hero__actions">
+        <a class="mh-btn mh-btn--light" href="{{ (m.mh_hero_start | default('getting-started/environment/')) | url }}" data-mh-cta data-mh-finish="{{ 'challenges/finish/' | url }}">Start with setup <span class="mh-i">{% include ".icons/mh/arrow-right.svg" %}</span></a>
+        <a class="mh-btn mh-btn--ghost" href="#how">How the day works</a>
+      </div>
+      <div class="mh-hero__resume" data-mh-resume hidden>
+        <div class="mh-meter"><i style="width:0"></i></div><span data-mh-resume-text></span>
+      </div>
+    </div>
+    <div class="mh-hero__art{{ ' mh-hero__art--photo' if m.mh_hero_image }}">
+    {% if m.mh_hero_image %}<a class="mh-hero__link" href="{{ m.mh_hero_image | url }}" data-mh-enlarge title="Select the picture to enlarge it"><img src="{{ m.mh_hero_image | url }}" alt="{{ m.mh_hero_alt | default('') }}" width="{{ m.mh_hero_w | default(1280) }}" height="{{ m.mh_hero_h | default(853) }}" fetchpriority="high"></a>{% endif %}
+    </div>
+  </div>
+  <svg class="mh-hero__wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,44 C220,78 420,8 720,26 C1010,44 1210,70 1440,22 L1440,72 L0,72 Z"/></svg>
+</section>

@@ -1,0 +1,49 @@
+{#-
+  Journey rail: where am I, what is done, what is next.
+  Rendered on every page whose front matter has `mh_step`
+  (setup | meet-aetherion | meet-agent | 1..6 | A | B | finish).
+  The server marks only the current step. journey.js adds done/next from progress.
+-#}
+{%- set cur = page.meta.mh_step | string -%}
+{%- set ready = [
+  ("setup", "Set up", "getting-started/environment/"),
+  ("meet-aetherion", "Meet Aetherion", "getting-started/overview/"),
+  ("meet-agent", "Meet the agent", "getting-started/sre-agent-fundamentals/")] -%}
+{%- set chals = [
+  ("1", "Onboard", "challenges/01-onboard-and-baseline/"),
+  ("2", "Investigate", "challenges/02-detect-and-investigate/"),
+  ("3", "Recover", "challenges/03-controlled-recovery/"),
+  ("4", "Autonomous", "challenges/04-autonomous-recovery/"),
+  ("5", "Major incident", "challenges/05-major-incident/"),
+  ("6", "Briefing", "challenges/06-leadership-briefing/")] -%}
+{%- macro step(key, label, href, dot) -%}
+  <li class="mh-journey__step{{ ' is-current' if key == cur }}" data-step="{{ key }}">
+    <a href="{{ href | url }}" title="{{ label }}"{{ ' aria-current="step"' if key == cur }}>
+      <span class="mh-journey__dot">{{ dot }}</span><span>{{ label }}</span>
+    </a>
+  </li>
+{%- endmacro -%}
+<nav class="mh-journey" aria-label="Your MicroHack progress" data-current="{{ cur }}">
+  <ol class="mh-journey__groups">
+    <li class="mh-journey__group"><span class="mh-journey__label">Get ready</span>
+      <ol class="mh-journey__steps">
+        {%- for k, label, href in ready %}{{ step(k, label, href, loop.index) }}{% endfor %}
+      </ol>
+    </li>
+    <li class="mh-journey__group"><span class="mh-journey__label">Challenges · <span data-mh-done-count>0 of 6 done</span></span>
+      <ol class="mh-journey__steps">
+        {%- for k, label, href in chals %}{{ step(k, label, href, k) }}{% endfor %}
+      </ol>
+    </li>
+    <li class="mh-journey__group"><span class="mh-journey__label">Wrap up</span>
+      <ol class="mh-journey__steps">
+        {%- set flag %}<span class="mh-i">{% include ".icons/mh/flag.svg" %}</span>{% endset %}
+        {{ step("finish", "Finish", "challenges/finish/", flag) }}
+      </ol>
+    </li>
+  </ol>
+  <div class="mh-journey__summary">
+    {%- if cur in ["1", "2", "3", "4", "5", "6"] %}Challenge {{ cur }} of 6{% elif cur in ["A", "B"] %}Optional extra {{ cur }}{% elif cur == "finish" %}Finish{% else %}Get ready{% endif %}
+    <div class="mh-meter"><i style="width:0"></i></div><span data-mh-done-count>0 of 6 done</span>
+  </div>
+</nav>

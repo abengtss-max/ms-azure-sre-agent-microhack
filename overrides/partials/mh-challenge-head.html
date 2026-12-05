@@ -1,0 +1,37 @@
+{#-
+  Challenge header, built from front matter. Holds the page's h1.
+    mh_challenge: 2 | A | B        mh_act: "Act II · Human-guided"   (optional)
+    mh_story, mh_goal, mh_time (optional), mh_mode (Review | Autonomous), mh_mode_note,
+    mh_access, mh_eyebrow_note (extras), mh_tags: [{text, icon, kind}]
+    mh_story_image (path under docs/), mh_story_alt (the picture's alt text, speech bubbles included)
+-#}
+{%- set m = page.meta -%}
+{%- set n = m.mh_challenge | string -%}
+{%- set is_extra = n in ["A", "B"] -%}
+{%- set auto = (m.mh_mode | default("Review")).startswith("Autonomous") -%}
+{%- macro icon(name) -%}<span class="mh-i" aria-hidden="true">{% include ".icons/mh/" ~ name ~ ".svg" ignore missing %}</span>{%- endmacro -%}
+<header class="mh-chead{{ ' mh-chead--auto' if auto }}{{ ' mh-chead--story' if m.mh_story_image }}" data-mh-challenge="{{ n }}"
+        data-mh-shiftlog="{{ 'help/shift-log/' | url }}" data-mh-troubleshooting="{{ 'reference/troubleshooting/' | url }}">
+  <div class="mh-chead__eyebrow">
+    {%- if is_extra %}<b>Optional extra</b>{% if m.mh_eyebrow_note %}<span>·</span><span>{{ m.mh_eyebrow_note }}</span>{% endif %}
+    {%- else %}<b>Challenge {{ n }} of 6</b>{% endif -%}
+  </div>
+  <h1>{{ page.title }}</h1>
+  <div class="mh-chead__text">
+    <p class="mh-chead__story">{{ m.mh_story }}</p>
+    <div class="mh-goal">{{ icon("target") }}<div><strong>Your goal:</strong><p>{{ m.mh_goal }}</p></div></div>
+  </div>
+  <div class="mh-chips">
+    {%- if is_extra %}<span class="mh-chip mh-chip--optional">{{ icon("sparkles") }}Optional</span>{% endif %}
+    {%- if m.mh_time %}<span class="mh-chip">{{ icon("clock") }}{{ m.mh_time }}</span>{% endif %}
+    <span class="mh-chip {{ 'mh-chip--auto' if auto else 'mh-chip--review' }}">{{ icon("sparkles" if auto else "user-check") }}Agent mode: {{ m.mh_mode | default("Review") }}{{ (" " ~ m.mh_mode_note) if m.mh_mode_note }}</span>
+    {%- if m.mh_access %}<span class="mh-chip">{{ icon("key") }}Agent access: {{ m.mh_access }}</span>{% endif %}
+    {%- for t in m.mh_tags | default([]) %}<span class="mh-chip{{ (' mh-chip--' ~ t.kind) if t.kind }}">{{ icon(t.icon | default("info")) }}{{ t.text }}</span>{% endfor %}
+  </div>
+  {%- if m.mh_story_image %}
+  <figure class="mh-story-fig">
+    <a class="mh-story" href="{{ m.mh_story_image | url }}" data-mh-enlarge><img src="{{ m.mh_story_image | url }}" alt="{{ m.mh_story_alt }}" width="1280" height="853" loading="eager"></a>
+    <figcaption class="mh-story-hint">Select the picture to enlarge it.</figcaption>
+  </figure>
+  {%- endif %}
+</header>
