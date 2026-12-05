@@ -1,0 +1,340 @@
+/* ==========================================================================
+   Aetherion AirOps — Microsoft / Azure branded theme for Material for MkDocs.
+   Follows Fluent guidance: neutral surfaces, Azure Blue (#0078D4) as the single
+   brand accent, semantic status colors used sparingly.
+   ========================================================================== */
+
+:root {
+  /* Microsoft / Azure brand palette (Fluent). Neutral surfaces, Azure Blue accent. */
+  --aet-bg:        #1b1a19;
+  --aet-surface:   #242322;
+  --aet-elevated:  #2d2c2b;
+  --aet-border:    rgba(255, 255, 255, 0.09);
+  --aet-azure:     #0078d4;
+  --aet-azure-dk:  #005a9e;
+  --aet-healthy:   #54b054;
+  --aet-warning:   #f7a845;
+  --aet-critical:  #e4626f;
+  --aet-info:      #50b0ff;
+  --aet-text:      #f3f2f1;
+  --aet-muted:     #c8c6c4;
+
+  /* Brand the Material "custom" primary/accent slots with Azure Blue. */
+  --md-primary-fg-color:        var(--aet-azure);
+  --md-primary-fg-color--light: #2b94e8;
+  --md-primary-fg-color--dark:  var(--aet-azure-dk);
+  --md-accent-fg-color:         #2b88d8;
+}
+
+/* ---- Dark scheme (default) tuned to the Ops Center ----------------------- */
+/* The scheme variables (--md-default-bg-color and so on) now come from microhack.css. */
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs {
+  background: var(--aet-elevated);
+  border-bottom: 1px solid var(--aet-border);
+}
+
+[data-md-color-scheme="slate"] .md-nav__item .md-nav__link--active {
+  color: var(--aet-info);
+}
+
+/* ---- Light scheme (default) — classic Microsoft docs on white ------------ */
+[data-md-color-scheme="default"] {
+  --aet-border:               rgba(0, 0, 0, 0.10);
+}
+
+[data-md-color-scheme="default"] .md-nav__item .md-nav__link--active {
+  color: var(--aet-azure);
+}
+
+/* ---- Interactive progress (segmented) + complete button ----------------- */
+.aet-steps-wrap {
+  margin: 1rem 0 1.4rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--aet-border);
+  border-radius: 8px;
+  background: var(--aet-surface);
+}
+[data-md-color-scheme="default"] .aet-steps-wrap { background: var(--mh-surface); }
+.aet-steps-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: .55rem;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.aet-steps-label { text-transform: uppercase; letter-spacing: .5px; color: var(--md-default-fg-color--light); }
+.aet-steps-count { color: var(--aet-azure); font-variant-numeric: tabular-nums; }
+.aet-steps { display: flex; gap: .4rem; }
+.aet-step {
+  flex: 1 1 0;
+  height: 1.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: .72rem;
+  font-weight: 800;
+  background: rgba(0, 120, 212, .10);
+  color: var(--md-default-fg-color--light);
+  border: 1px solid transparent;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+.aet-step.is-current {
+  background: rgba(0, 120, 212, .18);
+  color: var(--aet-azure);
+  border-color: var(--aet-azure);
+}
+.aet-step.is-done {
+  background: #107c10;
+  color: #fff;
+  border-color: #107c10;
+}
+.aet-progress-reset {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: .72rem;
+  color: var(--md-default-fg-color--light);
+  text-decoration: underline;
+}
+.aet-progress-reset:hover { color: var(--aet-azure); }
+.aet-steps-done {
+  margin-top: .7rem;
+  padding: .5rem .75rem;
+  border-radius: 6px;
+  background: rgba(84, 176, 84, .14);
+  color: var(--aet-healthy);
+  font-weight: 800;
+  font-size: .82rem;
+  text-align: center;
+}
+.aet-steps-wrap.is-complete { border-color: var(--aet-healthy); }
+@media (prefers-reduced-motion: reduce) {
+  .aet-step, .aet-progress-fill, .aet-complete-btn { transition: none !important; }
+}
+
+/* ---- Unmissable 100% completion celebration ----------------------------- */
+.aet-celebrate {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .45);
+  animation: aet-fade .2s ease;
+}
+.aet-celebrate-card {
+  position: relative;
+  z-index: 2;
+  width: 380px;
+  max-width: 92vw;
+  text-align: center;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--aet-border);
+  border-top: 4px solid var(--aet-healthy);
+  border-radius: 12px;
+  padding: 1.6rem 1.4rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+  animation: aet-pop .3s cubic-bezier(.2, .9, .3, 1.2);
+}
+.aet-celebrate-emoji { font-size: 3rem; line-height: 1; }
+.aet-celebrate-title { margin-top: .4rem; font-weight: 800; font-size: 1.15rem; }
+.aet-celebrate-sub { margin-top: .3rem; font-size: .85rem; color: var(--md-default-fg-color--light); }
+.aet-celebrate-close {
+  margin-top: 1.1rem;
+  padding: .5rem 1.1rem;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--aet-azure);
+  color: #fff;
+  font-weight: 700;
+  font-size: .8rem;
+}
+.aet-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.aet-confetti span {
+  position: absolute;
+  top: -14px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  animation: aet-fall 2.8s linear forwards;
+}
+@keyframes aet-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aet-pop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes aet-fall { to { transform: translateY(106vh) rotate(720deg); opacity: .9; } }
+@media (prefers-reduced-motion: reduce) {
+  .aet-confetti { display: none; }
+  .aet-celebrate, .aet-celebrate-card { animation: none; }
+}
+
+.aet-complete { margin: .2rem 0 1rem; }
+.aet-complete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem 1rem;
+  border: 2px solid var(--aet-azure);
+  border-radius: 8px;
+  background: var(--aet-azure);
+  color: #fff;
+  font-weight: 800;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, filter .15s;
+}
+.aet-complete-btn:hover { filter: brightness(1.06); }
+.aet-complete-btn.is-done {
+  background: #107c10;
+  border-color: #107c10;
+  color: #fff;
+}
+.aet-complete-btn[aria-disabled="true"] {
+  background: transparent;
+  color: var(--md-default-fg-color--light);
+  border-color: var(--md-default-fg-color--lighter);
+  cursor: not-allowed;
+}
+.aet-complete-btn[aria-disabled="true"]:hover { filter: none; }
+.aet-complete-hint {
+  margin-top: .4rem;
+  font-size: .78rem;
+  color: var(--md-default-fg-color--light);
+}
+.aet-complete-hint[hidden] { display: none; }
+.aet-complete-btn .aet-check { font-size: 1rem; line-height: 1; }
+
+/* Definition shown when an abbreviation has keyboard focus. */
+.aet-abbr-tip {
+  position: absolute;
+  z-index: 10;
+  max-width: 18rem;
+  padding: .35rem .6rem;
+  border-radius: 4px;
+  background: #323130;
+  color: #fff;
+  font-size: .75rem;
+  line-height: 1.35;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+.md-typeset abbr[tabindex]:focus-visible { outline: 2px solid var(--aet-azure); outline-offset: 2px; }
+
+/* Small labels that were below 4.5:1 contrast. */
+[data-md-color-scheme="slate"] .aet-hero .aet-eyebrow,
+[data-md-color-scheme="slate"] .aet-steps-count { color: #50b0ff; }
+[data-md-color-scheme="default"] .aet-hero .aet-eyebrow,
+[data-md-color-scheme="default"] .aet-steps-count { color: #005a9e; }
+
+/* ---- Side-nav: completed challenge turns bold green with a check --------- */
+.md-nav__link.aet-nav-done {
+  color: var(--aet-healthy) !important;
+  font-weight: 700;
+}
+.md-nav__link.aet-nav-done::before { content: none; }
+
+/* ---- Soft-locked challenges (azure lock icon) --------------------------- */
+:root {
+  --aet-lock-svg: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0,0,24,24'%3E%3Cpath%20d='M12,17A2,2,0,0,0,14,15A2,2,0,0,0,12,13A2,2,0,0,0,10,15A2,2,0,0,0,12,17M18,8A2,2,0,0,1,20,10V20A2,2,0,0,1,18,22H6A2,2,0,0,1,4,20V10A2,2,0,0,1,6,8H7V6A5,5,0,0,1,12,1A5,5,0,0,1,17,6V8H18M12,3A3,3,0,0,0,9,6V8H15V6A3,3,0,0,0,12,3Z'/%3E%3C/svg%3E");
+}
+.md-nav__link.aet-nav-locked { opacity: .72; }
+.md-nav__link.aet-nav-locked::before {
+  content: "";
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  margin-right: .4rem;
+  vertical-align: -.15em;
+  background-color: var(--aet-azure);
+  -webkit-mask: var(--aet-lock-svg) center / contain no-repeat;
+          mask: var(--aet-lock-svg) center / contain no-repeat;
+}
+
+/* ---- Cookie / storage consent (issue #62) -------------------------------- */
+.aet-consent {
+  position: fixed;
+  z-index: 100;
+  overflow-y: auto;
+  border: 1px solid var(--aet-border);
+  background: var(--md-default-bg-color);
+  font-size: .8rem;
+}
+.aet-consent-title {
+  margin: 0 0 .4rem;
+  font-size: .95rem;
+  font-weight: 700;
+}
+.aet-consent-desc { margin: 0 0 .6rem; }
+.aet-consent-cats {
+  margin: 0 0 .6rem;
+  border-top: 1px solid var(--aet-border);
+  padding-top: .6rem;
+}
+.aet-consent-cat + .aet-consent-cat { margin-top: .7rem; }
+.aet-consent-cat p { margin: .25rem 0 0 1.6rem; }
+.aet-consent-cat label { display: flex; align-items: center; gap: .5rem; }
+.aet-consent-keys { font-size: .72rem; opacity: .8; }
+.aet-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+.aet-consent-btn {
+  padding: .4rem .9rem;
+  border: 1px solid var(--aet-border);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .78rem;
+  cursor: pointer;
+}
+.aet-consent-btn:hover { border-color: var(--aet-azure); }
+.aet-consent-btn:focus-visible { outline: 2px solid var(--aet-azure); outline-offset: 2px; }
+.aet-consent-accept {
+  border-color: var(--aet-azure);
+  background: var(--aet-azure);
+  color: #fff;
+  font-weight: 600;
+}
+.aet-consent-link {
+  border-color: transparent;
+  text-decoration: underline;
+}
+@media (max-width: 40rem) {
+  .aet-consent-actions .aet-consent-btn { flex: 1 1 auto; }
+}
+
+/* Cast portraits on the Meet Aetherion page. */
+.md-typeset img.cast-portrait {
+  display: block;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 0.6rem;
+  border: 2px solid var(--aet-border);
+}
+
+.md-typeset .cast-cards > ul > li {
+  text-align: center;
+}
+
+.md-typeset .cast-cards > ul > li hr {
+  margin: 0.5rem 0 0.6rem;
+}
+
+/* ---- Done box: checklist, check command and the mark-complete button ----- */
+.md-typeset .admonition.success .aet-complete { margin: .8rem 0 .2rem; }
+
+/* ---- Finish and Privacy reset control ------------------------------------ */
+.md-typeset button.aet-progress-reset { margin: .4rem 0 1rem; }
