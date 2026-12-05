@@ -81,16 +81,17 @@ theme:
     - content.code.annotate
     - content.tooltips
 
+# The ?v= value is a cache-buster: GitHub Pages lets browsers keep a file for 10 minutes. Change it whenever a stylesheet or script changes.
 extra_css:
-  - stylesheets/extra.css
-  - stylesheets/microhack.css
+  - stylesheets/extra.css?v=20261205a
+  - stylesheets/microhack.css?v=20261205a
 
 extra_javascript:
-  - javascripts/consent.js
-  - javascripts/progress.js
-  - javascripts/a11y.js
-  - javascripts/journey.js
-  - javascripts/enlarge.js
+  - javascripts/consent.js?v=20261205a
+  - javascripts/progress.js?v=20261205a
+  - javascripts/a11y.js?v=20261205a
+  - javascripts/journey.js?v=20261205a
+  - javascripts/enlarge.js?v=20261205a
 
 markdown_extensions:
   - abbr
