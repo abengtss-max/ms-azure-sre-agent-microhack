@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1038,7 +1038,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1054,7 +1054,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -1698,6 +1698,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up the Sev1 response plan
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1714,6 +1732,38 @@
   
 
       </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#turn-it-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn the plan Off
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -2265,6 +2315,25 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#turn-it-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn the plan Off
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -2298,12 +2367,22 @@
 </ol>
 <p><a href="../../assets/howto/sev1-plan-response-plan-form-with.png"><img alt="The response plan form with Sev1 and your alert name" loading="lazy" src="../../assets/howto/sev1-plan-response-plan-form-with.png" /></a></p>
 <p><strong>It worked if</strong> exactly one plan exists, it’s On and every setting matches the table.</p>
+<h2 id="turn-it-off">Turn the plan Off<a class="headerlink" href="#turn-it-off" title="Permanent link">&para;</a></h2>
+<p>You do this in Challenge 6, before the command. At the end of the lab, check it is still Off.</p>
+<ol>
+<li>Go to <a href="https://sre.azure.com/">sre.azure.com</a> and open your agent. Then open <strong>Incidents</strong> → <strong>Triggers &amp; response plans</strong>.</li>
+<li>Select your Sev1 plan, then set <strong>Status</strong> to <strong>Off</strong>.</li>
+<li>Select <strong>Refresh</strong>. Check the plan shows Off.</li>
+</ol>
 <details class="question">
 <summary>If something looks wrong</summary>
 <ul>
-<li>The wizard closed: check the plan list before trying again, so you don’t create a second plan.</li>
+<li>The wizard closed: check the plan list before trying again, so you don’t create a second plan. After you select Create, select Refresh above the list. You should see one plan, On.</li>
+<li>Your first click on Create did nothing: select Refresh first. Then click again only if there is still no plan.</li>
 <li>Lost your alert name: run <code>(Get-Content .\scripts\.env.aetherion.json -Raw | ConvertFrom-Json).incidentAlertName</code>.</li>
-<li><strong>Incidents preview</strong> shows alerts you don’t recognize: older lab runs in the same subscription can leave alerts that start the agent. Tell your facilitator before you save.</li>
+<li>The Incidents preview shows an alert from today, a few minutes after Challenge 4 started: that is yours. The baggage fault fires it. This is expected, so continue. Tell your facilitator only if you see alerts from other days.</li>
+<li>An orange agent usage reminder (<abbr title="Azure Agent Unit. How Azure SRE Agent usage is measured and billed.">AAU</abbr>) appears when you untick the cooldown. That is expected in this lab.</li>
+<li>Right after you connect Azure Monitor, the page can say you do not have permission to view incidents. It goes away after about 8 minutes. Wait, then select <strong>Refresh</strong>.</li>
 <li>PagerDuty is preselected and asks for an access key: choose Azure Monitor instead.</li>
 <li>Saving can take about 90 seconds. If the empty-state button isn’t visible, scroll down.</li>
 </ul>
@@ -2384,7 +2463,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2415,15 +2494,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

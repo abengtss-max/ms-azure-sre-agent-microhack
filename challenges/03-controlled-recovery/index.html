@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1155,7 +1155,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1171,7 +1171,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -2476,7 +2476,7 @@
   </li>
       </ol>
     </li>
-    <li class="mh-journey__group"><span class="mh-journey__label">Wrap up</span>
+    <li class="mh-journey__group"><span class="mh-journey__label">Last step</span>
       <ol class="mh-journey__steps">
         <li class="mh-journey__step" data-step="finish">
     <a href="../finish/" title="Finish">
@@ -2561,7 +2561,7 @@
   <path d="m2 21 9.6-9.6" />
   <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" />
   <circle cx="15.5" cy="7.5" r="5.5" />
-</svg></span>Agent access: broader than Reader</span><span class="mh-chip"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
+</svg></span>Agent access: reads Azure, can change the cluster</span><span class="mh-chip"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
 <svg
   class="lucide lucide-user-check"
   xmlns="http://www.w3.org/2000/svg"
@@ -2580,7 +2580,7 @@
 </svg></span>You approve the change</span>
   </div>
   <figure class="mh-story-fig">
-    <a class="mh-story" href="../../assets/storyboard/img-challenge-3.webp" data-mh-enlarge><img src="../../assets/storyboard/img-challenge-3.webp" alt="Elena, Sam and Aria in the Global Operations Center. The Check-in / Booking tile and the check-in queue are red; every other service is green. Speech bubbles: “Fix check-in, but do it safely.” “Aria will undo the change that slowed check-in, but only after I approve.” “Good. Then show me that check-in is fast again.”" width="1280" height="853" loading="eager"></a>
+    <a class="mh-story" href="../../assets/storyboard/img-challenge-3.webp" data-mh-enlarge><img src="../../assets/storyboard/img-challenge-3.webp" alt="Elena, Sam and Aria in the Global Operations Center. The Booking / Check-in tile and the check-in queue are red; every other service is green. Speech bubbles: “Fix check-in, but do it safely.” “Aria will undo the change that slowed check-in, but only after I approve.” “Good. Then show me that check-in is fast again.”" width="1280" height="853" loading="eager"></a>
     <figcaption class="mh-story-hint">Select the picture to enlarge it.</figcaption>
   </figure>
 </header>
@@ -2612,16 +2612,17 @@
 <li>
 <p>When the approval card appears, check the command and the target. Then select <strong>Approve action</strong>. <a class="mh-guide" href="../../help/approve-action/">Guide: Approve an action</a></p>
 </li>
-<li>Check the Operations Center shows Booking &amp; Check-in green, then compare booking latency with your baseline. <a class="mh-guide" href="../../help/live-report/#reload-it">Guide: Reload your live report</a></li>
+<li>Reload the Operations Center page (F5), then check it shows Booking &amp; Check-in green.</li>
+<li>Reload your live report and look at the <abbr title="The time that 95 of every 100 requests beat.">p95</abbr> chart under <strong>Time trends</strong>: the line drops right after the fix. The table covers the last 15 to 30 minutes, so it can stay high for a while. Compare booking latency with your baseline. <a class="mh-guide" href="../../help/live-report/#reload-it">Guide: Reload your live report</a></li>
 </ol>
 </div>
 <div class="mh-stage mh-stage--check">
-<h2 id="check">Check your work<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
+<h2 id="check">Check your work <span id="check-your-work"></span><a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <div class="mh-done">
 <h3 id="youre-done-when">You're done when<a class="headerlink" href="#youre-done-when" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> the booking setting matches the repository</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> booking latency is under 400 ms, near your baseline</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> booking latency is under 400 ms, near your baseline (check the <abbr title="The time that 95 of every 100 requests beat.">p95</abbr> chart, not only the table)</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> you approved the change on the card</li>
 </ul>
 <div class="language-powershell highlight"><span class="filename">Then run the check · PowerShell 7</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="n">check-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">3</span>
@@ -2630,7 +2631,7 @@
 <div class="mh-done__actions"></div>
 <p class="mh-keep"><strong>Keep for later:</strong> the approval time, the command and the measured recovery, in your shift log.</p>
 </div>
-<p><a class="mh-nextcard" href="../04-autonomous-recovery/"><small>Next</small><b>Challenge 4 · Autonomous recovery and Sev1 plan</b><span>Let the agent fix a fault alone, then prepare for the big one.</span></a></p>
+<p><a class="mh-nextcard" href="../04-autonomous-recovery/"><small>Next</small><b>Challenge 4 · Autonomous recovery and Sev1 plan</b><span>Let the agent fix a fault alone, then prepare for the major incident in Challenge 5.</span></a></p>
 </div>
 <div class="mh-stage mh-stage--stuck">
 <h2 id="stuck">If you're stuck<a class="headerlink" href="#stuck" title="Permanent link">&para;</a></h2>
@@ -2649,7 +2650,8 @@
 <li>You lost the Challenge 2 chat: use <strong>Search chats and pages</strong> and open your original investigation.</li>
 <li>No approval card: ask the agent to apply the plan.</li>
 <li>Access denied: read the error and ask your facilitator. Keep access narrow.</li>
-<li>Latency still looks high: the 30-minute window includes the fault. Check a window that starts after the fix.</li>
+<li>Latency still looks high: the table's 15 to 30 minute window includes the fault. Look at the <abbr title="The time that 95 of every 100 requests beat.">p95</abbr> chart under <strong>Time trends</strong>, or check a window that starts after the fix.</li>
+<li>The agent ends with a question such as "What incident or alert ID should I attach this to?": you don't need to answer.</li>
 </ul>
 </details>
 <p class="mh-muted" style="font-size:.7rem;margin-top:.8rem">Still stuck? See <a href="../../reference/troubleshooting/">Troubleshooting</a> or ask your facilitator.</p>
@@ -2717,7 +2719,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2748,15 +2750,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

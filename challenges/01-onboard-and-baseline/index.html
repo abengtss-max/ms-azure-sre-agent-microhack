@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1194,7 +1194,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1210,7 +1210,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -2554,7 +2554,7 @@
   </li>
       </ol>
     </li>
-    <li class="mh-journey__group"><span class="mh-journey__label">Wrap up</span>
+    <li class="mh-journey__group"><span class="mh-journey__label">Last step</span>
       <ol class="mh-journey__steps">
         <li class="mh-journey__step" data-step="finish">
     <a href="../finish/" title="Finish">
@@ -2587,7 +2587,7 @@
   <div class="mh-chead__eyebrow"><b>Challenge 1 of 6</b></div>
   <h1>Onboard and baseline</h1>
   <div class="mh-chead__text">
-    <p class="mh-chead__story">Your first shift starts quiet. You and Aria use it to learn what healthy looks like. Nothing is broken yet: you create the agent, connect it to your app's code, logs and resource group, and record today's normal numbers, so you can spot what changes in later challenges.</p>
+    <p class="mh-chead__story">Your first shift starts quiet. You and Aria use it to learn what healthy looks like. Nothing is broken yet. You create the agent, connect it to your app, and write down today's normal numbers. Later you compare against them.</p>
     <div class="mh-goal"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
 <svg
   class="lucide lucide-target"
@@ -2639,7 +2639,7 @@
   <path d="m2 21 9.6-9.6" />
   <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" />
   <circle cx="15.5" cy="7.5" r="5.5" />
-</svg></span>Agent access: broader than Reader</span><span class="mh-chip"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
+</svg></span>Agent access: reads Azure, can change the cluster</span><span class="mh-chip"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
 <svg
   class="lucide lucide-circle-check"
   xmlns="http://www.w3.org/2000/svg"
@@ -2673,12 +2673,12 @@
 <h3 id="part-a-create-and-connect-your-agent"><span class="mh-part__tag">Part A</span> Create and connect your agent<a class="headerlink" href="#part-a-create-and-connect-your-agent" title="Permanent link">&para;</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Keep access narrow</p>
-<p>Create a GitHub token for your app copy first: the GitHub sign-in asks for all your repositories. Connect only that copy and <code>rg-aetherion</code>. Cancel any <strong>Grant permissions</strong> card. <a class="mh-guide" href="../../help/connect-agent/#use-a-token">Guide: Use a token</a></p>
+<p>Create a GitHub token for your app copy first: the GitHub sign-in asks for all your repositories. Connect only that copy and <code>rg-aetherion</code>. When you open the agent, a <strong>Team onboarding</strong> chat can start by itself. If it shows <strong>Grant permissions</strong> cards, select <strong>Cancel</strong>. <a class="mh-guide" href="../../help/connect-agent/#use-a-token">Guide: Use a token</a></p>
 </div>
 <ol>
 <li>Open <a href="https://sre.azure.com/">sre.azure.com</a> with the account that owns your subscription and select <strong>Create agent</strong>. Pick your subscription and <code>rg-aetherion</code>. <a class="mh-guide" href="../../help/create-agent/">Guide: Create agent</a></li>
-<li>Keep <strong>OpenAI (1x) · Preferred</strong> as the model provider, because it's covered by the EU Data Boundary and keeps your agent's data in the EU, and leave Agent mode on <strong>Review</strong>.</li>
-<li>After deployment, select <strong>Set up your agent</strong>, then <strong>Full setup</strong>.</li>
+<li>Keep the model provider <strong>OpenAI (1x) · Preferred</strong>: it keeps your data in the EU. Leave Agent mode on <strong>Review</strong>.</li>
+<li>After deployment, the agent opens on its setup page. Select <strong>Full setup</strong>.</li>
 <li>Connect your app copy with the token (<strong><abbr title="Personal access token. A GitHub credential. Keep it out of chat.">PAT</abbr></strong>), the <code>aetherion-law</code> workspace and <strong>Reader</strong> on <code>rg-aetherion</code>. <a class="mh-guide" href="../../help/connect-agent/">Guide: Connect your agent</a></li>
 </ol>
 </div>
@@ -2686,7 +2686,7 @@
 <h3 id="part-b-baseline-and-live-report"><span class="mh-part__tag">Part B</span> Baseline and live report<a class="headerlink" href="#part-b-baseline-and-live-report" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
-<p>Start a new chat and paste the baseline prompt. Copy the time and values into your <a href="../../help/shift-log/">shift log</a>.</p>
+<p>Start a new chat and paste the baseline prompt. Copy the time and values into your <a href="../../help/shift-log/">shift log</a>. Chats rename themselves, so also write the chat's new name in your shift log.</p>
 <div class="language-text mh-prompt highlight"><span class="filename">Baseline prompt · paste into a new chat</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Generate a healthy baseline for the aetherion namespace: services, ready
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>replicas, PostgreSQL, Redis and API dependencies, booking and Flight Ops
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>latency, and signals to watch. Cite the data, time window and UTC timestamp.
@@ -2704,7 +2704,7 @@
 </code></pre></div>
 </li>
 <li>
-<p>Open the saved report, select <strong>Reload</strong> and check two values against Application Insights. <a class="mh-guide" href="../../help/verify-yourself/#a-value-in-application-insights">Guide: Check a value</a></p>
+<p>Open the saved report, select <strong>Reload</strong> (the round arrow at the top right) and check two values against Application Insights. <a class="mh-guide" href="../../help/verify-yourself/#a-value-in-application-insights">Guide: Check a value</a></p>
 </li>
 </ol>
 </div>
@@ -2723,7 +2723,7 @@
 </div>
 </div>
 <div class="mh-stage mh-stage--check">
-<h2 id="check">Check your work<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
+<h2 id="check">Check your work <span id="check-your-work"></span><a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <div class="mh-done">
 <h3 id="youre-done-when">You're done when<a class="headerlink" href="#youre-done-when" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
@@ -2825,7 +2825,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2856,15 +2856,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

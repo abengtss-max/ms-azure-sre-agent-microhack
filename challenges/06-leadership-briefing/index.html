@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1155,7 +1155,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1171,7 +1171,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -2476,7 +2476,7 @@
   </li>
       </ol>
     </li>
-    <li class="mh-journey__group"><span class="mh-journey__label">Wrap up</span>
+    <li class="mh-journey__group"><span class="mh-journey__label">Last step</span>
       <ol class="mh-journey__steps">
         <li class="mh-journey__step" data-step="finish">
     <a href="../finish/" title="Finish">
@@ -2509,7 +2509,7 @@
   <div class="mh-chead__eyebrow"><b>Challenge 6 of 6</b></div>
   <h1>Leadership briefing</h1>
   <div class="mh-chead__text">
-    <p class="mh-chead__story">Boarding resumes, but green tiles don't close the incident. You brief Elena and leadership. Nothing is broken now. In your Sev1 thread, the agent turns the evidence it gathered into a six-slide deck for leaders and a technical RCA (root-cause analysis) for engineers, and you check both.</p>
+    <p class="mh-chead__story">Boarding resumes, but green tiles don't close the incident. You brief Elena and leadership. Nothing is broken now. In your Sev1 thread, the agent makes a six-slide deck for leaders and a root-cause report (RCA) for engineers. You check both.</p>
     <div class="mh-goal"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
 <svg
   class="lucide lucide-target"
@@ -2561,7 +2561,7 @@
   <path d="m2 21 9.6-9.6" />
   <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" />
   <circle cx="15.5" cy="7.5" r="5.5" />
-</svg></span>Agent access: broader than Reader</span>
+</svg></span>Agent access: reads Azure, can change the cluster</span>
   </div>
   <figure class="mh-story-fig">
     <a class="mh-story" href="../../assets/storyboard/img-challenge-8.webp" data-mh-enlarge><img src="../../assets/storyboard/img-challenge-8.webp" alt="Sam briefs Elena and airline leadership on the resolved major incident as boarding resumes. Speech bubbles: “Impact, root cause, recovery, and what we’ll do differently.” “Clear enough for the board. Well flown.”" width="1280" height="853" loading="eager"></a>
@@ -2571,6 +2571,10 @@
     <div class="mh-stage mh-stage--start">
 <h2 id="start">Start<a class="headerlink" href="#start" title="Permanent link">&para;</a></h2>
 <p>Start this challenge after Challenge 5 has passed. By then the agent's autonomous work is finished and every service is fixed.</p>
+<div class="admonition warning">
+<p class="admonition-title">First turn your Sev1 plan Off</p>
+<p>The command changes the passenger load. This can cause a few failed requests. Then your Sev1 alert fires again, and your plan starts a second investigation on its own. Turn the plan Off before you run the command. <a class="mh-guide" href="../../help/sev1-plan/#turn-it-off">Guide: Turn the Sev1 plan Off</a></p>
+</div>
 <div class="language-powershell highlight"><span class="filename">PowerShell 7 · in the lab folder</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="nb">start-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">6</span>
 </code></pre></div>
 <p>It adds no fault and brings the passenger load back to normal. Continue when every tile in the Operations Center is green.</p>
@@ -2578,11 +2582,11 @@
 <div class="mh-stage mh-stage--do">
 <h2 id="steps">Do <span id="prompt"></span><a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Switch <strong>Agent mode</strong> back to <strong>Review</strong>, so the agent asks you before it changes anything while it writes the files. <a class="mh-guide" href="../../help/agent-mode/">Guide: Switch agent mode</a></li>
+<li>Switch <strong>Agent mode</strong> back to <strong>Review</strong>, so the agent asks you before it changes anything while it writes the files. Agent mode covers chats only: your response plan has its own setting, which is why it must stay Off. <a class="mh-guide" href="../../help/agent-mode/">Guide: Switch agent mode</a></li>
 <li>Reload your live report. Add the current values to your <a href="../../help/shift-log/">shift log</a>. <a class="mh-guide" href="../../help/live-report/#reload-it">Guide: Reload your live report</a></li>
 <li>
-<p>Open your Challenge 5 thread: <strong>Incidents</strong>, your alert, then <strong>Full page</strong>.</p>
-<div class="admonition warning">
+<p>Open your Challenge 5 thread: <strong>Incidents</strong>, your alert, then <strong>Full page</strong>. Pick the row from the day of Challenge 5.</p>
+<div class="admonition info">
 <p class="admonition-title">Stay in the Sev1 thread</p>
 <p>A new chat doesn't hold the evidence the agent gathered.</p>
 </div>
@@ -2625,13 +2629,13 @@
 </code></pre></div>
 </li>
 <li>
-<p>Download both files and open the deck. Check it against the <a href="../../help/leadership-deck/">leadership deck checklist</a>. <a class="mh-guide" href="../../help/download-file/">Guide: Download a file from chat</a></p>
+<p>Download both files and open the deck. Check it against the <a href="../../help/leadership-deck/">leadership deck checklist</a>. The files can contain your sign-in name and Azure IDs, so keep them inside the lab. <a class="mh-guide" href="../../help/download-file/">Guide: Download a file from chat</a></p>
 </li>
 <li>Check the <abbr title="Root cause analysis. What happened, why, and what will change.">RCA</abbr> holds the technical detail and the deck holds none.</li>
 </ol>
 </div>
 <div class="mh-stage mh-stage--check">
-<h2 id="check">Check your work<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
+<h2 id="check">Check your work <span id="check-your-work"></span><a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <div class="mh-done">
 <h3 id="youre-done-when">You're done when<a class="headerlink" href="#youre-done-when" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
@@ -2647,7 +2651,7 @@
 <p class="mh-keep"><strong>Keep for later:</strong> the deck, the RCA and your report link, in your shift log.</p>
 </div>
 <p>Finished early? Do the <a href="../extra-a-ground-the-agent/">extras</a> before <a href="../finish/">Finish</a>: it asks you to remove what they need.</p>
-<p><a class="mh-nextcard" href="../finish/"><small>Next</small><b>Finish and switch off</b><span>Switch off what can still act, then tell us how it went.</span></a></p>
+<p><a class="mh-nextcard" href="../finish/"><small>Next</small><b>Finish and switch off</b><span>Switch off what can still act, then tell us how it went. Do the extras first if you want them.</span></a></p>
 </div>
 <div class="mh-stage mh-stage--stuck">
 <h2 id="stuck">If you're stuck<a class="headerlink" href="#stuck" title="Permanent link">&para;</a></h2>
@@ -2662,6 +2666,7 @@
 <summary>Something isn't working</summary>
 <ul>
 <li>Agent mode still says Autonomous: wait for it to show Review. <a class="mh-guide" href="../../help/agent-mode/">Guide: Switch agent mode</a></li>
+<li>A second <strong>[Sev1]</strong> thread appeared: your plan was still On when the load changed. Leave that thread, turn the plan Off, and keep working in your Challenge 5 thread.</li>
 <li>The agent says it has no evidence: you left your Sev1 thread. Go back to it.</li>
 <li>The download link fails: reopen the chat, retry once, then ask for a fresh file. <a class="mh-guide" href="../../help/download-file/">Guide: Download a file from chat</a></li>
 </ul>
@@ -2741,7 +2746,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2772,15 +2777,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

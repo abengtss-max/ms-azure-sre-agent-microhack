@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1038,7 +1038,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1054,7 +1054,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -2392,7 +2392,7 @@
 <li>Go to <a href="https://sre.azure.com/">sre.azure.com</a> and open your agent.</li>
 <li>In the left menu, select <strong>Live reports</strong>.</li>
 <li>Select the <strong>Aetherion Operations Baseline</strong> card.</li>
-<li>Select <strong>Reload</strong> and wait until the panels refresh.</li>
+<li>Select <strong>Reload</strong>, the round arrow at the top right, and wait until the panels refresh. The report body may call it <strong>Refresh data</strong>.</li>
 <li>Check the time window and when the data was retrieved.</li>
 <li>Compare the values you need with the baseline in your <a href="../shift-log/">shift log</a>. For Challenge 1, compare two values with <a href="../verify-yourself/#a-value-in-application-insights">Application Insights</a> for the same time window.</li>
 </ol>
@@ -2401,7 +2401,10 @@
 <details class="question">
 <summary>If something looks wrong</summary>
 <ul>
+<li>Every cell says <strong>Missing</strong> in red for about 10 seconds while the report loads: wait.</li>
 <li>Panels are empty or stale: check the subscription, resource group and time window, then select <strong>Reload</strong>.</li>
+<li>A table still shows the slow period after a fix: it covers the last 15 to 30 minutes. Look at the <abbr title="The time that 95 of every 100 requests beat.">p95</abbr> chart under <strong>Time trends</strong>: the line drops right after the fix.</li>
+<li>A service row looks healthy during an outage: failures can show under another service, such as Gateway.</li>
 <li>A chart looks fresh but a table shows older values: check the <strong>Latest request</strong> column, then reload again.</li>
 <li>Failures show as 0.000%: select <strong>Edit in chat</strong> and ask to show small rates as &lt;0.001%.</li>
 <li>You want to change the report: select <strong>Edit in chat</strong> and describe the change.</li>
@@ -2484,7 +2487,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2515,15 +2518,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

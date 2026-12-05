@@ -70,6 +70,7 @@
 [data-md-color-scheme="default"] {
   --mh-bg: #EDF0F4;
   --mh-focus: 0 0 0 .1rem var(--mh-bg), 0 0 0 .2rem #0067B8;   /* defined per scheme: it needs --mh-bg */
+  --mh-focus-inset: inset 0 0 0 .15rem #0067B8;                  /* for boxes that clip an outer ring */
   --mh-bg-soft: #E7EBF0;
   --mh-surface: #F7F8FA;
   --mh-surface-2: #EEF1F5;
@@ -123,6 +124,7 @@
   --md-hue: 222;
   --mh-bg: #0C111D;
   --mh-focus: 0 0 0 .1rem var(--mh-bg), 0 0 0 .2rem #4BA3FF;
+  --mh-focus-inset: inset 0 0 0 .15rem #4BA3FF;
   --mh-bg-soft: #0F1524;
   --mh-surface: #111827;
   --mh-surface-2: #162033;
@@ -174,6 +176,9 @@
 body { background: var(--mh-bg); }
 .md-grid { max-width: 72rem; }                         /* 1440px: wider reading canvas */
 :focus-visible { outline: none; box-shadow: var(--mh-focus); border-radius: .2rem; }
+/* Chrome and Edge make a scrolling box a Tab stop. Its parent clips an outer ring, so the ring is drawn inside. */
+.md-typeset .tabbed-labels:focus-visible, .md-typeset pre > code:focus-visible, .md-typeset .highlight code:focus-visible,
+.md-typeset__scrollwrap:focus-visible, .mh-journey:focus-visible { box-shadow: var(--mh-focus-inset); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 /* 3. Header and tabs -------------------------------------------------- */
@@ -216,6 +221,7 @@ body { background: var(--mh-bg); }
   font-size: .56rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
   color: var(--mh-text-muted) !important; background: none !important; box-shadow: none !important; padding-top: 1rem;
 }
+.md-nav__item--section > .md-nav__link:focus-visible { box-shadow: var(--mh-focus-inset) !important; }
 .md-nav__link .mh-nav-num {
   display: inline-grid; place-items: center; width: 1.05rem; height: 1.05rem; margin-right: .45rem; flex: none;
   border-radius: .3rem; font-size: .55rem; font-weight: 800; background: var(--mh-surface-3); color: var(--mh-text-muted);
@@ -225,6 +231,27 @@ body { background: var(--mh-bg); }
 .md-nav__link.mh-nav-done .mh-nav-num::after { content: ""; width: .62rem; height: .62rem; background: currentColor; -webkit-mask: var(--mh-i-check) center / contain no-repeat; mask: var(--mh-i-check) center / contain no-repeat; }
 .md-nav--secondary .md-nav__title { font-size: .56rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; box-shadow: none; background: none; }
 .md-nav--secondary .md-nav__link { padding: .22rem .55rem; }
+
+/* Keyboard: a closed menu or a closed search panel must not take focus. Below 1220 px (Material's drawer
+   breakpoint) the menu slides off-screen and Material keeps its links focusable. They are hidden once the
+   slide-out ends and shown at once when opened. Inside the open menu, a panel that is not open (including the
+   "On this page" panel) and every item under an open panel are hidden the same way. */
+@media screen and (max-width: 76.234375em) {
+  /* Home hides the side menu on wide screens (hide: navigation). Below this width the menu is the only way
+     to navigate, so the drawer must still show. */
+  .md-sidebar--primary[hidden] { display: block !important; }
+  .md-sidebar--primary { visibility: hidden; transition: transform .25s cubic-bezier(.4, 0, .2, 1), box-shadow .25s, visibility 0s linear .25s; }
+  [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary { visibility: visible; transition-delay: 0s; }
+  .md-nav--primary .md-nav__toggle:is([id^="__nav"], #__toc):not(:checked) ~ .md-nav { visibility: hidden; transition: transform .25s cubic-bezier(.8, 0, .6, 1), opacity 125ms 50ms, visibility 0s linear .25s; }
+  .md-nav--primary .md-nav__toggle:is([id^="__nav"], #__toc):checked ~ .md-nav__link { visibility: hidden; }
+  .md-nav--primary .md-nav__list:has(> .md-nav__item > .md-nav__toggle:is([id^="__nav"], #__toc):checked) > .md-nav__item:not(:has(> .md-nav__toggle:is([id^="__nav"], #__toc):checked)) { visibility: hidden; }
+  .md-nav--primary:has(> .md-nav__list > .md-nav__item > .md-nav__toggle:is([id^="__nav"], #__toc):checked) > :is(.md-nav__title, .md-nav__source),
+  .md-nav--primary .md-nav:has(> .md-nav__list > .md-nav__item > .md-nav__toggle:is([id^="__nav"], #__toc):checked) > :is(.md-nav__title, .md-nav__source) { visibility: hidden; }
+  /* Menu links fill the width of a clipping panel, so their ring is drawn inside. */
+  .md-sidebar--primary .md-nav__link:focus-visible, .md-sidebar--primary .md-nav__title:focus-visible { box-shadow: var(--mh-focus-inset); }
+}
+.md-search__input:focus-visible { box-shadow: var(--mh-focus-inset); }
+[data-md-toggle="search"]:not(:checked) ~ .md-header .md-search__output { visibility: hidden; transition: opacity .4s, visibility 0s linear .4s; }
 
 /* 5. Typeset ---------------------------------------------------------- */
 .md-typeset { font-size: .8rem; line-height: 1.65; color: var(--mh-text); }
@@ -406,6 +433,9 @@ body { background: var(--mh-bg); }
 .mh-chip--warn { color: var(--mh-warning); background: var(--mh-warning-bg); border-color: var(--mh-warning-border); }
 .mh-chip--next { color: #FFFFFF; background: var(--mh-azure); border-color: var(--mh-azure); }
 .mh-chip--optional { color: var(--mh-auto); background: transparent; border-style: dashed; border-color: var(--mh-auto-border); }
+/* The Finish status line is a sentence, so it wraps inside the card instead of running past it. */
+.mh-chip:has([data-mh-summary-text]) { max-width: 100%; white-space: normal; align-items: flex-start; border-radius: .9rem; padding-block: .25rem; }
+.mh-chip:has([data-mh-summary-text]) .mh-i { flex: none; margin-top: .1rem; }
 
 .mh-btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; font-weight: 700; font-size: .78rem; line-height: 1.2; padding: .7rem 1.15rem; border-radius: .55rem; text-decoration: none !important; border: 1px solid transparent; cursor: pointer; transition: background .15s var(--mh-ease), border-color .15s, transform .15s; }
 .mh-btn .mh-i { width: 1rem; height: 1rem; }

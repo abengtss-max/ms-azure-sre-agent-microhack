@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1143,7 +1143,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1159,7 +1159,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -2458,7 +2458,7 @@
   </li>
       </ol>
     </li>
-    <li class="mh-journey__group"><span class="mh-journey__label">Wrap up</span>
+    <li class="mh-journey__group"><span class="mh-journey__label">Last step</span>
       <ol class="mh-journey__steps">
         <li class="mh-journey__step" data-step="finish">
     <a href="../../challenges/finish/" title="Finish">
@@ -2506,7 +2506,7 @@
   <path d="m16 11 2 2 4-4" />
   <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
   <circle cx="9" cy="7" r="4" />
-</svg></span>You start read-only and earn autonomy</span>
+</svg></span>You start read-only and give it more freedom step by step</span>
     </div>
   </div>
 </header>
@@ -2530,7 +2530,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Permissions (Azure <abbr title="Role-based access control. Azure roles decide what an identity may do.">RBAC</abbr>)</td>
+<td>Permissions (Azure roles)</td>
 <td>Reader</td>
 <td>The level you pick; the agent’s real access is wider (see below)</td>
 </tr>
@@ -2541,9 +2541,9 @@
 </tr>
 </tbody>
 </table>
-<p>You start read-only and earn autonomy.</p>
+<p>You start read-only. You give it more freedom step by step.</p>
 <h2 id="what-it-can-access-in-this-lab">What it can access in this lab<a class="headerlink" href="#what-it-can-access-in-this-lab" title="Permanent link">&para;</a></h2>
-<p>“Reader” is the name of the permission level you choose. The agent’s real access is wider, so judge autonomy by this list, not by the name:</p>
+<p>Reader is only the name of the starting level. In this lab the agent can also change things inside the cluster, so judge its freedom by this list, not by the name:</p>
 <table>
 <thead>
 <tr>
@@ -2554,7 +2554,7 @@
 <tbody>
 <tr>
 <td><code>rg-aetherion</code></td>
-<td>Read everything. Monitoring Contributor lets it change alert rules and monitoring settings. Its Kubernetes credential is cluster-admin on this cluster, so treat it as able to change anything in the cluster.</td>
+<td>Read everything. Monitoring Contributor lets it change alert rules and monitoring settings. It has full rights inside the cluster, so treat it as able to change anything there.</td>
 </tr>
 <tr>
 <td>Your API Management instance</td>
@@ -2570,7 +2570,7 @@
 </tr>
 </tbody>
 </table>
-<p>In Review mode the agent asks before supported Azure changes. The real guardrails are what you approve and the limits you set, not the role names.</p>
+<p>In Review mode the agent asks before supported Azure changes. The real limits are what you approve and the limits you set, not the role names.</p>
 <p><a href="../../assets/howto/agent-portal-overview.png"><img alt="The agent portal: the left menu used in every challenge, from Operations hub to Settings" loading="lazy" src="../../assets/howto/agent-portal-overview.png" /></a></p>
 <h2 id="your-day-with-the-agent">Your day with the agent<a class="headerlink" href="#your-day-with-the-agent" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2648,7 +2648,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2679,15 +2679,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

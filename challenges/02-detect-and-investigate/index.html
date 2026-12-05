@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1155,7 +1155,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1171,7 +1171,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -2476,7 +2476,7 @@
   </li>
       </ol>
     </li>
-    <li class="mh-journey__group"><span class="mh-journey__label">Wrap up</span>
+    <li class="mh-journey__group"><span class="mh-journey__label">Last step</span>
       <ol class="mh-journey__steps">
         <li class="mh-journey__step" data-step="finish">
     <a href="../finish/" title="Finish">
@@ -2561,7 +2561,7 @@
   <path d="m2 21 9.6-9.6" />
   <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" />
   <circle cx="15.5" cy="7.5" r="5.5" />
-</svg></span>Agent access: broader than Reader</span><span class="mh-chip"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
+</svg></span>Agent access: reads Azure, can change the cluster</span><span class="mh-chip"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
 <svg
   class="lucide lucide-arrow-right"
   xmlns="http://www.w3.org/2000/svg"
@@ -2596,7 +2596,7 @@
 <li>Reload your live report and compare booking latency with the baseline in your <a href="../../help/shift-log/">shift log</a>. <a class="mh-guide" href="../../help/live-report/#reload-it">Guide: Reload your live report</a></li>
 <li>
 <p>Start a new chat and paste the prompt.</p>
-<div class="language-text mh-prompt highlight"><span class="filename">Prompt · paste into a new chat with the agent</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Check-in has slowed to a crawl. Investigate read-only. Correlate duration,
+<div class="language-text mh-prompt highlight"><span class="filename">Prompt · paste into a new chat with the agent</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Check-in is very slow. Investigate read-only. Compare duration,
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>CPU, replicas, dependencies, load and recent changes, then give the most
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>likely cause with supporting evidence. Change nothing.
 </code></pre></div>
@@ -2616,7 +2616,7 @@
 </div>
 </div>
 <div class="mh-stage mh-stage--check">
-<h2 id="check">Check your work<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
+<h2 id="check">Check your work <span id="check-your-work"></span><a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <div class="mh-done">
 <h3 id="youre-done-when">You're done when<a class="headerlink" href="#youre-done-when" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
@@ -2637,7 +2637,7 @@
 <summary>Hints</summary>
 <ul>
 <li>Compare the change from your baseline, not unrelated time windows.</li>
-<li>High latency with low CPU points to waiting, not saturation.</li>
+<li>High latency with low CPU points to waiting, not a full load.</li>
 <li>Compare the live configuration with the manifest in your connected repository.</li>
 <li>Cross-check the change in the Operations Center and Application Insights. <a class="mh-guide" href="../../help/find-your-links/">Guide: Find your links</a></li>
 <li>Learn more: <a href="https://learn.microsoft.com/azure/sre-agent/deep-investigation">Deep investigation</a> · <a href="https://learn.microsoft.com/azure/sre-agent/root-cause-analysis">Root cause analysis</a></li>
@@ -2646,7 +2646,7 @@
 <details class="bug">
 <summary>Something isn't working</summary>
 <ul>
-<li>The agent gives vague answers: ask for booking duration, dependency durations, CPU, replicas and rollout history over the last 30 minutes.</li>
+<li>The agent gives vague answers: ask for booking duration, dependency durations, CPU, replicas (copies of a service) and the list of versions (rollout history) over the last 30 minutes.</li>
 <li>The report still looks healthy: new data can take a few minutes to appear. Reload again.</li>
 <li>The agent offers to change something: say "Change nothing" and ask for a proposal only.</li>
 </ul>
@@ -2716,7 +2716,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2747,15 +2747,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

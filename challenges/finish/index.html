@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1051,7 +1051,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1067,7 +1067,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -2466,7 +2466,7 @@
   </li>
       </ol>
     </li>
-    <li class="mh-journey__group"><span class="mh-journey__label">Wrap up</span>
+    <li class="mh-journey__group"><span class="mh-journey__label">Last step</span>
       <ol class="mh-journey__steps">
         <li class="mh-journey__step is-current" data-step="finish">
     <a href="./" title="Finish" aria-current="step">
@@ -2496,7 +2496,7 @@
 </nav>
     <header class="mh-phead mh-phead--plain">
   <div>
-    <span class="mh-eyebrow">Wrap up</span>
+    <span class="mh-eyebrow">Last step</span>
     <h1>Finish and switch off</h1><p class="mh-lead" data-mh-when-complete>You onboarded a read-only agent, fixed an incident with approval, let the agent recover on its own, led a major incident it had already started on, and briefed leadership.</p>
     <div class="mh-chips"><span class="mh-chip mh-chip--done"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
 <svg
@@ -2530,30 +2530,31 @@
   <path d="M20 2v4" />
   <path d="M22 4h-4" />
   <circle cx="4" cy="20" r="2" />
-</svg></span>Extras: optional</span>
+</svg></span><span data-mh-extras-text>Extras: optional</span></span>
     </div>
   </div>
   <div class="mh-summary" data-mh-summary><div class="mh-ring" style="--p:0"><div><b data-mh-summary-count>0/6</b><small>challenges</small></div></div></div>
 </header>
     <div class="mh-switchoff">
 <h2 id="before-you-leave">Before you leave: switch the agent off<a class="headerlink" href="#before-you-leave" title="Permanent link">&para;</a></h2>
-<p>Do this now, even if you plan to come back. Doing the optional extras? Do them first: they need your GitHub token and the lab files.</p>
+<p>Do this now, even if you plan to come back. Doing the optional extras? Do them first: they need your GitHub access and the lab files.</p>
 <ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <strong>Sev1 response plan off:</strong> in your agent, open <strong>Triggers &amp; response plans</strong>, open <code>aetherion-major-incident-sev1</code> and set <strong>Status</strong> to <strong>Off</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <strong>Sev1 response plan off:</strong> in your agent, open <strong>Incidents</strong> → <strong>Triggers &amp; response plans</strong>, open <code>aetherion-major-incident-sev1</code> and set <strong>Status</strong> to <strong>Off</strong>. <a class="mh-guide" href="../../help/sev1-plan/#turn-it-off">Guide: Turn the Sev1 plan Off</a></li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <strong>Daily health check off:</strong> open <strong>Automation</strong> → <strong>Scheduled tasks</strong> and set your task to <strong>Off</strong>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <strong>Agent mode is Review:</strong> <a class="mh-guide" href="../../help/agent-mode/">Guide: Switch agent mode</a> and wait until <strong>General</strong> shows <strong>Review</strong>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <strong>GitHub token deleted:</strong> in GitHub, open <strong>Settings</strong> → <strong>Developer settings</strong> → <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong>, select your token, then <strong>Delete</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <strong>GitHub access removed:</strong> if you signed in with GitHub, open your <a href="https://github.com/settings/applications">GitHub applications settings</a>, select <strong>Authorized OAuth Apps</strong> → <strong>SREAgent-OAuth</strong> → <strong>Revoke</strong>. If you used a token, open <strong>Settings</strong> → <strong>Developer settings</strong> → <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong>, select your token, then <strong>Delete</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <strong>Your app copy on GitHub deleted</strong>, if you no longer need it.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <strong>Codespace stopped or deleted</strong>, if you used one: <a href="https://github.com/codespaces">your Codespaces page</a>.</li>
 </ul>
-<p class="mh-muted" style="font-size:.66rem;margin:.7rem 0 0">Your facilitator removes your environment after the session.</p>
+<p class="mh-muted" style="font-size:.66rem;margin:.7rem 0 0">Your facilitator removes your environment after the session. Working alone? When you're done, delete the resource groups <code>rg-aetherion</code> and <code>rg-aetherion-loadgen</code> in the Azure portal. This also removes your agent.</p>
 </div>
 <h2 id="skills">What you can now do<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h2>
 <div class="mh-skills">
 <div class="mh-skill"><span class="mh-iconbox mh-iconbox--ok"><span class="mh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></span></span><b>Investigate read-only</b><span>Find the cause, with evidence, before touching production.</span></div>
 <div class="mh-skill"><span class="mh-iconbox mh-iconbox--ok"><span class="mh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg></span></span><b>Use a live report</b><span>Create it once and reload it in every incident.</span></div>
 <div class="mh-skill"><span class="mh-iconbox mh-iconbox--ok"><span class="mh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></span><b>Recover safely</b><span>With your approval, or within limits you set.</span></div>
-<div class="mh-skill"><span class="mh-iconbox mh-iconbox--ok"><span class="mh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg></span></span><b>Ground and extend</b><span>Runbooks, subagents and skills, in the extras.</span></div>
-<div class="mh-skill"><span class="mh-iconbox mh-iconbox--ok"><span class="mh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></span></span><b>Close the loop</b><span>An RCA handover and a leadership briefing.</span></div>
+<div class="mh-skill"><span class="mh-iconbox mh-iconbox--ok"><span class="mh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg></span></span><b>Add runbooks and extend</b><span>Runbooks, subagents and skills, in the extras.</span></div>
+<div class="mh-skill"><span class="mh-iconbox mh-iconbox--ok"><span class="mh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></span></span><b>Finish the follow-up</b><span>An RCA handover and a leadership briefing.</span></div>
 </div>
 
 <h2 id="changed">What changed in your platform<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
@@ -2580,7 +2581,7 @@
 <tr>
 <td>Crew scheduling</td>
 <td>The index behind the crew duty lookup went missing, so every request scanned the whole roster</td>
-<td>Rebuild the index (your plan may have)</td>
+<td>Rebuild the index (your Sev1 plan may already have done it)</td>
 </tr>
 <tr>
 <td>Baggage errors</td>
@@ -2687,7 +2688,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2718,15 +2719,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

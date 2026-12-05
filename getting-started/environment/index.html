@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1188,7 +1188,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1204,7 +1204,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -2548,7 +2548,7 @@
   </li>
       </ol>
     </li>
-    <li class="mh-journey__group"><span class="mh-journey__label">Wrap up</span>
+    <li class="mh-journey__group"><span class="mh-journey__label">Last step</span>
       <ol class="mh-journey__steps">
         <li class="mh-journey__step" data-step="finish">
     <a href="../../challenges/finish/" title="Finish">
@@ -2668,11 +2668,11 @@
 <div class="tabbed-block">
 <ol>
 <li>Sign in to <a href="https://github.com">github.com</a> with your GitHub account.</li>
-<li>Raise the idle timeout, because a Codespace stops when idle: open your <a href="https://github.com/settings/codespaces">Codespaces settings on GitHub</a>, set <strong>Default idle timeout</strong> to <code>240</code> minutes and select <strong>Save</strong>.</li>
+<li>Raise the idle timeout, because a Codespace stops when idle: open your <a href="https://github.com/settings/codespaces">Codespaces settings on GitHub</a>. It opens in this tab. Scroll down to <strong>Default idle timeout</strong>, set it to <code>240</code> minutes and select <strong>Save</strong>. Then come back to this page.</li>
 <li>Open the <a href="https://github.com/abengtss-max/ms-azure-sre-agent-microhack">lab repository</a>. Select <strong>Code</strong> → <strong>Codespaces</strong> → <strong>Create codespace on main</strong>.</li>
-<li>Wait for the editor to open in your browser. The first start takes a few minutes.</li>
-<li>If the editor asks whether you trust the folder, select <strong>Trust Folder &amp; Continue</strong>.</li>
-<li>Open a terminal: select <strong>Terminal</strong> → <strong>New Terminal</strong>. The prompt starts with <code>PS</code>. If it doesn't, type <code>pwsh</code> and press Enter.</li>
+<li>Wait for the editor to open in your browser. The first start takes a few minutes. If the editor doesn't open, select the Codespace name under <strong>Code</strong> → <strong>Codespaces</strong>.</li>
+<li>If the editor asks whether you trust the folder, select <strong>Trust Folder &amp; Continue</strong>. It can ask twice.</li>
+<li>A terminal opens at the bottom. If it doesn't, select ☰ → <strong>Terminal</strong> → <strong>New Terminal</strong>. The prompt starts with <code>PS</code>. If it doesn't, type <code>pwsh</code> and press Enter.</li>
 <li>
 <p>Check that you're in PowerShell 7:</p>
 <div class="language-powershell highlight"><span class="filename">Codespace terminal</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">$PSVersionTable</span><span class="p">.</span><span class="n">PSVersion</span><span class="p">.</span><span class="n">Major</span>
@@ -2766,7 +2766,7 @@
 <ol>
 <li>Open the <a href="https://github.com/abengtss-max/aetherion-airops-platform">aetherion-airops-platform</a> template on GitHub.</li>
 <li>Select <strong>Use this template</strong> → <strong>Create a new repository</strong> (not Fork).</li>
-<li>Name it <code>aetherion-airops-platform</code> and select <strong>Private</strong>: the form may default to Public. If the name is taken, add your initials and use that name later.</li>
+<li>Under <strong>Owner</strong>, choose your own account. Name the copy <code>aetherion-airops-platform</code> and select <strong>Private</strong>: the form may default to Public. If the name is taken, add your initials, for example <code>aetherion-airops-platform-ab</code>. Write the name in your shift log: you need it in Challenge 1.</li>
 </ol>
 <p>Next, get the lab scripts. In a Codespace or the dev container you already have them: skip to Sign in.</p>
 <p>On Windows, macOS or Linux, go to your home folder, then clone the lab and open it:</p>
@@ -2780,46 +2780,53 @@
 <h2 id="sign-in">Sign in<a class="headerlink" href="#sign-in" title="Permanent link">&para;</a></h2>
 <ol>
 <li>
-<p>Sign in. <code>az login</code> opens a browser window: pick the account your facilitator gave you for this subscription. In a Codespace, use <code>az login --use-device-code</code> instead, then open the address it prints and type the code.</p>
+<p>On your own computer, sign in. <code>az login</code> opens a browser window: pick the account your facilitator gave you for this subscription.</p>
 <div class="language-powershell highlight"><span class="filename">PowerShell 7 · in the lab folder</span><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">az</span> <span class="n">login</span>
 </code></pre></div>
+</li>
+<li>
+<p>In a Codespace, use this command instead. Open the address it prints and type the code.</p>
+<div class="language-powershell highlight"><span class="filename">Codespace terminal · in the lab folder</span><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">az</span> <span class="n">login</span> <span class="p">-</span><span class="n">-use-device-code</span>
+</code></pre></div>
+<p>On <strong>Approve sign-in on another device</strong>, select the grey <strong>Approve</strong> button, not the blue <strong>This wasn't me</strong> button. The page may say "United States": that is where your Codespace runs.</p>
 </li>
 <li>
 <p>If <code>az login</code> lists several subscriptions, press Enter to keep the default.</p>
 </li>
 <li>
 <p>Select your subscription. Replace <code>&lt;assigned-subscription-id&gt;</code> with the ID your facilitator gave you, then check that <strong>subscriptionId</strong> in the table matches it:</p>
-<div class="language-powershell highlight"><span class="filename">PowerShell 7 · in the lab folder</span><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">az</span> <span class="n">account</span> <span class="nb">set </span><span class="p">-</span><span class="n">-subscription</span> <span class="s2">"&lt;assigned-subscription-id&gt;"</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">az</span> <span class="n">account</span> <span class="n">show</span> <span class="p">-</span><span class="n">-query</span> <span class="s2">"{subscriptionId:id, name:name}"</span> <span class="n">-o</span> <span class="n">table</span>
+<div class="language-powershell highlight"><span class="filename">PowerShell 7 · in the lab folder</span><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">az</span> <span class="n">account</span> <span class="nb">set </span><span class="p">-</span><span class="n">-subscription</span> <span class="s2">"&lt;assigned-subscription-id&gt;"</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">az</span> <span class="n">account</span> <span class="n">show</span> <span class="p">-</span><span class="n">-query</span> <span class="s2">"{subscriptionId:id, name:name}"</span> <span class="n">-o</span> <span class="n">table</span>
 </code></pre></div>
 </li>
 </ol>
 </div>
 <div class="mh-stage mh-stage--do mh-stage--num" data-n="4">
 <h2 id="run">Run the setup script<a class="headerlink" href="#run" title="Permanent link">&para;</a></h2>
-<div class="language-powershell highlight"><span class="filename">PowerShell 7 · in the lab folder</span><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="n">provision-environment</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-SubscriptionId</span> <span class="s2">"&lt;assigned-subscription-id&gt;"</span>
+<div class="language-powershell highlight"><span class="filename">PowerShell 7 · in the lab folder</span><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="n">provision-environment</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-SubscriptionId</span> <span class="s2">"&lt;assigned-subscription-id&gt;"</span>
 </code></pre></div>
 <p>Keep this window open until the script ends: closing it stops the setup. On your own computer, the first run also installs two Azure CLI extensions (about half a minute).</p>
 <div class="admonition info">
 <p class="admonition-title">What to expect</p>
 <ul>
 <li>A <strong>Still working</strong> line each minute is normal. While you wait, read <a href="../overview/">Meet Aetherion</a>.</li>
-<li>Success ends with <strong>Ready for you to start the MicroHack</strong>. A <strong>[PENDING]</strong> request-logs line is fine: <a href="../../reference/troubleshooting/#setup">why</a>.</li>
+<li>Success shows <strong>All checks passed</strong> and a <strong>READY</strong> banner. The line <strong>Ready for you to start the MicroHack</strong> is in the timing table under it. A <strong>[PENDING]</strong> request-logs line is fine: <a href="../../reference/troubleshooting/#setup">why</a>.</li>
+<li>In a Codespace, <strong>could not open automatically</strong> next to the links is normal. Copy the links into your shift log.</li>
 </ul>
 </div>
-<div class="language-text mh-output highlight"><span class="filename">What you&#x27;ll see (shortened)</span><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>STEP 1/7  Checking capacity and agent prerequisites
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>STEP 2/7  Waiting for resource providers
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>STEP 3/7  Reconciling infrastructure in the same resource group
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>          Still working: Azure is creating your environment. Waited 4:28 so far;
-<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>          this step usually takes 8 to 11 minutes in total.
-<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>STEP 4/7  Deploying the application and starting load
-<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>STEP 5/7  Enabling HTTPS on the gateway domain
-<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>STEP 6/7  Pinning the Grafana overview dashboard
-<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>STEP 7/7  Validating the environment
-<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>  [PASS] Gateway reachable directly (HTTP 200 on /api/status)
-<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>  [PASS] APIM routes to backend (HTTP 200 on /aetherion/api/status)
-<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>  [PENDING] Request logs are not queryable yet. You can start; ...
-<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>Ready for you to start the MicroHack
+<div class="language-text mh-output highlight"><span class="filename">What you&#x27;ll see (shortened)</span><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>STEP 1/7  Checking capacity and agent prerequisites
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>STEP 2/7  Waiting for resource providers
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>STEP 3/7  Reconciling infrastructure in the same resource group
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>          Still working: Azure is creating your environment. Waited 4:28 so far;
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>          this step usually takes 8 to 11 minutes in total.
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>STEP 4/7  Deploying the application and starting load
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>STEP 5/7  Enabling HTTPS on the gateway domain
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>STEP 6/7  Pinning the Grafana overview dashboard
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>STEP 7/7  Validating the environment
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>  [PASS] Gateway reachable directly (HTTP 200 on /api/status)
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>  [PASS] APIM routes to backend (HTTP 200 on /aetherion/api/status)
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>  [PENDING] Request logs are not queryable yet. You can start; ...
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>Ready for you to start the MicroHack
 </code></pre></div>
 <div class="mh-grid mh-grid--2">
 <details class="note">
@@ -2863,7 +2870,7 @@
 <div class="mh-done">
 <h3 id="before-challenge-1">Before Challenge 1<a class="headerlink" href="#before-challenge-1" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> the script ends with <strong>Ready for you to start the MicroHack</strong> (a <strong>[PENDING]</strong> request-logs line is fine)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> the script shows <strong>All checks passed</strong> and the READY banner (a <strong>[PENDING]</strong> request-logs line is fine)</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> your <a href="../../help/shift-log/">shift log</a> has the Operations Center link, the Grafana link, your resource group and your alert name. <a class="mh-guide" href="../../help/find-your-links/">Guide: Find your links</a></li>
 </ul>
 </div>
@@ -2943,7 +2950,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2974,15 +2981,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

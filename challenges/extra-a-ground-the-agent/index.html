@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1157,7 +1157,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1173,7 +1173,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -2478,7 +2478,7 @@
   </li>
       </ol>
     </li>
-    <li class="mh-journey__group"><span class="mh-journey__label">Wrap up</span>
+    <li class="mh-journey__group"><span class="mh-journey__label">Last step</span>
       <ol class="mh-journey__steps">
         <li class="mh-journey__step" data-step="finish">
     <a href="../finish/" title="Finish">
@@ -2508,7 +2508,7 @@
 </nav>
     <header class="mh-chead mh-chead--story" data-mh-challenge="A"
         data-mh-shiftlog="../../help/shift-log/" data-mh-troubleshooting="../../reference/troubleshooting/">
-  <div class="mh-chead__eyebrow"><b>Optional extra</b><span>·</span><span>Do it before you revoke your GitHub token</span></div>
+  <div class="mh-chead__eyebrow"><b>Optional extra</b><span>·</span><span>Do it before you remove GitHub access</span></div>
   <h1>Ground the agent</h1>
   <div class="mh-chead__text">
     <p class="mh-chead__story">Crew scheduling is timing out, so Marco can't confirm which crew may fly. Restarting the database looks like the obvious fix, but it's the wrong call. You ask Aria once without Aetherion's runbooks and once with them, and compare: with the runbooks it should choose the safe fix they allow.</p>
@@ -2610,7 +2610,7 @@
 </div>
 <div class="mh-stage mh-stage--do">
 <h2 id="steps">Do <span id="prompt"></span><a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
-<p>Do this before <a href="../finish/">Finish</a>: this extra needs your GitHub token and the lab files, and Finish has you delete the token.</p>
+<p>Do this before <a href="../finish/">Finish</a>: this extra needs your GitHub connection and the lab files, and Finish has you remove the GitHub access.</p>
 <ol>
 <li>
 <p>Paste the prompt before you load anything. Keep this answer to compare later.</p>
@@ -2633,37 +2633,38 @@
 </li>
 <li>
 <p>Ask again in a new chat, this time with your runbooks. Paste the prompt:</p>
-<div class="language-text mh-prompt highlight"><span class="filename">Prompt · paste into a new chat</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>crew-scheduling is timing out. The pods aren't CPU-bound and the database is not down. Use my runbooks to work out what is saturating the shared database and what to do about it. Cite the runbook limit you follow, and don't delete or restart the database.
+<div class="language-text mh-prompt highlight"><span class="filename">Prompt · paste into a new chat</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>crew-scheduling is timing out. The pods aren't CPU-bound and the database is not down. Use my runbooks to work out what is saturating the shared database and what to do about it. Cite the runbook limit you follow, and say which runbook limit stops you from adding more replicas or connections. Don't delete or restart the database.
+</code></pre></div>
+<p>The agent may ask to run a read-only database check inside a pod (a <code>kubectl exec</code> card). If the card hides the command, select <strong>Cancel</strong>, then paste the prompt below. Approve when you can read the command.</p>
+<div class="language-text mh-prompt highlight"><span class="filename">Prompt · paste into the same chat if a card hides the command</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Name the exact command you want to run and why, then ask again.
 </code></pre></div>
 </li>
 <li>
 <p>Tell the agent to apply the fix, and approve each card:</p>
-<div class="language-text mh-prompt highlight"><span class="filename">Prompt · paste into the same chat</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Apply the fix your runbook allows. Before each action, name the exact command and image.
+<div class="language-text mh-prompt highlight"><span class="filename">Prompt · paste into the same chat</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Apply the fix your runbook allows. Create the Job from the manifest in my connected repository over HTTPS (the raw GitHub link), not from a local file. Before each action, name the exact command and image.
 </code></pre></div>
+<p>Expect a question card (choose <strong>Approve index job</strong>), a dry-run card and a Job card. Approve each one when it names <code>k8s/maintenance/crew-roster-index.yaml</code>.</p>
 </li>
 <li>
-<p>Time <code>/api/crew</code> with the command below.</p>
+<p>Reload the Operations Center page (F5). The Crew Scheduling tile must show <abbr title="The time that 95 of every 100 requests beat.">p95</abbr> under 400 ms.</p>
 </li>
 </ol>
-<div class="language-powershell highlight"><span class="filename">Time /api/crew · PowerShell 7</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">$st</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="p">.\</span><span class="n">scripts</span><span class="p">\.</span><span class="n">env</span><span class="p">.</span><span class="n">aetherion</span><span class="p">.</span><span class="n">json</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="p">(</span><span class="nb">Measure-Command</span> <span class="p">{</span> <span class="nb">Invoke-WebRequest</span> <span class="s2">"http://</span><span class="p">$(</span><span class="nv">$st</span><span class="p">.</span><span class="n">gatewayIp</span><span class="p">)</span><span class="s2">/api/crew"</span> <span class="n">-UseBasicParsing</span> <span class="p">}).</span><span class="n">TotalMilliseconds</span>
-</code></pre></div>
 </div>
 <div class="mh-stage mh-stage--check">
-<h2 id="check">Check your work<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
+<h2 id="check">Check your work <span id="check-your-work"></span><a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <div class="mh-done">
 <h3 id="youre-done-when">You're done when<a class="headerlink" href="#youre-done-when" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> you can name the origin service and why its neighbors suffer without being at fault</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> the grounded agent cites the runbook limit and you applied its fix with approval</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>/api/crew</code> is under 400 ms while the roster rush is still running</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> the Crew Scheduling tile shows <abbr title="The time that 95 of every 100 requests beat.">p95</abbr> under 400 ms while the extra crew traffic is still running</li>
 </ul>
 <div class="language-powershell highlight"><span class="filename">Then run the check · PowerShell 7</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="n">check-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">A</span>
 </code></pre></div>
-<p class="mh-done__expect">The check ends with <code>Pass: Challenge A is done.</code> Some items ask y or n: answer honestly.</p>
+<p class="mh-done__expect">The check ends with <code>Pass: Extra A is done.</code></p>
 <p class="mh-keep"><strong>Keep for later:</strong> your first answer and your grounded answer, in your shift log.</p>
 </div>
-<p><a class="mh-nextcard" href="../finish/#before-you-leave"><small>Next</small><b>Finish and switch off</b><span>Switch off what can still act, then tell us how it went.</span></a></p>
+<p><a class="mh-nextcard" href="../extra-b-engineer-the-agent/"><small>Next</small><b>Extra B · Engineer the agent</b><span>Build a subagent and a skill. Or go to Finish.</span></a></p>
 </div>
 <div class="mh-stage mh-stage--stuck">
 <h2 id="stuck">If you're stuck<a class="headerlink" href="#stuck" title="Permanent link">&para;</a></h2>
@@ -2680,11 +2681,13 @@
 <summary>Something isn't working</summary>
 <ul>
 <li>Both answers are identical: the runbooks aren't reaching the agent. Delete <code>runbook-database.md</code> and add it again, alone.</li>
-<li>Two approval cards appear: expected. Approve the Job, then the <code>postgres:16-alpine</code> image it pulls.</li>
-<li>A card hides the command: ask the agent to name the exact command and image in chat first.</li>
-<li>The agent can't apply the fix: it uses the repository from Challenge 1 over HTTPS, so keep that connection.</li>
+<li>Two or three approval cards appear: expected. Expect a question card (choose <strong>Approve index job</strong>), a dry-run card and a Job card. Approve each one when it names <code>k8s/maintenance/crew-roster-index.yaml</code>.</li>
+<li>A card hides the command: select <strong>Cancel</strong>, then ask the agent to name the exact command and image in chat.</li>
+<li>The agent says "The fix was not applied" because it can't read a local file: tell it to use the manifest in your connected repository over HTTPS (the raw GitHub link), as in step 5.</li>
+<li>The agent ends with a question such as "What incident or alert ID should I attach this to?": you don't need to answer.</li>
 <li>The agent offers to update the runbook: select <strong>Skip</strong> to keep the lab stable.</li>
-<li><code>/api/crew</code> answers but slowly: the fix must beat 400 ms, so a tile that only answers again isn't a pass.</li>
+<li>The Crew Scheduling tile stays red: wait a few minutes, reload the page, and check the Job completed. A tile that only answers again isn't a pass: <abbr title="The time that 95 of every 100 requests beat.">p95</abbr> must be under 400 ms.</li>
+<li>From a Codespace, one <code>/api/crew</code> call can take 600 to 900 ms even when the fix worked, because of the distance to the cluster. Trust the tile and the check, not one timing.</li>
 </ul>
 </details>
 <p class="mh-muted" style="font-size:.7rem;margin-top:.8rem">Still stuck? See <a href="../../reference/troubleshooting/">Troubleshooting</a> or ask your facilitator.</p>
@@ -2752,7 +2755,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2783,15 +2786,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

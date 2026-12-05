@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1155,7 +1155,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1171,7 +1171,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -2476,7 +2476,7 @@
   </li>
       </ol>
     </li>
-    <li class="mh-journey__group"><span class="mh-journey__label">Wrap up</span>
+    <li class="mh-journey__group"><span class="mh-journey__label">Last step</span>
       <ol class="mh-journey__steps">
         <li class="mh-journey__step" data-step="finish">
     <a href="../finish/" title="Finish">
@@ -2565,7 +2565,7 @@
 </svg></span>Agent access: what your plan and limits allow</span>
   </div>
   <figure class="mh-story-fig">
-    <a class="mh-story" href="../../assets/storyboard/img-challenge-7.webp" data-mh-enlarge><img src="../../assets/storyboard/img-challenge-7.webp" alt="Sam, Elena and Marco, the crew duty manager, lead the major-incident recovery with Aria before peak departure. Speech bubbles: “Fix what affects passengers most first.” “Get us flying before peak departure.” “I can’t release flights until crew scheduling works!”" width="1280" height="853" loading="eager"></a>
+    <a class="mh-story" href="../../assets/storyboard/img-challenge-7.webp" data-mh-enlarge><img src="../../assets/storyboard/img-challenge-7.webp" alt="Sam, Elena and Marco, the crew duty manager, lead the major-incident recovery with Aria before peak departure. On the wall screen, Flight Ops, API Front Door, Booking / Check-in and Crew are red; every other service is green. Speech bubbles: “Fix what affects passengers most first.” “Get us flying before peak departure.” “I can’t release flights until crew scheduling works!”" width="1280" height="853" loading="eager"></a>
     <figcaption class="mh-story-hint">Select the picture to enlarge it.</figcaption>
   </figure>
 </header>
@@ -2577,16 +2577,17 @@
 <p>What happens after you run it:</p>
 <ol>
 <li>If your Challenge 4 alert is still open, the script waits. It checks every 30 seconds, for up to 12 minutes, and prints "still firing...". An open alert can't fire again, and only a new alert starts your Sev1 plan. If the script stops after 12 minutes, wait a few minutes and run it again.</li>
-<li>It breaks four services at once (Flight Ops, Crew Scheduling, Booking and API Management) and raises the passenger load.</li>
-<li>Within a couple of minutes your alert fires: Incidents shows a new row whose title starts with <code>[Sev1]</code>.</li>
+<li>It breaks four services at once (Flight Ops, Crew Scheduling, Booking and API Management) and raises the passenger load. The command prints Step 1 of 5 to Step 5 of 5. It can be quiet for up to 2 minutes between steps. That is normal.</li>
+<li>Within a couple of minutes your alert fires: Incidents shows a new row. Select <strong>Refresh</strong> if you don't see it yet.</li>
 <li>Your Sev1 plan starts the agent in Autonomous mode. It starts fixing before you open the thread.</li>
 </ol>
 </div>
 <div class="mh-stage mh-stage--do">
 <h2 id="steps">Do <span id="prompt"></span><a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Open <strong>Incidents</strong>, select your alert, then <strong>Full page</strong>. Pick the row created today: its title starts with <code>[Sev1]</code>. Work in this thread.</li>
-<li>Wait until the agent has finished its first pass: the thread's status changes from In progress to Completed. This took about 9 minutes in our test run. Meanwhile, read what it does and note each action in your shift log. Don't type in the thread yet: a message sent while it works changes what it's doing.</li>
+<li>Open <strong>Incidents</strong>, select <strong>Refresh</strong>, then select your alert and <strong>Full page</strong>. Pick the row from today, with Severity <strong>Sev1</strong>. After <strong>Full page</strong>, the thread title starts with <code>[Sev1]</code>. Work in this thread.</li>
+<li>Wait until the agent has finished its first pass. This takes 10 to 20 minutes. It is done when the message box says "Ask a question…" again and the square stop button is gone. On <strong>Incidents</strong>, select <strong>Refresh</strong>: the agent status shows Completed.</li>
+<li>While you wait, read what the agent does and note each action in your shift log. Don't type in the thread yet: a message sent while it works changes what it's doing.</li>
 <li>
 <p>Paste the prompt. Check each action against the change history. Which one can’t be undone exactly? <a class="mh-guide" href="../../help/verify-yourself/">Guide: Check its work</a></p>
 <div class="language-text mh-prompt mh-prompt--long highlight"><span class="filename">Prompt · paste into the Sev1 thread</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>You picked this incident up before I did. My limits: make only reversible
@@ -2604,17 +2605,18 @@
 </code></pre></div>
 </li>
 <li>
-<p>Tell the agent which image to approve. Replace the part in angle brackets with the exact image the agent named:</p>
+<p>The agent may have already put the image back on its own, and say "No image change is proposed or approved". Then skip this step. If it still wants to change an image, tell it which one to approve. Replace the part in angle brackets with the exact image the agent named:</p>
 <div class="language-text mh-prompt highlight"><span class="filename">Prompt · paste into the same thread</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>I approve this image change: &lt;exact image name from the agent's answer&gt;. Change nothing else.
 </code></pre></div>
 </li>
 <li>
 <p>In your terminal, compare the direct and API Management calls:</p>
 <div class="language-powershell highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">$st</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="p">.\</span><span class="n">scripts</span><span class="p">\.</span><span class="n">env</span><span class="p">.</span><span class="n">aetherion</span><span class="p">.</span><span class="n">json</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p">(</span><span class="nb">Invoke-WebRequest</span> <span class="s2">"http://</span><span class="p">$(</span><span class="nv">$st</span><span class="p">.</span><span class="n">gatewayIp</span><span class="p">)</span><span class="s2">/api/status"</span> <span class="n">-SkipHttpErrorCheck</span><span class="p">).</span><span class="n">StatusCode</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">(</span><span class="nb">Invoke-WebRequest</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$st</span><span class="p">.</span><span class="n">apimGatewayUrl</span><span class="p">)</span><span class="s2">/aetherion/api/status"</span> <span class="p">`</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">-Headers</span> <span class="p">@{</span> <span class="s1">'Ocp-Apim-Subscription-Key'</span> <span class="p">=</span> <span class="nv">$st</span><span class="p">.</span><span class="n">apimSubscriptionKey</span> <span class="p">}</span> <span class="p">`</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">-SkipHttpErrorCheck</span><span class="p">).</span><span class="n">StatusCode</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p">(</span><span class="nb">Invoke-WebRequest</span> <span class="s2">"http://</span><span class="p">$(</span><span class="nv">$st</span><span class="p">.</span><span class="n">gatewayIp</span><span class="p">)</span><span class="s2">/api/status"</span> <span class="p">`</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">-SkipHttpErrorCheck</span><span class="p">).</span><span class="n">StatusCode</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">(</span><span class="nb">Invoke-WebRequest</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$st</span><span class="p">.</span><span class="n">apimGatewayUrl</span><span class="p">)</span><span class="s2">/aetherion/api/status"</span> <span class="p">`</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">-Headers</span> <span class="p">@{</span> <span class="s1">'Ocp-Apim-Subscription-Key'</span> <span class="p">=</span> <span class="nv">$st</span><span class="p">.</span><span class="n">apimSubscriptionKey</span> <span class="p">}</span> <span class="p">`</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">-SkipHttpErrorCheck</span><span class="p">).</span><span class="n">StatusCode</span>
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Green doesn't mean the API works</p>
@@ -2622,12 +2624,12 @@
 </div>
 </li>
 <li>
-<p>Check the Operations Center tiles and reload your live report. Write UTC time and values in your shift log. <a class="mh-guide" href="../../help/live-report/#reload-it">Guide: Reload your live report</a></p>
+<p>Reload the Operations Center page (F5) first: an open tab can show old values. Then check the tiles and reload your live report. Failures can appear under another service, such as Gateway. Write UTC time and values in your shift log. <a class="mh-guide" href="../../help/live-report/#reload-it">Guide: Reload your live report</a></p>
 </li>
 </ol>
 </div>
 <div class="mh-stage mh-stage--check">
-<h2 id="check">Check your work<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
+<h2 id="check">Check your work <span id="check-your-work"></span><a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <div class="mh-done">
 <h3 id="youre-done-when">You're done when<a class="headerlink" href="#youre-done-when" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
@@ -2639,7 +2641,7 @@
 </ul>
 <div class="language-powershell highlight"><span class="filename">Then run the check · PowerShell 7</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="n">check-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">5</span>
 </code></pre></div>
-<p class="mh-done__expect">The check ends with <code>Pass: Challenge 5 is done.</code> Some items ask y or n: answer honestly.</p>
+<p class="mh-done__expect">The check ends with <code>Pass: Challenge 5 is done.</code></p>
 <div class="mh-done__actions"></div>
 <p class="mh-keep"><strong>Keep for later:</strong> the thread link, your action audit, the service evidence and the recovery time, in your shift log.</p>
 </div>
@@ -2658,6 +2660,8 @@
 <summary>Something isn't working</summary>
 <ul>
 <li>In progress means the agent is still working. If nothing new appears for 10 minutes, ask it for its current step.</li>
+<li>Card titles can sound like changes (for example "Starting Azure resource"). Judge a card by the command line on it.</li>
+<li>The agent ends with a question such as "What incident or alert ID should I attach this to?": you don't need to answer.</li>
 <li>Alerts can't take comments, so record progress in the thread. The agent only acknowledges the alert.</li>
 <li>Resolved doesn't mean every service recovered. Verify each one yourself, directly and through API Management.</li>
 <li>No thread: check your plan settings and that the alert fired, then ask your facilitator.</li>
@@ -2770,7 +2774,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2801,15 +2805,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

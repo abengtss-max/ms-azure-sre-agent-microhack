@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1038,7 +1038,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1054,7 +1054,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -1506,6 +1506,17 @@
     <span class="md-ellipsis">
       
         Use a token
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect your agent
       
     </span>
   </a>
@@ -2332,6 +2343,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect your agent
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2355,32 +2377,34 @@
 
 <h1 id="connect-your-agent">Connect your agent<a class="headerlink" href="#connect-your-agent" title="Permanent link">&para;</a></h1>
 <p><a href="../../challenges/01-onboard-and-baseline/#part-a-create-and-connect-your-agent">← Challenge 1 · Part A</a>. The agent can only see what you connect here.</p>
-<p><strong>Before you start:</strong> your agent is created, and you have the GitHub token from the <a href="#use-a-token">token section below</a>.</p>
+<p><strong>Before you start:</strong> your agent is created, and you have the GitHub token from the <a href="#use-a-token">token section</a> below.</p>
 <div class="admonition warning">
 <p class="admonition-title">Connect only what the agent needs</p>
 <p>Your private app repository copy, <code>aetherion-law</code> and <code>rg-aetherion</code>. Never the lab repository, the whole subscription or a node group.</p>
 </div>
+<h2 id="use-a-token">Use a token<a class="headerlink" href="#use-a-token" title="Permanent link">&para;</a></h2>
+<p>Create this first. The GitHub sign-in asks for all your repositories, and a token covers only one.</p>
+<ul>
+<li>In GitHub, <a href="https://github.com/settings/personal-access-tokens/new">create a fine-grained personal access token</a> with a short expiry.</li>
+<li>Choose <strong>Only select repositories</strong> and pick your app copy.</li>
+<li>Grant Contents: Read-only. Nothing else.</li>
+<li>Copy the token. You paste it in step 2 below.</li>
+</ul>
+<p>Paste it only there, never into chat. Ignore the Generate one shortcut: it asks for a broad token. GitHub may ask you to confirm your identity first.</p>
+<h2 id="connect">Connect your agent<a class="headerlink" href="#connect" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Go to <a href="https://sre.azure.com/">sre.azure.com</a> and open your agent. Select <strong>Set up your agent</strong>, then change Quickstart to <strong>Full setup</strong>.</li>
-<li>On <strong>Code</strong>, select <strong>Connect repositories</strong>, enter your app copy’s URL and choose Personal access token (<abbr title="Personal access token. A GitHub credential. Keep it out of chat.">PAT</abbr>). Paste the token you <a href="#use-a-token">create below</a>.</li>
+<li>Go to <a href="https://sre.azure.com/">sre.azure.com</a> and open your agent. It opens on its setup page. Change Quickstart to <strong>Full setup</strong>.</li>
+<li>On the <strong>Code</strong> card, select the round <strong>+</strong> button, enter your app copy’s URL and choose Personal access token (<abbr title="Personal access token. A GitHub credential. Keep it out of chat.">PAT</abbr>). Paste the token, then select <strong>Connect</strong>.</li>
 <li>Select <strong>Next</strong>, keep only your app copy, then <strong>Save</strong>. Wait for indexing to finish.</li>
-<li>On the Logs card, select <strong>Connect logs</strong> → <strong>Log Analytics Workspace</strong>. Name it <code>aetherion-app-logs</code> and select <code>aetherion-law</code>.</li>
-<li>On the Azure resources card, select <strong>Add resources</strong> → <strong>Resource group</strong> and tick only <code>rg-aetherion</code>.</li>
+<li>On the <strong>Logs</strong> card, select <strong>+</strong> → <strong>Log Analytics Workspace</strong>. Name it <code>aetherion-app-logs</code> and select <code>aetherion-law</code>. If it asks for a resource group, choose <code>rg-aetherion</code>.</li>
+<li>On the <strong>Azure resources</strong> card, select <strong>+</strong> → <strong>Resource group</strong> and tick only <code>rg-aetherion</code>.</li>
 <li>Keep the Reader permission level, then select <strong>Add resource group</strong>.</li>
-<li>Select <strong>Done and go to agent</strong>, and skip the tour.</li>
+<li>Select <strong>Done and go to agent</strong>, and skip the tour. A Team onboarding chat can start by itself: if it shows Grant permissions cards, select <strong>Cancel</strong>.</li>
 <li>In <strong>Settings</strong> → <strong>General</strong>, check the agent shows Review and OpenAI.</li>
 </ol>
 <p><a href="../../assets/howto/connect-agent-code-logs-and-azure.png"><img alt="Code, Logs and Azure resources, all connected" loading="lazy" src="../../assets/howto/connect-agent-code-logs-and-azure.png" /></a></p>
 <p><strong>It worked if</strong> all three cards show as connected and the agent can list what’s in <code>rg-aetherion</code>.</p>
-<h2 id="use-a-token">Use a token<a class="headerlink" href="#use-a-token" title="Permanent link">&para;</a></h2>
-<p>Create this first. The GitHub sign-in asks for all your repositories, and a token covers only one.</p>
-<ul>
-<li>In GitHub, create a fine-grained personal access token with a short expiry.</li>
-<li>Choose <strong>Only select repositories</strong> and pick your app copy.</li>
-<li>Grant Contents: Read-only. Nothing else.</li>
-<li>In the agent, choose Personal access token (<abbr title="Personal access token. A GitHub credential. Keep it out of chat.">PAT</abbr>), paste it into <strong>Provide <abbr title="Personal access token. A GitHub credential. Keep it out of chat.">PAT</abbr></strong> and select <strong>Connect</strong>.</li>
-</ul>
-<p>Paste it only there, never into chat. Ignore the Generate one shortcut: it asks for a broad token. GitHub may ask you to confirm your identity first.</p>
+<p>Used GitHub sign-in instead of a token? GitHub may ask you to confirm your identity. After you authorize, the portal page can be replaced by a page that says "You can now close this tab". Go back to sre.azure.com, open your agent, then Full setup and Code. When you finish the lab, remove the access: <a href="../../challenges/finish/#before-you-leave">Finish</a>.</p>
 
 
 
@@ -2457,7 +2481,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2488,15 +2512,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

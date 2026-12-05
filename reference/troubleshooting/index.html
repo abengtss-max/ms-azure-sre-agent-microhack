@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1038,7 +1038,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1054,7 +1054,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -2458,7 +2458,7 @@
 </details>
 <details class="question">
 <summary>Setup refuses to delete a resource group</summary>
-<p><strong>Why:</strong> before it deletes anything, setup checks that your own setup run created the group, that the group holds only what setup creates, and that nothing locks it. If it can't prove that, it stops. Nothing was deleted and your settings are unchanged.</p>
+<p><strong>Why:</strong> setup deletes a group only if your own setup run created it, it holds only what setup creates, and nothing locks it. If it can't prove that, it stops. Nothing was deleted and your settings are unchanged.</p>
 <p><strong>Fix:</strong> tell your facilitator the group name and the message. Leave the group in place; your facilitator will deal with it.</p>
 </details>
 <details class="question">
@@ -2493,7 +2493,7 @@
 </details>
 <details class="question">
 <summary>Setup says the request logs are still arriving</summary>
-<p><strong>Why:</strong> you can start the MicroHack now. Setup has confirmed that requests reach Application Insights, which is what the Sev1 alert needs. The request <em>logs</em> behind the Grafana report normally appear within about 2 to 5 minutes. This is Azure, not your setup. If the same resource group name was deleted and rebuilt within the last 14 days, Azure brings back the old Log Analytics workspace and the logs can take about 30 minutes.</p>
+<p><strong>Why:</strong> you can start the MicroHack now. Setup has confirmed that requests reach Application Insights, which is what the Sev1 alert needs. The request <em>logs</em> behind the Grafana report normally appear within about 2 to 5 minutes. This is Azure, not your setup. Rebuilt a deleted resource group within 14 days? Azure reuses the old log workspace, and logs can take about 30 minutes.</p>
 <p><strong>Fix:</strong> nothing, and you do not need to wait. Before Challenge 1's live report, confirm with <code>.\scripts\04-validate.ps1 -TelemetryLogsOnly</code>. If the logs are still missing after 30 minutes, ask your facilitator.</p>
 <p><strong>To avoid the delay:</strong> when you rebuild within 14 days of deleting an environment, use a new resource group name, for example <code>-ResourceGroup rg-aetherion-2</code>. Agree the name with your facilitator first, because the guide refers to <code>rg-aetherion</code>.</p>
 </details>
@@ -2661,7 +2661,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2692,15 +2692,15 @@
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>

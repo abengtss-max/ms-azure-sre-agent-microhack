@@ -114,9 +114,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=20261205e">
     
-      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205a">
+      <link rel="stylesheet" href="../../stylesheets/microhack.css?v=20261205e">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1183,7 +1183,7 @@
   <span class="md-ellipsis">
     
   
-    Wrap up
+    Last step
   
 
     
@@ -1199,7 +1199,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Wrap up
+    Last step
   
 
           </label>
@@ -2532,7 +2532,7 @@
   </li>
       </ol>
     </li>
-    <li class="mh-journey__group"><span class="mh-journey__label">Wrap up</span>
+    <li class="mh-journey__group"><span class="mh-journey__label">Last step</span>
       <ol class="mh-journey__steps">
         <li class="mh-journey__step" data-step="finish">
     <a href="../finish/" title="Finish">
@@ -2565,7 +2565,7 @@
   <div class="mh-chead__eyebrow"><b>Challenge 4 of 6</b></div>
   <h1>Autonomous recovery and Sev1 plan</h1>
   <div class="mh-chead__text">
-    <p class="mh-chead__story">Baggage is failing for some passengers. This time Aria fixes it on its own: you switch it to Autonomous and set limits in your prompt, and you and Priya check that every action stayed inside them. Then you create the Sev1 plan that wakes Aria by itself in Challenge 5.</p>
+    <p class="mh-chead__story">Baggage is failing for some passengers. This time Aria fixes it alone. You switch it to Autonomous and set limits. You and Priya check each action. Then you create the Sev1 plan that wakes Aria by itself in Challenge 5.</p>
     <div class="mh-goal"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
 <svg
   class="lucide lucide-target"
@@ -2630,7 +2630,7 @@
 <div class="language-powershell highlight"><span class="filename">PowerShell 7 · in the lab folder</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="nb">start-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">4</span>
 </code></pre></div>
 <p>It makes baggage fail for part of the traffic and gives the agent two more roles: API Management Service Contributor on your API Management, and Monitoring Contributor on your subscription. <a href="../../getting-started/sre-agent-fundamentals/#what-it-can-access-in-this-lab">What it can access</a></p>
-<p>Note the alert name the script prints, usually <code>aetherion-major-incident</code>. Then wait a few minutes for the errors to appear.</p>
+<p>Note the alert name the script prints, usually <code>aetherion-major-incident</code>. Then wait a few minutes for the errors to appear. The baggage fault fires your Sev1 alert about two minutes later. That is expected.</p>
 </div>
 <div class="mh-stage mh-stage--do">
 <h2 id="steps">Do <span id="prompt"></span><a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
@@ -2662,7 +2662,7 @@
 <p>Select <strong>Create a response plan</strong>, enter these settings, then <strong>Next</strong> → <strong>Create</strong>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Match only your alert</p>
-<p>Severity also matches other Sev1 alerts. Check the preview lists only yours.</p>
+<p>Severity also matches other Sev1 alerts. In the preview, look for your alert from today: the baggage fault fires it, so seeing it is expected. Tell your facilitator only if you see alerts from other days.</p>
 </div>
 </li>
 </ol>
@@ -2711,7 +2711,7 @@
 </div>
 </div>
 <div class="mh-stage mh-stage--check">
-<h2 id="check">Check your work<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
+<h2 id="check">Check your work <span id="check-your-work"></span><a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <div class="mh-done">
 <h3 id="youre-done-when">You're done when<a class="headerlink" href="#youre-done-when" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
@@ -2744,7 +2744,8 @@
 <li>The report says baggage is clean but requests fail: compare the failing route with the Kubernetes Service and pods.</li>
 <li>Old errors remain after recovery: check a window that starts after the fix.</li>
 <li>You lost your alert name: run <code>(Get-Content .\scripts\.env.aetherion.json -Raw | ConvertFrom-Json).incidentAlertName</code></li>
-<li>The wizard closes without saving: check the plan list before you retry, so you don't create duplicates. <a class="mh-guide" href="../../help/sev1-plan/">Guide: Set up the Sev1 response plan</a></li>
+<li>The wizard closes without saving: check the plan list before you retry, so you don't create duplicates. After <strong>Create</strong>, select <strong>Refresh</strong>. <a class="mh-guide" href="../../help/sev1-plan/">Guide: Set up the Sev1 response plan</a></li>
+<li>The agent ends with a question such as "What incident or alert ID should I attach this to?": you don't need to answer.</li>
 <li>Monitoring Contributor is missing: run <code>.\scripts\grant-agent-monitor-access.ps1</code>, wait a few minutes, then ask your facilitator if it still fails.</li>
 </ul>
 </details>
@@ -2819,7 +2820,7 @@ Ask the agent for three cost levers and their reliability trade-offs, using only
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Azure SRE Agent MicroHack · Release 1.0.0-rc.20261130.1
+      Azure SRE Agent MicroHack · Release 1.0
     </div>
   
   
@@ -2850,15 +2851,15 @@ Ask the agent for three cost levers and their reliability trade-offs, using only
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../javascripts/consent.js?v=20261205a"></script>
+        <script src="../../javascripts/consent.js?v=20261205e"></script>
       
-        <script src="../../javascripts/progress.js?v=20261205a"></script>
+        <script src="../../javascripts/progress.js?v=20261205e"></script>
       
-        <script src="../../javascripts/a11y.js?v=20261205a"></script>
+        <script src="../../javascripts/a11y.js?v=20261205e"></script>
       
-        <script src="../../javascripts/journey.js?v=20261205a"></script>
+        <script src="../../javascripts/journey.js?v=20261205e"></script>
       
-        <script src="../../javascripts/enlarge.js?v=20261205a"></script>
+        <script src="../../javascripts/enlarge.js?v=20261205e"></script>
       
     
   </body>
