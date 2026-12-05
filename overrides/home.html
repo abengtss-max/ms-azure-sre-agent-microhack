@@ -117,7 +117,7 @@
       {%- endfor %}
       {%- for p in finish %}
       <a class="mh-ccard" href="{{ p.url | url }}">
-        <div class="mh-ccard__top"><span class="mh-iconbox mh-iconbox--warn">{{ icon("power-off") }}</span><span class="mh-ccard__act">Wrap up</span></div>
+        <div class="mh-ccard__top"><span class="mh-iconbox mh-iconbox--warn">{{ icon("power-off") }}</span><span class="mh-ccard__act">Last step</span></div>
         <h3>{{ p.title }}</h3><p>{{ p.meta.mh_card }}</p>
         <div class="mh-ccard__meta"><span class="mh-chip mh-chip--warn">{{ icon("flag") }}Last step for everyone</span></div>
       </a>

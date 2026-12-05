@@ -19,7 +19,7 @@ You create the report in [Challenge 1 · Part B](../challenges/01-onboard-and-ba
 1. Go to [sre.azure.com](https://sre.azure.com/) and open your agent.
 2. In the left menu, select **Live reports**.
 3. Select the **Aetherion Operations Baseline** card.
-4. Select **Reload** and wait until the panels refresh.
+4. Select **Reload**, the round arrow at the top right, and wait until the panels refresh. The report body may call it **Refresh data**.
 5. Check the time window and when the data was retrieved.
 6. Compare the values you need with the baseline in your [shift log](shift-log.md). For Challenge 1, compare two values with [Application Insights](verify-yourself.md#a-value-in-application-insights) for the same time window.
 
@@ -28,7 +28,10 @@ You create the report in [Challenge 1 · Part B](../challenges/01-onboard-and-ba
 Reload always shows current data. Saved report versions keep the layout, not old values, so compare against the baseline in your [shift log](shift-log.md).
 
 ??? question "If something looks wrong"
+    - Every cell says **Missing** in red for about 10 seconds while the report loads: wait.
     - Panels are empty or stale: check the subscription, resource group and time window, then select **Reload**.
+    - A table still shows the slow period after a fix: it covers the last 15 to 30 minutes. Look at the p95 chart under **Time trends**: the line drops right after the fix.
+    - A service row looks healthy during an outage: failures can show under another service, such as Gateway.
     - A chart looks fresh but a table shows older values: check the **Latest request** column, then reload again.
     - Failures show as 0.000%: select **Edit in chat** and ask to show small rates as <0.001%.
     - You want to change the report: select **Edit in chat** and describe the change.

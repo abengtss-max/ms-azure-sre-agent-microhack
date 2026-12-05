@@ -35,7 +35,7 @@
         {%- for k, label, href in chals %}{{ step(k, label, href, k) }}{% endfor %}
       </ol>
     </li>
-    <li class="mh-journey__group"><span class="mh-journey__label">Wrap up</span>
+    <li class="mh-journey__group"><span class="mh-journey__label">Last step</span>
       <ol class="mh-journey__steps">
         {%- set flag %}<span class="mh-i">{% include ".icons/mh/flag.svg" %}</span>{% endset %}
         {{ step("finish", "Finish", "challenges/finish/", flag) }}

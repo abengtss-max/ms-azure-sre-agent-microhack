@@ -227,6 +227,11 @@ function Get-ChallengeStartTime([int]$Number) {
 }
 
 function Write-CheckLine([string]$Label, [bool]$Pass, [string]$Fix = '', [string]$Evidence = '') {
+    if (-not $Pass -and $Label -like 'Optional*') {
+        # An optional step that was not done is not a failure: grey, no cross.
+        Write-Host ("  - {0} (optional, skipped)" -f $Label) -ForegroundColor Gray
+        return
+    }
     $mark = if ($Pass) { [string][char]0x2713 } else { [string][char]0x2717 }
     $detail = if ($Evidence) { " ($Evidence)" } else { '' }
     Write-Host ("  {0} {1}{2}" -f $mark, $Label, $detail) -ForegroundColor $(if ($Pass) { 'Green' } else { 'Yellow' })
@@ -327,8 +332,13 @@ function Confirm-Verified([string]$Prompt, [scriptblock]$Probe, [string]$Evidenc
         $script:VerificationEvidence.Add([pscustomobject]@{ Prompt = $Prompt; Type = 'objective'; Pass = [bool]$result; ProbeStatus = 'verified' })
         return [bool]$result
     }
-    $reason = if ($script:LastProbeError) { $script:LastProbeError } else { 'This setting is not available through the current verification API.' }
-    Write-Warning "The script can't check this itself: $reason"
+    $reason = if ($script:LastProbeError) { $script:LastProbeError } else { 'The script cannot read this setting.' }
+    if ($Prompt -like 'Optional*') {
+        Write-Host "  Optional step: the script cannot check it, so it asks you. Answer n if you skipped it." -ForegroundColor Gray
+    }
+    else {
+        Write-Warning "The script can't check this by itself, so it asks you. ($reason)"
+    }
     return Confirm-SelfAttest $Prompt -ProbeStatus 'unavailable' -Fix $Fix
 }
 
@@ -697,7 +707,7 @@ $script:Challenges = [ordered]@{
                 if ($t0) {
                     $mins = [int][math]::Round(([DateTime]::UtcNow - $t0).TotalMinutes)
                     Set-ProgressValue 'checkin-investigation-minutes' "$mins"
-                    Write-Host "  Check-in investigation: ${mins} min. Preserved as a task observation, not a memory-performance benchmark." -ForegroundColor Gray
+                    Write-Host "  Check-in investigation: ${mins} min." -ForegroundColor Gray
                 }
             }
             @{ Pass = $done; Detail = "symptom observed + read-only hypothesis formed=$done, minutes=$mins" }
@@ -749,6 +759,8 @@ $script:Challenges = [ordered]@{
         Title = 'Engineer the agent'
         Kind  = 'config'
         Start = {
+            # Extra A leaves its crew-burst traffic running. This extra adds no fault, so bring the load back to normal.
+            Set-Load 'normal'
             Write-Host "The platform is stable - the right time to invest in tooling." -ForegroundColor Gray
             Write-Host "Nothing is broken in this challenge; there is no fault to find." -ForegroundColor Gray
             Write-Host "Create a custom subagent specialized in AKS triage for the aetherion namespace,"
@@ -852,10 +864,16 @@ $script:Challenges = [ordered]@{
         Kind  = 'fault'
         Start = {
             Wait-OwnIncidentAlertClear
+            Write-Host "Setting up the incident in 5 steps. The command can be quiet for about 2 minutes in total." -ForegroundColor Gray
+            Write-Host "  Step 1 of 5 ..." -ForegroundColor Gray
             Invoke-Fault 'flight-ops' 'badimage'
+            Write-Host "  Step 2 of 5 ..." -ForegroundColor Gray
             Invoke-Fault 'crew-scheduling' 'slow-query'
+            Write-Host "  Step 3 of 5 ..." -ForegroundColor Gray
             Invoke-Fault 'booking' 'cpu-starve'
+            Write-Host "  Step 4 of 5 ..." -ForegroundColor Gray
             Invoke-Fault 'apim' 'bad-backend'
+            Write-Host "  Step 5 of 5 ..." -ForegroundColor Gray
             Set-Load 'major'
             Write-Host "Major incident: several services fail at once during a passenger surge, minutes" -ForegroundColor Red
             Write-Host "before peak departures. Flight Ops is dark, crew and check-in are degraded,"
@@ -1038,9 +1056,12 @@ function Test-AetherionChallenge([int]$Number) {
     $result = & $ch.Check
     if ($script:VerificationEvidence.Count -gt 0) {
         Set-ProgressValue "evidence-$Number" (ConvertTo-Json -InputObject $script:VerificationEvidence.ToArray() -Compress)
-        $passed = @($script:VerificationEvidence | Where-Object { $_.Pass }).Count
+        $required = @($script:VerificationEvidence | Where-Object { $_.Prompt -notlike 'Optional*' })
+        $optionalSkipped = @($script:VerificationEvidence | Where-Object { $_.Prompt -like 'Optional*' -and -not $_.Pass }).Count
+        $passed = @($required | Where-Object { $_.Pass }).Count
         Write-Host ""
-        Write-Host "  $passed of $($script:VerificationEvidence.Count) done." -ForegroundColor Gray
+        $note = if ($optionalSkipped -gt 0) { " ($optionalSkipped optional skipped)" } else { '' }
+        Write-Host "  $passed of $($required.Count) done.$note" -ForegroundColor Gray
     }
 
     # The raw key=value detail is for facilitators; set AETHERION_CHECK_DETAIL=1 to print it.

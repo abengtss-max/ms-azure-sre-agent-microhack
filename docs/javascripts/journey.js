@@ -46,8 +46,9 @@
       if (key === current) state = "current";
       else if (CHALLENGES.indexOf(key) > -1) state = done.has(key) ? "done" : (key === next && current.length > 1 && current !== "finish" ? "next" : "");
       else if (order.indexOf(key) > -1) {
-        var ci = order.indexOf(current);
-        state = (done.size > 0 || ci > order.indexOf(key)) ? "done" : "";
+        // Visiting a page does not mean its stage is done. Get ready shows done only once a challenge is complete
+        // (which needs setup), and the same on every page.
+        state = done.size > 0 ? "done" : "";
       }
       li.classList.remove("is-done", "is-current", "is-next");
       if (state) li.classList.add("is-" + state);
@@ -192,6 +193,8 @@
         : "You have marked " + n + " of 6 challenges complete. Still open: " + open.map(function (c) { return "Challenge " + c; }).join(", ") + ".";
     }
     document.querySelectorAll("[data-mh-when-complete]").forEach(function (el) { el.hidden = n < 6; });
+    var ex = document.querySelector("[data-mh-extras-text]");
+    if (ex && window.aetProgress && typeof window.aetProgress.extrasDone === "function") setText(ex, "Extras: " + window.aetProgress.extrasDone() + " of 2 done");
   }
 
   /* ---- keyboard access to the menu button (UX-009) ------------------------ */

@@ -10,7 +10,7 @@
     Schedule this health check daily at 08:00 UTC and report drift.
     ```
 
-2. Select **Automation** → **Scheduled tasks**. Check your task shows **On**.
+2. Select **Automation** → **Scheduled tasks**. Check your task shows **On**. The portal shows your local time: 08:00 UTC is 09:00 in Central Europe in winter.
 3. Open the task and select **Edit task**. Check **Frequency: Daily** and **Agent autonomy level: Review**.
 4. Check the task details name your app and forbid changes.
 5. Select **Cancel** to close without changing anything.
@@ -19,7 +19,7 @@
 
 **It worked if** your task is On and runs daily at 08:00 UTC.
 
-The portal shows your local time, so 08:00 UTC appears as 09:00 at GMT+1. That’s expected.
+The portal shows your local time, so 08:00 UTC can appear as 09:00 (GMT+1). That’s expected.
 
 The check posts into your baseline chat. During a later challenge it can report that challenge’s live incident.
 

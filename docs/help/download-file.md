@@ -2,7 +2,7 @@
 
 [← Challenge 6](../challenges/06-leadership-briefing.md). The agent shares files as a download link in its reply.
 
-1. Go to [sre.azure.com](https://sre.azure.com/) and open your agent, then open the chat that made the file. Wait for the reply to finish.
+1. Go to [sre.azure.com](https://sre.azure.com/) and open your agent, then open the chat that made the file. In Challenge 6 that is your Sev1 thread: **Incidents** → your alert → **Full page**. Wait for the reply to finish.
 2. Select the blue link for the leadership deck. It saves a `.pptx` file.
 3. Open it in PowerPoint and check every slide, including the speaker notes.
 4. Select the link for the engineering RCA and save it the same way.

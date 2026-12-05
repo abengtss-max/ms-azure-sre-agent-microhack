@@ -13,11 +13,13 @@ The one place every term is defined. Hover over or tab to an underlined term to 
 | Application Insights | Requests, dependencies, errors and response times for the app. |
 | Approval card | The card the agent shows before a change in Review mode. Approve or reject it there. |
 | Baseline | The normal values when everything is healthy, so you can spot a change later. |
+| Blast radius | What else a change or a failure can affect. |
 | Canary | A new version that gets a small share of traffic first. |
 | Connector | A connection that lets the agent read a tool, such as GitHub or Log Analytics. |
 | Deployment, pod | A deployment keeps copies of a service running; each copy is a pod. |
 | Drift | A change away from your baseline. |
 | Grafana | A dashboard tool: your second view for checking the agent. |
+| Grounded | The agent uses your own runbooks, not only general advice. |
 | HPA | Horizontal Pod Autoscaler: adds or removes copies of a service as load changes. |
 | Image tag | The version label of a container image. |
 | Incident thread | The chat the agent opens by itself when your Sev1 plan picks up an alert. |
@@ -35,6 +37,7 @@ The one place every term is defined. Hover over or tab to an underlined term to 
 | Operations Center | Aetherion’s live dashboard: service health, risk and business impact. |
 | Origin service | The service causing a problem that its neighbors suffer from. |
 | PAT | Personal access token, a GitHub credential. Keep it out of chat. |
+| Query path | How the database finds the rows a request needs. |
 | RBAC | Role-based access control: Azure roles decide what an identity may do. |
 | RCA | Root cause analysis: what happened, why, and what will change. |
 | Reader | The Azure role that can see everything and change nothing. |
@@ -49,3 +52,4 @@ The one place every term is defined. Hover over or tab to an underlined term to 
 | Skill | A reusable procedure the agent follows when you name it. |
 | Subagent | A specialist agent with its own instructions and tools. |
 | Tier 0 | The most business-critical services: when they fail, the airline stops. |
+| Triage | A first check of what is wrong and how serious it is. |

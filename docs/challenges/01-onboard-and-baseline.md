@@ -3,12 +3,12 @@ title: Onboard and baseline
 description: Set up the agent, record a healthy baseline and save a live report for later incidents.
 mh_step: "1"
 mh_challenge: 1
-mh_story: "Your first shift starts quiet. You and Aria use it to learn what healthy looks like. Nothing is broken yet: you create the agent, connect it to your app's code, logs and resource group, and record today's normal numbers, so you can spot what changes in later challenges."
+mh_story: "Your first shift starts quiet. You and Aria use it to learn what healthy looks like. Nothing is broken yet. You create the agent, connect it to your app, and write down today's normal numbers. Later you compare against them."
 mh_story_image: assets/storyboard/img-challenge-1.webp
 mh_story_alt: "Sam and Aria at the start of a quiet shift in the Global Operations Center. Speech bubbles: “First job: learn what ‘healthy’ looks like.” “In Review mode, I ask you before I change anything in Azure.”"
 mh_goal: Set up the agent, record a baseline and save a live report.
 mh_mode: Review
-mh_access: broader than Reader
+mh_access: reads Azure, can change the cluster
 mh_tags:
   - { text: No fault added, icon: circle-check }
 mh_card: Set up the agent and record what healthy looks like.
@@ -35,11 +35,11 @@ It breaks nothing: it connects your terminal to the cluster, prints a short brie
 ### <span class="mh-part__tag">Part A</span> Create and connect your agent { #part-a-create-and-connect-your-agent }
 
 !!! warning "Keep access narrow"
-    Create a GitHub token for your app copy first: the GitHub sign-in asks for all your repositories. Connect only that copy and `rg-aetherion`. Cancel any **Grant permissions** card. [Guide: Use a token](../help/connect-agent.md#use-a-token){ .mh-guide }
+    Create a GitHub token for your app copy first: the GitHub sign-in asks for all your repositories. Connect only that copy and `rg-aetherion`. When you open the agent, a **Team onboarding** chat can start by itself. If it shows **Grant permissions** cards, select **Cancel**. [Guide: Use a token](../help/connect-agent.md#use-a-token){ .mh-guide }
 
 1. Open [sre.azure.com](https://sre.azure.com/) with the account that owns your subscription and select **Create agent**. Pick your subscription and `rg-aetherion`. [Guide: Create agent](../help/create-agent.md){ .mh-guide }
-2. Keep **OpenAI (1x) · Preferred** as the model provider, because it's covered by the EU Data Boundary and keeps your agent's data in the EU, and leave Agent mode on **Review**.
-3. After deployment, select **Set up your agent**, then **Full setup**.
+2. Keep the model provider **OpenAI (1x) · Preferred**: it keeps your data in the EU. Leave Agent mode on **Review**.
+3. After deployment, the agent opens on its setup page. Select **Full setup**.
 4. Connect your app copy with the token (**PAT**), the `aetherion-law` workspace and **Reader** on `rg-aetherion`. [Guide: Connect your agent](../help/connect-agent.md){ .mh-guide }
 
 </div>
@@ -48,7 +48,7 @@ It breaks nothing: it connects your terminal to the cluster, prints a short brie
 
 ### <span class="mh-part__tag">Part B</span> Baseline and live report { #part-b-baseline-and-live-report }
 
-1. Start a new chat and paste the baseline prompt. Copy the time and values into your [shift log](../help/shift-log.md).
+1. Start a new chat and paste the baseline prompt. Copy the time and values into your [shift log](../help/shift-log.md). Chats rename themselves, so also write the chat's new name in your shift log.
 
     ```text { .mh-prompt title="Baseline prompt · paste into a new chat" }
     Generate a healthy baseline for the aetherion namespace: services, ready
@@ -68,7 +68,7 @@ It breaks nothing: it connects your terminal to the cluster, prints a short brie
     AI analysis. Mark missing data as missing, never as healthy.
     ```
 
-3. Open the saved report, select **Reload** and check two values against Application Insights. [Guide: Check a value](../help/verify-yourself.md#a-value-in-application-insights){ .mh-guide }
+3. Open the saved report, select **Reload** (the round arrow at the top right) and check two values against Application Insights. [Guide: Check a value](../help/verify-yourself.md#a-value-in-application-insights){ .mh-guide }
 
 </div>
 
@@ -90,7 +90,7 @@ It breaks nothing: it connects your terminal to the cluster, prints a short brie
 
 <div class="mh-stage mh-stage--check" markdown>
 
-## Check your work { #check }
+## Check your work <span id="check-your-work"></span> { #check }
 
 <div class="mh-done" markdown>
 

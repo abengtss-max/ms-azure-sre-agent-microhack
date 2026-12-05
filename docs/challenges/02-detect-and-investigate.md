@@ -8,7 +8,7 @@ mh_story_image: assets/storyboard/img-challenge-2.webp
 mh_story_alt: "Sam and Aria investigate the slow check-in read-only. Speech bubbles: “Is check-in slow because something broke, or just busy?” “Read-only. Let’s correlate latency with CPU and replicas first.”"
 mh_goal: Find the likely cause from two signals, without changing production.
 mh_mode: Review
-mh_access: broader than Reader
+mh_access: reads Azure, can change the cluster
 mh_tags:
   - { text: Continues in Challenge 3, icon: arrow-right }
 mh_card: Find why check-in is slow, changing nothing.
@@ -35,7 +35,7 @@ It slows check-in on purpose and doesn't say how: finding the cause is your job.
 3. Start a new chat and paste the prompt.
 
     ```text { .mh-prompt title="Prompt · paste into a new chat with the agent" }
-    Check-in has slowed to a crawl. Investigate read-only. Correlate duration,
+    Check-in is very slow. Investigate read-only. Compare duration,
     CPU, replicas, dependencies, load and recent changes, then give the most
     likely cause with supporting evidence. Change nothing.
     ```
@@ -55,7 +55,7 @@ It slows check-in on purpose and doesn't say how: finding the cause is your job.
 
 <div class="mh-stage mh-stage--check" markdown>
 
-## Check your work { #check }
+## Check your work <span id="check-your-work"></span> { #check }
 
 <div class="mh-done" markdown>
 
@@ -86,13 +86,13 @@ It slows check-in on purpose and doesn't say how: finding the cause is your job.
 
 ??? tip "Hints"
     - Compare the change from your baseline, not unrelated time windows.
-    - High latency with low CPU points to waiting, not saturation.
+    - High latency with low CPU points to waiting, not a full load.
     - Compare the live configuration with the manifest in your connected repository.
     - Cross-check the change in the Operations Center and Application Insights. [Guide: Find your links](../help/find-your-links.md){ .mh-guide }
     - Learn more: [Deep investigation](https://learn.microsoft.com/azure/sre-agent/deep-investigation) · [Root cause analysis](https://learn.microsoft.com/azure/sre-agent/root-cause-analysis)
 
 ??? bug "Something isn't working"
-    - The agent gives vague answers: ask for booking duration, dependency durations, CPU, replicas and rollout history over the last 30 minutes.
+    - The agent gives vague answers: ask for booking duration, dependency durations, CPU, replicas (copies of a service) and the list of versions (rollout history) over the last 30 minutes.
     - The report still looks healthy: new data can take a few minutes to appear. Reload again.
     - The agent offers to change something: say "Change nothing" and ask for a proposal only.
 

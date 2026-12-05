@@ -67,11 +67,11 @@ mh_phead:
 === "GitHub Codespace<small>Nothing to install</small>"
 
     1. Sign in to [github.com](https://github.com) with your GitHub account.
-    2. Raise the idle timeout, because a Codespace stops when idle: open your [Codespaces settings on GitHub](https://github.com/settings/codespaces), set **Default idle timeout** to `240` minutes and select **Save**.
+    2. Raise the idle timeout, because a Codespace stops when idle: open your [Codespaces settings on GitHub](https://github.com/settings/codespaces). It opens in this tab. Scroll down to **Default idle timeout**, set it to `240` minutes and select **Save**. Then come back to this page.
     3. Open the [lab repository](https://github.com/abengtss-max/ms-azure-sre-agent-microhack). Select **Code** → **Codespaces** → **Create codespace on main**.
-    4. Wait for the editor to open in your browser. The first start takes a few minutes.
-    5. If the editor asks whether you trust the folder, select **Trust Folder & Continue**.
-    6. Open a terminal: select **Terminal** → **New Terminal**. The prompt starts with `PS`. If it doesn't, type `pwsh` and press Enter.
+    4. Wait for the editor to open in your browser. The first start takes a few minutes. If the editor doesn't open, select the Codespace name under **Code** → **Codespaces**.
+    5. If the editor asks whether you trust the folder, select **Trust Folder & Continue**. It can ask twice.
+    6. A terminal opens at the bottom. If it doesn't, select ☰ → **Terminal** → **New Terminal**. The prompt starts with `PS`. If it doesn't, type `pwsh` and press Enter.
     7. Check that you're in PowerShell 7:
 
         ```powershell title="Codespace terminal"
@@ -171,7 +171,7 @@ mh_phead:
 
 1. Open the [aetherion-airops-platform](https://github.com/abengtss-max/aetherion-airops-platform) template on GitHub.
 2. Select **Use this template** → **Create a new repository** (not Fork).
-3. Name it `aetherion-airops-platform` and select **Private**: the form may default to Public. If the name is taken, add your initials and use that name later.
+3. Under **Owner**, choose your own account. Name the copy `aetherion-airops-platform` and select **Private**: the form may default to Public. If the name is taken, add your initials, for example `aetherion-airops-platform-ab`. Write the name in your shift log: you need it in Challenge 1.
 
 Next, get the lab scripts. In a Codespace or the dev container you already have them: skip to Sign in.
 
@@ -191,14 +191,22 @@ Every command on this site runs in this folder. In a new window, go back with `S
 
 ## Sign in { #sign-in }
 
-1. Sign in. `az login` opens a browser window: pick the account your facilitator gave you for this subscription. In a Codespace, use `az login --use-device-code` instead, then open the address it prints and type the code.
+1. On your own computer, sign in. `az login` opens a browser window: pick the account your facilitator gave you for this subscription.
 
     ```powershell title="PowerShell 7 · in the lab folder"
     az login
     ```
 
-2. If `az login` lists several subscriptions, press Enter to keep the default.
-3. Select your subscription. Replace `<assigned-subscription-id>` with the ID your facilitator gave you, then check that **subscriptionId** in the table matches it:
+2. In a Codespace, use this command instead. Open the address it prints and type the code.
+
+    ```powershell title="Codespace terminal · in the lab folder"
+    az login --use-device-code
+    ```
+
+    On **Approve sign-in on another device**, select the grey **Approve** button, not the blue **This wasn't me** button. The page may say "United States": that is where your Codespace runs.
+
+3. If `az login` lists several subscriptions, press Enter to keep the default.
+4. Select your subscription. Replace `<assigned-subscription-id>` with the ID your facilitator gave you, then check that **subscriptionId** in the table matches it:
 
     ```powershell title="PowerShell 7 · in the lab folder"
     az account set --subscription "<assigned-subscription-id>"
@@ -219,7 +227,8 @@ Keep this window open until the script ends: closing it stops the setup. On your
 
 !!! info "What to expect"
     - A **Still working** line each minute is normal. While you wait, read [Meet Aetherion](overview.md).
-    - Success ends with **Ready for you to start the MicroHack**. A **[PENDING]** request-logs line is fine: [why](../reference/troubleshooting.md#setup).
+    - Success shows **All checks passed** and a **READY** banner. The line **Ready for you to start the MicroHack** is in the timing table under it. A **[PENDING]** request-logs line is fine: [why](../reference/troubleshooting.md#setup).
+    - In a Codespace, **could not open automatically** next to the links is normal. Copy the links into your shift log.
 
 ```text { .mh-output title="What you'll see (shortened)" }
 STEP 1/7  Checking capacity and agent prerequisites
@@ -271,7 +280,7 @@ Ready for you to start the MicroHack
 
 ### Before Challenge 1
 
-- [ ] the script ends with **Ready for you to start the MicroHack** (a **[PENDING]** request-logs line is fine)
+- [ ] the script shows **All checks passed** and the READY banner (a **[PENDING]** request-logs line is fine)
 - [ ] your [shift log](../help/shift-log.md) has the Operations Center link, the Grafana link, your resource group and your alert name. [Guide: Find your links](../help/find-your-links.md){ .mh-guide }
 
 </div>

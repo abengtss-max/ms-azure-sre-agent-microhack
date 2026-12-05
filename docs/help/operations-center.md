@@ -4,7 +4,7 @@
 
 **Before you start:** you have the Operations Center link in your [shift log](shift-log.md).
 
-1. Open the Operations Center link from your [shift log](shift-log.md) and read Service Health. Each tile is a service. Green is healthy, amber is degraded and red is down.
+1. Open the Operations Center link from your [shift log](shift-log.md). Press F5 to reload the page: an open tab can show old values. Then read Service Health. Each tile is a service. Green is healthy, amber is degraded and red is down.
 2. Check Operational Risk, Active Incidents and Business Impact to see how serious it is.
 3. Check P95 Latency and Error Rate. Write the values in your shift log when it's healthy, so you can compare later.
 4. Read Service Health Detail for each service's state and latency.
@@ -19,5 +19,5 @@ The five tiles are Flight Ops, Crew Scheduling, Booking & Check-in, Baggage and 
 The Operations Center shows right now; your live report shows the trend and failure rate. It doesn't go through API Management, so a green tile can still hide a broken front door. [Check it yourself](verify-yourself.md)
 
 ??? question "If something looks wrong"
-    - Tiles show **Connecting** or stay empty: wait a few seconds. The page refreshes every 2 seconds.
+    - Tiles show **Connecting** or stay empty: wait a few seconds, then press F5. A tab you left open in the background can show old values.
     - Lost the link: see [Find your links](find-your-links.md).

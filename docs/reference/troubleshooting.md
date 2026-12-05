@@ -41,7 +41,7 @@ mh_phead:
     **Fix:** read the list. Type your resource group name to continue, or press Enter to stop; nothing is deleted if you stop. Azure deletes the failed attempt in the background while setup builds again in the next EU region, in a new resource group (for example `rg-aetherion-r1`). You do not wait for the deletion: expect about 18 minutes from your confirmation. If you stopped and want to continue later, run `.\scripts\provision-environment.ps1 -SubscriptionId "<id>" -Relocate`. Then use the region and resource group setup prints.
 
 ??? question "Setup refuses to delete a resource group"
-    **Why:** before it deletes anything, setup checks that your own setup run created the group, that the group holds only what setup creates, and that nothing locks it. If it can't prove that, it stops. Nothing was deleted and your settings are unchanged.
+    **Why:** setup deletes a group only if your own setup run created it, it holds only what setup creates, and nothing locks it. If it can't prove that, it stops. Nothing was deleted and your settings are unchanged.
 
     **Fix:** tell your facilitator the group name and the message. Leave the group in place; your facilitator will deal with it.
 
@@ -76,7 +76,7 @@ mh_phead:
     **Fix:** get `release-images.json` from your facilitator and run setup again. For a pod that won’t start, run `kubectl describe pod <name> -n aetherion`.
 
 ??? question "Setup says the request logs are still arriving"
-    **Why:** you can start the MicroHack now. Setup has confirmed that requests reach Application Insights, which is what the Sev1 alert needs. The request *logs* behind the Grafana report normally appear within about 2 to 5 minutes. This is Azure, not your setup. If the same resource group name was deleted and rebuilt within the last 14 days, Azure brings back the old Log Analytics workspace and the logs can take about 30 minutes.
+    **Why:** you can start the MicroHack now. Setup has confirmed that requests reach Application Insights, which is what the Sev1 alert needs. The request *logs* behind the Grafana report normally appear within about 2 to 5 minutes. This is Azure, not your setup. Rebuilt a deleted resource group within 14 days? Azure reuses the old log workspace, and logs can take about 30 minutes.
 
     **Fix:** nothing, and you do not need to wait. Before Challenge 1's live report, confirm with `.\scripts\04-validate.ps1 -TelemetryLogsOnly`. If the logs are still missing after 30 minutes, ask your facilitator.
 

@@ -1,9 +1,9 @@
 # Approve an action
 
-[← Challenge 3](../challenges/03-controlled-recovery.md). In Review mode, the agent asks before it changes your Azure resources.
+[← Challenge 3](../challenges/03-controlled-recovery.md) and [Extra A](../challenges/extra-a-ground-the-agent.md). In Review mode, the agent asks before it changes your Azure resources.
 
 1. Go to [sre.azure.com](https://sre.azure.com/) and open your agent, then open the chat that holds the plan. Read the plan.
-2. Tell the agent to go ahead:
+2. Tell the agent to go ahead. In Challenge 3, paste:
 
     ```text { .mh-prompt title="Prompt · paste into the same chat" }
     Apply the booking fix now.
@@ -21,5 +21,7 @@ The card appears only when the agent tries a change, not when it proposes a plan
 
 ??? question "If something looks wrong"
     - No card: ask the agent to apply the plan.
+    - The card hides the command (it shows a redacted text): select **Cancel**, then ask the agent to name the exact command and why it needs it. Approve when you can read the command.
+    - Card titles can sound like changes. Judge a card by the command line on it.
     - Access denied: read the error and ask your facilitator. Keep the agent’s access as it is.
     - Lost your chat: find it with **Search chats and pages**.

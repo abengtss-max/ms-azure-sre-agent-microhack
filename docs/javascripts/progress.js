@@ -32,6 +32,13 @@
   window.aetProgress = {
     completed: function () { return Array.from(load()).map(String); },
     persisted: function () { return mayPersist(); },
+    // How many of the two extras have every "You're done when" item ticked (saved, or for this tab only).
+    extrasDone: function () {
+      var all = loadChecks();
+      return ["extra-a-ground-the-agent", "extra-b-engineer-the-agent"].filter(function (slug) {
+        return Object.keys(all).some(function (k) { return k.indexOf("/" + slug + "/#done") !== -1; });
+      }).length;
+    },
     onChange: function (fn) { if (typeof fn === "function") changeListeners.push(fn); }
   };
 
@@ -178,10 +185,13 @@
       box.addEventListener("change", function () {
         var all = loadChecks();
         var now = [];
-        document.querySelectorAll(".md-content .task-list-control input[type=checkbox]").forEach(function (b, j) {
+        var boxesNow = document.querySelectorAll(".md-content .task-list-control input[type=checkbox]");
+        boxesNow.forEach(function (b, j) {
           if (b.checked) now.push(j);
         });
         if (now.length) all[page] = now; else delete all[page];
+        // Finish counts an extra as done when every item on its page is ticked.
+        if (now.length && now.length === boxesNow.length) all[page + "#done"] = [1]; else delete all[page + "#done"];
         saveChecks(all);
       });
     });

@@ -3,7 +3,7 @@
 [← Challenge 4](../challenges/04-autonomous-recovery.md#part-a-let-the-agent-fix-it) and [Challenge 6](../challenges/06-leadership-briefing.md). In Review mode the agent waits for your approval. In Autonomous mode it acts within its permissions.
 
 1. Go to [sre.azure.com](https://sre.azure.com/) and open your agent. Then open **Settings** → **General**.
-2. Beside **Agent mode**, select **Edit**.
+2. Beside **Agent mode**, select the pencil icon (**Edit**).
 3. Choose **Review** or **Autonomous**, then select **Save**.
 4. Wait until **General** shows the new mode. Saving can take a moment.
 

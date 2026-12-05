@@ -3,12 +3,12 @@ title: Leadership briefing
 description: Brief non-technical leadership with a short editable PowerPoint deck, and hand over a separate engineering RCA.
 mh_step: "6"
 mh_challenge: 6
-mh_story: "Boarding resumes, but green tiles don't close the incident. You brief Elena and leadership. Nothing is broken now. In your Sev1 thread, the agent turns the evidence it gathered into a six-slide deck for leaders and a technical RCA (root-cause analysis) for engineers, and you check both."
+mh_story: "Boarding resumes, but green tiles don't close the incident. You brief Elena and leadership. Nothing is broken now. In your Sev1 thread, the agent makes a six-slide deck for leaders and a root-cause report (RCA) for engineers. You check both."
 mh_story_image: assets/storyboard/img-challenge-8.webp
 mh_story_alt: "Sam briefs Elena and airline leadership on the resolved major incident as boarding resumes. Speech bubbles: “Impact, root cause, recovery, and what we’ll do differently.” “Clear enough for the board. Well flown.”"
 mh_goal: "Make a leadership deck in PowerPoint and a separate engineering RCA."
 mh_mode: Review
-mh_access: broader than Reader
+mh_access: reads Azure, can change the cluster
 mh_tags: []
 mh_card: Brief the airline's leaders on what happened.
 ---
@@ -18,6 +18,9 @@ mh_card: Brief the airline's leaders on what happened.
 ## Start { #start }
 
 Start this challenge after Challenge 5 has passed. By then the agent's autonomous work is finished and every service is fixed.
+
+!!! warning "First turn your Sev1 plan Off"
+    The command changes the passenger load. This can cause a few failed requests. Then your Sev1 alert fires again, and your plan starts a second investigation on its own. Turn the plan Off before you run the command. [Guide: Turn the Sev1 plan Off](../help/sev1-plan.md#turn-it-off){ .mh-guide }
 
 ```powershell title="PowerShell 7 · in the lab folder"
 .\scripts\start-challenge.ps1 6
@@ -31,11 +34,11 @@ It adds no fault and brings the passenger load back to normal. Continue when eve
 
 ## Do <span id="prompt"></span> { #steps }
 
-1. Switch **Agent mode** back to **Review**, so the agent asks you before it changes anything while it writes the files. [Guide: Switch agent mode](../help/agent-mode.md){ .mh-guide }
+1. Switch **Agent mode** back to **Review**, so the agent asks you before it changes anything while it writes the files. Agent mode covers chats only: your response plan has its own setting, which is why it must stay Off. [Guide: Switch agent mode](../help/agent-mode.md){ .mh-guide }
 2. Reload your live report. Add the current values to your [shift log](../help/shift-log.md). [Guide: Reload your live report](../help/live-report.md#reload-it){ .mh-guide }
-3. Open your Challenge 5 thread: **Incidents**, your alert, then **Full page**.
+3. Open your Challenge 5 thread: **Incidents**, your alert, then **Full page**. Pick the row from the day of Challenge 5.
 
-    !!! warning "Stay in the Sev1 thread"
+    !!! info "Stay in the Sev1 thread"
         A new chat doesn't hold the evidence the agent gathered.
 
 4. Paste the prompt. It is complete: you add nothing.
@@ -76,14 +79,14 @@ It adds no fault and brings the passenger load back to normal. Continue when eve
     are one sample from one team, not a benchmark.
     ```
 
-5. Download both files and open the deck. Check it against the [leadership deck checklist](../help/leadership-deck.md). [Guide: Download a file from chat](../help/download-file.md){ .mh-guide }
+5. Download both files and open the deck. Check it against the [leadership deck checklist](../help/leadership-deck.md). The files can contain your sign-in name and Azure IDs, so keep them inside the lab. [Guide: Download a file from chat](../help/download-file.md){ .mh-guide }
 6. Check the RCA holds the technical detail and the deck holds none.
 
 </div>
 
 <div class="mh-stage mh-stage--check" markdown>
 
-## Check your work { #check }
+## Check your work <span id="check-your-work"></span> { #check }
 
 <div class="mh-done" markdown>
 
@@ -108,7 +111,7 @@ It adds no fault and brings the passenger load back to normal. Continue when eve
 
 Finished early? Do the [extras](extra-a-ground-the-agent.md) before [Finish](finish.md): it asks you to remove what they need.
 
-<p><a class="mh-nextcard" href="../finish/"><small>Next</small><b>Finish and switch off</b><span>Switch off what can still act, then tell us how it went.</span></a></p>
+<p><a class="mh-nextcard" href="../finish/"><small>Next</small><b>Finish and switch off</b><span>Switch off what can still act, then tell us how it went. Do the extras first if you want them.</span></a></p>
 
 </div>
 
@@ -122,6 +125,7 @@ Finished early? Do the [extras](extra-a-ground-the-agent.md) before [Finish](fin
 
 ??? bug "Something isn't working"
     - Agent mode still says Autonomous: wait for it to show Review. [Guide: Switch agent mode](../help/agent-mode.md){ .mh-guide }
+    - A second **[Sev1]** thread appeared: your plan was still On when the load changed. Leave that thread, turn the plan Off, and keep working in your Challenge 5 thread.
     - The agent says it has no evidence: you left your Sev1 thread. Go back to it.
     - The download link fails: reopen the chat, retry once, then ask for a fresh file. [Guide: Download a file from chat](../help/download-file.md){ .mh-guide }
 

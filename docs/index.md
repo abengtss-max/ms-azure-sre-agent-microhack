@@ -30,7 +30,7 @@ mh_stages:
   - icon: users
     title: Meet the team and the agent
     text: Meet Aetherion AirOps, the people you work with, and the two controls you use all day.
-    chip: About 5 min read
+    chip: About 7 min read
     chip_icon: book-open
   - icon: list-checks
     title: Six challenges
@@ -46,11 +46,11 @@ mh_needs_title: Check you have everything
 mh_needs_lead: Five minutes now saves a blocked setup later.
 mh_needs:
   - text: An Azure subscription from your facilitator
-    note: You are Owner of it. Keep its subscription ID at hand.
+    note: You are Owner of it. Keep its subscription ID ready.
   - text: A GitHub account
     note: You copy the app repository into your own private repository.
   - text: PowerShell 7, Azure CLI, kubectl, Helm and Git
-    note: "Set up walks you through installing them on Windows, step by step. Or install nothing: use a GitHub Codespace or the dev container."
+    note: "Set up shows you how to install them on Windows, step by step. Or install nothing: use a GitHub Codespace or a ready-made Docker setup (the Dev container tab)."
   - text: PowerPoint
     note: To open the leadership deck you create in Challenge 6.
   - text: A text file for your shift log
@@ -74,7 +74,7 @@ mh_good_to_know:
     link_text: Privacy
 
 mh_cards_title: "Your shift: six challenges"
-mh_cards_lead: Each one builds on the last. Challenge 3 continues Challenge 2, and Challenge 5 needs the plan from Challenge 4.
+mh_cards_lead: Each one uses what you did before. Challenge 3 continues Challenge 2, and Challenge 5 needs the plan from Challenge 4.
 mh_cards_action: { text: Read the story, link: getting-started/overview/ }
 
 mh_moves_title: The same three moves each time
@@ -105,6 +105,6 @@ mh_help:
   - icon: users
     tone: ok
     title: Your facilitator
-    text: Say which step failed and what the error says. Never share your settings file, tokens or kubeconfig.
+    text: Say which step failed and what the error says. Never share your settings file, tokens or cluster sign-in file (kubeconfig).
     link: reference/troubleshooting/#still-stuck
 ---

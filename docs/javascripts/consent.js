@@ -103,6 +103,7 @@
 
     box.appendChild(el("p", "aet-consent-desc",
       "This site keeps your progress in your own browser: no account, no tracking. " +
+      "If you reject, your progress lasts only until you reload or close this tab. " +
       "The theme saves your light or dark setting whatever you choose. " +
       "Change your choice any time on the " +
       '<a href="' + rootRelative("reference/privacy/") + '">privacy and storage</a> page.'));

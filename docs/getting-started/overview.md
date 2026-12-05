@@ -2,7 +2,7 @@
 title: Meet Aetherion
 mh_step: meet-aetherion
 mh_phead:
-  eyebrow: Get ready · 2 of 3 · about 3 min read
+  eyebrow: Get ready · 2 of 3 · about 4 min read
   title: Meet Aetherion AirOps
   lead: A fictional airline operations platform on Microsoft Azure. It runs flight operations, crew scheduling, check-in, baggage tracking and the dashboards controllers watch every shift.
   art_path: assets/storyboard/img-intro-0.webp
@@ -16,7 +16,7 @@ mh_phead:
 
 ## Why it matters { #why-it-matters }
 
-It’s Tier 0: when it slows down, aircraft don’t leave on time. Slow check-in strands passengers at the gate. A crew-scheduling outage means nobody can confirm who’s legal to fly.
+It’s one of the most important services: when it slows down, aircraft don’t leave on time. Slow check-in leaves passengers waiting at the gate. A crew-scheduling outage means nobody can confirm who’s allowed to fly.
 
 Today you join as the new reliability team. You run a shift in the Global Operations Center and use Azure SRE Agent to investigate and fix incidents. You decide what it may do, and when.
 
@@ -51,7 +51,7 @@ You meet them as the day goes on. You don’t need to remember them now.
 
     ---
 
-    Wants incidents fixed safely, with a human in the loop, and explained in business terms.
+    Wants incidents fixed safely, with a person approving each step, and explained in business terms.
 
 -   ![Portrait of Marco Bianchi](../assets/cast/marco.webp){ .cast-portrait loading=lazy }
 
@@ -59,7 +59,7 @@ You meet them as the day goes on. You don’t need to remember them now.
 
     ---
 
-    Can’t release a flight until he knows which crew are rested and legal to fly.
+    Can’t release a flight until he knows which crew are rested and allowed to fly.
 
 -   ![Portrait of Priya Nair](../assets/cast/priya.webp){ .cast-portrait loading=lazy }
 
@@ -93,6 +93,6 @@ Finished early? Extra A gives the agent Aetherion’s runbooks. Extra B builds a
 - Keep your [shift log](../help/shift-log.md) up to date. Later challenges need it.
 
 !!! success "Your shift starts now"
-    The Operations Center is green, Aria is waiting, and nothing is on fire yet. Find out what healthy looks like before something isn’t.
+    The Operations Center is green, Aria is waiting, and nothing is broken yet. Find out what healthy looks like before something isn’t.
 
     [Next: Meet the SRE Agent](sre-agent-fundamentals.md){ .md-button .md-button--primary }

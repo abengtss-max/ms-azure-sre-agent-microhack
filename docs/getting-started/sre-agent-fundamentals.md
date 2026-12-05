@@ -6,7 +6,7 @@ mh_phead:
   title: Meet Azure SRE Agent
   lead: An AI teammate for running production on Azure. It investigates incidents, explains the likely cause with evidence and fixes them, with your approval or within limits you set.
   chips:
-    - { text: You start read-only and earn autonomy, icon: user-check, kind: review }
+    - { text: You start read-only and give it more freedom step by step, icon: user-check, kind: review }
 ---
 
 ## What it does { #what-it-does }
@@ -22,23 +22,23 @@ mh_phead:
 
 | Control | Options | What it decides |
 |---|---|---|
-| Permissions (Azure RBAC) | Reader | The level you pick; the agent’s real access is wider (see below) |
+| Permissions (Azure roles) | Reader | The level you pick; the agent’s real access is wider (see below) |
 | Agent mode | Review or Autonomous | Whether it waits for your approval |
 
-You start read-only and earn autonomy.
+You start read-only. You give it more freedom step by step.
 
 ## What it can access in this lab
 
-“Reader” is the name of the permission level you choose. The agent’s real access is wider, so judge autonomy by this list, not by the name:
+Reader is only the name of the starting level. In this lab the agent can also change things inside the cluster, so judge its freedom by this list, not by the name:
 
 | Where | What the agent can do |
 |---|---|
-| `rg-aetherion` | Read everything. Monitoring Contributor lets it change alert rules and monitoring settings. Its Kubernetes credential is cluster-admin on this cluster, so treat it as able to change anything in the cluster. |
+| `rg-aetherion` | Read everything. Monitoring Contributor lets it change alert rules and monitoring settings. It has full rights inside the cluster, so treat it as able to change anything there. |
 | Your API Management instance | API Management Service Contributor, from Challenge 4: it can change API policies. |
 | Your subscription | Monitoring Contributor, from Challenge 4, so it can acknowledge alerts. |
 | Your own rights | None, unless you select **Grant permissions** on a card. Select **Cancel** instead. |
 
-In Review mode the agent asks before supported Azure changes. The real guardrails are what you approve and the limits you set, not the role names.
+In Review mode the agent asks before supported Azure changes. The real limits are what you approve and the limits you set, not the role names.
 
 [![The agent portal: the left menu used in every challenge, from Operations hub to Settings](../assets/howto/agent-portal-overview.png){ loading=lazy }](../assets/howto/agent-portal-overview.png)
 

@@ -5,7 +5,7 @@ mh_step: "5"
 mh_challenge: 5
 mh_story: "Peak departures are close when flight operations, crew scheduling, check-in and the API front door fail at once. Your Sev1 alert fires, and your plan from Challenge 4 wakes Aria, who starts fixing on its own. When Aria has finished its first pass, you, Elena and Marco check its work and lead the rest of the recovery."
 mh_story_image: assets/storyboard/img-challenge-7.webp
-mh_story_alt: "Sam, Elena and Marco, the crew duty manager, lead the major-incident recovery with Aria before peak departure. Speech bubbles: “Fix what affects passengers most first.” “Get us flying before peak departure.” “I can’t release flights until crew scheduling works!”"
+mh_story_alt: "Sam, Elena and Marco, the crew duty manager, lead the major-incident recovery with Aria before peak departure. On the wall screen, Flight Ops, API Front Door, Booking / Check-in and Crew are red; every other service is green. Speech bubbles: “Fix what affects passengers most first.” “Get us flying before peak departure.” “I can’t release flights until crew scheduling works!”"
 mh_goal: Check what the agent did, then lead the recovery.
 mh_mode: Autonomous
 mh_mode_note: (your Sev1 plan)
@@ -27,8 +27,8 @@ Before you start, [check](04-autonomous-recovery.md#part-b-prepare-the-sev1-plan
 What happens after you run it:
 
 1. If your Challenge 4 alert is still open, the script waits. It checks every 30 seconds, for up to 12 minutes, and prints "still firing...". An open alert can't fire again, and only a new alert starts your Sev1 plan. If the script stops after 12 minutes, wait a few minutes and run it again.
-2. It breaks four services at once (Flight Ops, Crew Scheduling, Booking and API Management) and raises the passenger load.
-3. Within a couple of minutes your alert fires: Incidents shows a new row whose title starts with `[Sev1]`.
+2. It breaks four services at once (Flight Ops, Crew Scheduling, Booking and API Management) and raises the passenger load. The command prints Step 1 of 5 to Step 5 of 5. It can be quiet for up to 2 minutes between steps. That is normal.
+3. Within a couple of minutes your alert fires: Incidents shows a new row. Select **Refresh** if you don't see it yet.
 4. Your Sev1 plan starts the agent in Autonomous mode. It starts fixing before you open the thread.
 
 </div>
@@ -37,9 +37,10 @@ What happens after you run it:
 
 ## Do <span id="prompt"></span> { #steps }
 
-1. Open **Incidents**, select your alert, then **Full page**. Pick the row created today: its title starts with `[Sev1]`. Work in this thread.
-2. Wait until the agent has finished its first pass: the thread's status changes from In progress to Completed. This took about 9 minutes in our test run. Meanwhile, read what it does and note each action in your shift log. Don't type in the thread yet: a message sent while it works changes what it's doing.
-3. Paste the prompt. Check each action against the change history. Which one can’t be undone exactly? [Guide: Check its work](../help/verify-yourself.md){ .mh-guide }
+1. Open **Incidents**, select **Refresh**, then select your alert and **Full page**. Pick the row from today, with Severity **Sev1**. After **Full page**, the thread title starts with `[Sev1]`. Work in this thread.
+2. Wait until the agent has finished its first pass. This takes 10 to 20 minutes. It is done when the message box says "Ask a question…" again and the square stop button is gone. On **Incidents**, select **Refresh**: the agent status shows Completed.
+3. While you wait, read what the agent does and note each action in your shift log. Don't type in the thread yet: a message sent while it works changes what it's doing.
+4. Paste the prompt. Check each action against the change history. Which one can’t be undone exactly? [Guide: Check its work](../help/verify-yourself.md){ .mh-guide }
 
     ```text { .mh-prompt .mh-prompt--long title="Prompt · paste into the Sev1 thread" }
     You picked this incident up before I did. My limits: make only reversible
@@ -49,7 +50,7 @@ What happens after you run it:
     or runbooks apply?
     ```
 
-4. Ask what is still broken with the follow-up prompt. Completed only means the turn ended.
+5. Ask what is still broken with the follow-up prompt. Completed only means the turn ended.
 
     ```text { .mh-prompt title="Follow-up prompt · paste into the same thread" }
     What is still broken, in order of passenger impact? For each, give the
@@ -57,17 +58,18 @@ What happens after you run it:
     image and wait for my approval.
     ```
 
-5. Tell the agent which image to approve. Replace the part in angle brackets with the exact image the agent named:
+6. The agent may have already put the image back on its own, and say "No image change is proposed or approved". Then skip this step. If it still wants to change an image, tell it which one to approve. Replace the part in angle brackets with the exact image the agent named:
 
     ```text { .mh-prompt title="Prompt · paste into the same thread" }
     I approve this image change: <exact image name from the agent's answer>. Change nothing else.
     ```
 
-6. In your terminal, compare the direct and API Management calls:
+7. In your terminal, compare the direct and API Management calls:
 
     ```powershell
     $st = Get-Content .\scripts\.env.aetherion.json -Raw | ConvertFrom-Json
-    (Invoke-WebRequest "http://$($st.gatewayIp)/api/status" -SkipHttpErrorCheck).StatusCode
+    (Invoke-WebRequest "http://$($st.gatewayIp)/api/status" `
+        -SkipHttpErrorCheck).StatusCode
     (Invoke-WebRequest "$($st.apimGatewayUrl)/aetherion/api/status" `
         -Headers @{ 'Ocp-Apim-Subscription-Key' = $st.apimSubscriptionKey } `
         -SkipHttpErrorCheck).StatusCode
@@ -76,13 +78,13 @@ What happens after you run it:
     !!! warning "Green doesn't mean the API works"
         The Operations Center skips API Management.
 
-7. Check the Operations Center tiles and reload your live report. Write UTC time and values in your shift log. [Guide: Reload your live report](../help/live-report.md#reload-it){ .mh-guide }
+8. Reload the Operations Center page (F5) first: an open tab can show old values. Then check the tiles and reload your live report. Failures can appear under another service, such as Gateway. Write UTC time and values in your shift log. [Guide: Reload your live report](../help/live-report.md#reload-it){ .mh-guide }
 
 </div>
 
 <div class="mh-stage mh-stage--check" markdown>
 
-## Check your work { #check }
+## Check your work <span id="check-your-work"></span> { #check }
 
 <div class="mh-done" markdown>
 
@@ -98,7 +100,7 @@ What happens after you run it:
 .\scripts\check-challenge.ps1 5
 ```
 
-<p class="mh-done__expect">The check ends with <code>Pass: Challenge 5 is done.</code> Some items ask y or n: answer honestly.</p>
+<p class="mh-done__expect">The check ends with <code>Pass: Challenge 5 is done.</code></p>
 
 <div class="mh-done__actions"></div>
 
@@ -120,6 +122,8 @@ What happens after you run it:
 
 ??? bug "Something isn't working"
     - In progress means the agent is still working. If nothing new appears for 10 minutes, ask it for its current step.
+    - Card titles can sound like changes (for example "Starting Azure resource"). Judge a card by the command line on it.
+    - The agent ends with a question such as "What incident or alert ID should I attach this to?": you don't need to answer.
     - Alerts can't take comments, so record progress in the thread. The agent only acknowledges the alert.
     - Resolved doesn't mean every service recovered. Verify each one yourself, directly and through API Management.
     - No thread: check your plan settings and that the alert fired, then ask your facilitator.

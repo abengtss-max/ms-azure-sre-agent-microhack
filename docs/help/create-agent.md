@@ -9,8 +9,8 @@
 3. Enter an **Agent name**, for example `sre-alex-7c2f`. Choose the **Region** that setup printed at the end, normally Sweden Central.
 4. Under **Model provider**, keep **OpenAI (1x) · Preferred**, marked **Covered by EU Data Boundary commitments**, so your agent's data stays in the EU.
 5. Keep **Create new** for the managed identity and Application Insights. They belong to the agent, not the app.
-6. Select **Next**, check the summary, then select **Create**.
-7. Wait for **Deployment succeeded**, usually 2–5 minutes, then select **Set up your agent**.
+6. Select **Next**. On **Advanced setup**, leave both boxes empty and select **Next**. Check the summary, then select **Create**.
+7. Wait for **Deployment succeeded**, usually 2–5 minutes. The agent then opens on its setup page.
 
 [![The Basics tab with OpenAI (1x) Preferred selected, the default](../assets/howto/create-agent-basics-tab-with-subscription.png){ loading=lazy }](../assets/howto/create-agent-basics-tab-with-subscription.png)
 

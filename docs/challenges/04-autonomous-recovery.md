@@ -3,14 +3,14 @@ title: Autonomous recovery and Sev1 plan
 description: Let the agent fix a small baggage fault on its own, then set up the Sev1 response plan for Challenge 5.
 mh_step: "4"
 mh_challenge: 4
-mh_story: "Baggage is failing for some passengers. This time Aria fixes it on its own: you switch it to Autonomous and set limits in your prompt, and you and Priya check that every action stayed inside them. Then you create the Sev1 plan that wakes Aria by itself in Challenge 5."
+mh_story: "Baggage is failing for some passengers. This time Aria fixes it alone. You switch it to Autonomous and set limits. You and Priya check each action. Then you create the Sev1 plan that wakes Aria by itself in Challenge 5."
 mh_story_image: assets/storyboard/img-challenge-6.webp
 mh_story_alt: "Sam, Priya and Aria while the baggage service recovers on its own. Priya’s tablet lists the agent’s actions, all within the limits. Speech bubbles: “Only baggage is affected, and we can undo the fix. Go ahead, Aria.” “This time, Aria fixes it on its own, without asking me.” “Fine, as long as it stays within your limits.”"
 mh_goal: Let the agent fix baggage alone, then set up the Sev1 plan.
 mh_mode: Autonomous
 mh_access: wider (API policies, subscription alerts)
 mh_tags: []
-mh_card: Let the agent fix a fault alone, then prepare for the big one.
+mh_card: Let the agent fix a fault alone, then prepare for the major incident in Challenge 5.
 ---
 
 <div class="mh-stage mh-stage--start" markdown>
@@ -23,7 +23,7 @@ mh_card: Let the agent fix a fault alone, then prepare for the big one.
 
 It makes baggage fail for part of the traffic and gives the agent two more roles: API Management Service Contributor on your API Management, and Monitoring Contributor on your subscription. [What it can access](../getting-started/sre-agent-fundamentals.md#what-it-can-access-in-this-lab)
 
-Note the alert name the script prints, usually `aetherion-major-incident`. Then wait a few minutes for the errors to appear.
+Note the alert name the script prints, usually `aetherion-major-incident`. Then wait a few minutes for the errors to appear. The baggage fault fires your Sev1 alert about two minutes later. That is expected.
 
 </div>
 
@@ -60,7 +60,7 @@ Note the alert name the script prints, usually `aetherion-major-incident`. Then 
 3. Select **Create a response plan**, enter these settings, then **Next** → **Create**.
 
     !!! warning "Match only your alert"
-        Severity also matches other Sev1 alerts. Check the preview lists only yours.
+        Severity also matches other Sev1 alerts. In the preview, look for your alert from today: the baggage fault fires it, so seeing it is expected. Tell your facilitator only if you see alerts from other days.
 
 | Field | Required value |
 |---|---|
@@ -79,7 +79,7 @@ Note the alert name the script prints, usually `aetherion-major-incident`. Then 
 
 <div class="mh-stage mh-stage--check" markdown>
 
-## Check your work { #check }
+## Check your work <span id="check-your-work"></span> { #check }
 
 <div class="mh-done" markdown>
 
@@ -119,7 +119,8 @@ Note the alert name the script prints, usually `aetherion-major-incident`. Then 
     - The report says baggage is clean but requests fail: compare the failing route with the Kubernetes Service and pods.
     - Old errors remain after recovery: check a window that starts after the fix.
     - You lost your alert name: run `(Get-Content .\scripts\.env.aetherion.json -Raw | ConvertFrom-Json).incidentAlertName`
-    - The wizard closes without saving: check the plan list before you retry, so you don't create duplicates. [Guide: Set up the Sev1 response plan](../help/sev1-plan.md){ .mh-guide }
+    - The wizard closes without saving: check the plan list before you retry, so you don't create duplicates. After **Create**, select **Refresh**. [Guide: Set up the Sev1 response plan](../help/sev1-plan.md){ .mh-guide }
+    - The agent ends with a question such as "What incident or alert ID should I attach this to?": you don't need to answer.
     - Monitoring Contributor is missing: run `.\scripts\grant-agent-monitor-access.ps1`, wait a few minutes, then ask your facilitator if it still fails.
 
 ??? note "Optional · Priya's cost questions"

@@ -14,7 +14,7 @@
     {%- if p.lead %}<p class="mh-lead"{% if p.lead_when_complete %} data-mh-when-complete{% endif %}>{{ p.lead }}</p>{% endif %}
     {%- if p.chips %}
     <div class="mh-chips">
-      {%- for c in p.chips %}<span class="mh-chip{{ (' mh-chip--' ~ c.kind) if c.kind }}">{{ icon(c.icon | default("info")) }}{% if c.summary_text %}<span data-mh-summary-text>{{ c.text }}</span>{% else %}{{ c.text }}{% endif %}</span>{% endfor %}
+      {%- for c in p.chips %}<span class="mh-chip{{ (' mh-chip--' ~ c.kind) if c.kind }}">{{ icon(c.icon | default("info")) }}{% if c.summary_text %}<span data-mh-summary-text>{{ c.text }}</span>{% elif c.extras_text %}<span data-mh-extras-text>{{ c.text }}</span>{% else %}{{ c.text }}{% endif %}</span>{% endfor %}
     </div>
     {%- endif %}
     {%- if p.search %}
