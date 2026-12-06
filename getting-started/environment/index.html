@@ -2814,19 +2814,18 @@
 <li>In a Codespace, <strong>could not open automatically</strong> next to the links is normal. Copy the links into your shift log.</li>
 </ul>
 </div>
-<div class="language-text mh-output highlight"><span class="filename">What you&#x27;ll see (shortened)</span><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>STEP 1/7  Checking capacity and agent prerequisites
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>STEP 2/7  Waiting for resource providers
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>STEP 3/7  Reconciling infrastructure in the same resource group
+<div class="language-text mh-output highlight"><span class="filename">What you&#x27;ll see (shortened)</span><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>STEP 1/6  Checking capacity and agent prerequisites
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>STEP 2/6  Waiting for resource providers
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>STEP 3/6  Reconciling infrastructure in the same resource group
 <a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>          Still working: Azure is creating your environment. Waited 4:28 so far;
 <a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>          this step usually takes 8 to 11 minutes in total.
-<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>STEP 4/7  Deploying the application and starting load
-<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>STEP 5/7  Enabling HTTPS on the gateway domain
-<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>STEP 6/7  Pinning the Grafana overview dashboard
-<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>STEP 7/7  Validating the environment
-<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>  [PASS] Gateway reachable directly (HTTP 200 on /api/status)
-<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>  [PASS] APIM routes to backend (HTTP 200 on /aetherion/api/status)
-<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>  [PENDING] Request logs are not queryable yet. You can start; ...
-<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>Ready for you to start the MicroHack
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>STEP 4/6  Deploying the application and starting load
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>STEP 5/6  Enabling HTTPS on the gateway domain
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>STEP 6/6  Validating the environment
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>  [PASS] Gateway reachable directly (HTTP 200 on /api/status)
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>  [PASS] APIM routes to backend (HTTP 200 on /aetherion/api/status)
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>  [PENDING] Request logs are not queryable yet. You can start; ...
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>Ready for you to start the MicroHack
 </code></pre></div>
 <div class="mh-grid mh-grid--2">
 <details class="note">
@@ -2850,7 +2849,7 @@
 <tbody>
 <tr>
 <td><code>rg-aetherion</code></td>
-<td><abbr title="Azure Kubernetes Service. The cluster that runs the services.">AKS</abbr>, PostgreSQL, API Management, Managed Grafana and monitoring</td>
+<td><abbr title="Azure Kubernetes Service. The cluster that runs the services.">AKS</abbr>, PostgreSQL, API Management and monitoring</td>
 </tr>
 <tr>
 <td><code>rg-aetherion-loadgen</code></td>
@@ -2871,7 +2870,7 @@
 <h3 id="before-challenge-1">Before Challenge 1<a class="headerlink" href="#before-challenge-1" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> the script shows <strong>All checks passed</strong> and the READY banner (a <strong>[PENDING]</strong> request-logs line is fine)</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> your <a href="../../help/shift-log/">shift log</a> has the Operations Center link, the Grafana link, your resource group and your alert name. <a class="mh-guide" href="../../help/find-your-links/">Guide: Find your links</a></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> your <a href="../../help/shift-log/">shift log</a> has the Operations Center link, your resource group and your alert name. <a class="mh-guide" href="../../help/find-your-links/">Guide: Find your links</a></li>
 </ul>
 </div>
 <p><a class="mh-nextcard" href="../overview/"><small>Next</small><b>Meet Aetherion</b><span>The airline, the people and the shift ahead.</span></a></p>
