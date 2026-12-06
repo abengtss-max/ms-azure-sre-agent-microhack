@@ -1,6 +1,6 @@
-# Check the agent's work yourself
+# Look at the evidence yourself
 
-Used in [Challenge 1](../challenges/01-onboard-and-baseline.md#part-b-baseline-and-live-report) and [Challenge 5](../challenges/05-major-incident.md#steps). Use these to confirm what the agent tells you. They only read; they change nothing. Run the commands in PowerShell 7, in the lab folder. The Application Insights check is in the Azure portal.
+Used in [Challenge 1](../challenges/01-onboard-and-baseline.md#part-b-baseline-and-live-report) and [Challenge 5](../challenges/05-major-incident.md#steps). Use these to see the same evidence the agent uses. They only read; they change nothing. Run the commands in PowerShell 7, in the lab folder. The Application Insights check is in the Azure portal.
 
 ## Pods and rollouts
 

@@ -38,7 +38,7 @@ mh_stages:
     chip: About 3–4 hours
   - icon: power-off
     title: Finish and switch off
-    text: Turn off what can still act on your environment, then tell us how it went.
+    text: Turn off the Sev1 plan, the daily check and your GitHub access, then tell us how it went.
     chip: 2-minute feedback
     chip_icon: message-square
 
@@ -85,7 +85,7 @@ mh_moves:
   - icon: sparkles
     tone: auto
     title: Work with the agent
-    text: "Follow the numbered steps and paste the prompts. Use kubectl only to check what the agent tells you."
+    text: "Follow the numbered steps and paste the prompts. Use kubectl only to look; the agent does the fixing."
   - icon: circle-check
     tone: ok
     title: Check it

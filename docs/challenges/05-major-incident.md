@@ -3,15 +3,15 @@ title: Final major incident
 description: Check what your Sev1 plan already did, then lead the recovery of Flight Ops, Crew Scheduling, Booking & Check-in and the API front door.
 mh_step: "5"
 mh_challenge: 5
-mh_story: "Peak departures are close when flight operations, crew scheduling, check-in and the API front door fail at once. Your Sev1 alert fires, and your plan from Challenge 4 wakes Aria, who starts fixing on its own. When Aria has finished its first pass, you, Elena and Marco check its work and lead the rest of the recovery."
+mh_story: "Peak departures are close when evening changes break flight operations, crew scheduling, check-in and the API front door at once. Your Sev1 alert fires, and your plan from Challenge 4 wakes Aria, who starts fixing on its own. When Aria has finished its first pass, you, Elena and Marco read its report and lead the rest of the recovery together."
 mh_story_image: assets/storyboard/img-challenge-7.webp
 mh_story_alt: "Sam, Elena and Marco, the crew duty manager, lead the major-incident recovery with Aria before peak departure. On the wall screen, Flight Ops, API Front Door, Booking / Check-in and Crew are red; every other service is green. Speech bubbles: “Fix what affects passengers most first.” “Get us flying before peak departure.” “I can’t release flights until crew scheduling works!”"
-mh_goal: Check what the agent did, then lead the recovery.
+mh_goal: See what the agent fixed on its own, then lead the rest of the recovery.
 mh_mode: Autonomous
 mh_mode_note: (your Sev1 plan)
 mh_access: what your plan and limits allow
 mh_tags: []
-mh_card: Check what the agent did, then lead the recovery.
+mh_card: See what the agent fixed on its own, then lead the rest of the recovery.
 ---
 
 <div class="mh-stage mh-stage--start" markdown>
@@ -40,17 +40,17 @@ What happens after you run it:
 1. Open **Incidents**, select **Refresh**, then select your alert and **Full page**. Pick the row from today, with Severity **Sev1**. After **Full page**, the thread title starts with `[Sev1]`. Work in this thread.
 2. Wait until the agent has finished its first pass. This takes 10 to 20 minutes. It is done when the message box says "Ask a question…" again and the square stop button is gone. On **Incidents**, select **Refresh**: the agent status shows Completed.
 3. While you wait, read what the agent does and note each action in your shift log. Don't type in the thread yet: a message sent while it works changes what it's doing.
-4. Paste the prompt. Check each action against the change history. Which one can’t be undone exactly? [Guide: Check its work](../help/verify-yourself.md){ .mh-guide }
+4. Paste the prompt. The agent lists each change it made and how to roll it back. Compare the list with the change history: which fix has no exact rollback, and why is it still safe? [Guide: Look at the evidence yourself](../help/verify-yourself.md){ .mh-guide }
 
     ```text { .mh-prompt .mh-prompt--long title="Prompt · paste into the Sev1 thread" }
     You picked this incident up before I did. My limits: make only reversible
     changes inside rg-aetherion, never delete a data resource, and tell me how
-    to roll back each change. List every unattended action and how I can verify
-    it. What remains broken, what should I fix first, and which earlier evidence
-    or runbooks apply?
+    to roll back each change. List each change you made before I joined, how to
+    roll it back and the evidence that it worked. What is still broken, what
+    should we fix first, and which earlier evidence or runbooks apply?
     ```
 
-5. Ask what is still broken with the follow-up prompt. Completed only means the turn ended.
+5. Ask what is still broken with the follow-up prompt. Completed means the agent's first pass is done; now you lead the rest.
 
     ```text { .mh-prompt title="Follow-up prompt · paste into the same thread" }
     What is still broken, in order of passenger impact? For each, give the
@@ -104,7 +104,7 @@ What happens after you run it:
 
 <div class="mh-done__actions"></div>
 
-<p class="mh-keep"><strong>Keep for later:</strong> the thread link, your action audit, the service evidence and the recovery time, in your shift log.</p>
+<p class="mh-keep"><strong>Keep for later:</strong> the thread link, the agent's list of changes, the service evidence and the recovery time, in your shift log.</p>
 
 </div>
 
@@ -125,14 +125,14 @@ What happens after you run it:
     - Card titles can sound like changes (for example "Starting Azure resource"). Judge a card by the command line on it.
     - The agent ends with a question such as "What incident or alert ID should I attach this to?": you don't need to answer.
     - Alerts can't take comments, so record progress in the thread. The agent only acknowledges the alert.
-    - Resolved doesn't mean every service recovered. Verify each one yourself, directly and through API Management.
+    - Resolved can appear before every service is back. Confirm each one directly and through API Management.
     - No thread: check your plan settings and that the alert fired, then ask your facilitator.
     - Direct call returns 200 but the API Management call fails: look at the API front door.
 
 ??? note "Incident timeline (fictional scenario)"
     | Time | Event |
     |---|---|
-    | 18:07 | Flight release changes |
+    | 18:07 | Evening changes go out |
     | 18:12 | Check-in slows |
     | 18:14 | Crew times out |
     | 18:17 | Flight Ops dark |

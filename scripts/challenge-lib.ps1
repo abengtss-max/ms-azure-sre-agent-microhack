@@ -879,11 +879,11 @@ $script:Challenges = [ordered]@{
             Write-Host "before peak departures. Flight Ops is dark, crew and check-in are degraded,"
             Write-Host "and the API front door is failing legitimate traffic. Triage by impact and recover."
             Write-Host ""
-            Write-Host "  You are not first on scene. Your Sev1 plan from Challenge 4 is set to" -ForegroundColor Yellow
-            Write-Host "  Autonomous, so within a couple of minutes your alert ($(Get-IncidentAlertName)) fires," -ForegroundColor Yellow
-            Write-Host "  auto-triggers the agent, and it starts changing things without asking you." -ForegroundColor Yellow
-            Write-Host "  Find the thread it opened by itself and audit what it did before you touch" -ForegroundColor Yellow
-            Write-Host "  anything. It will act on some tiers and deliberately hold on others." -ForegroundColor Yellow
+            Write-Host "  The agent starts before you do. Your Sev1 plan from Challenge 4 is set to" -ForegroundColor Yellow
+            Write-Host "  Autonomous, so within a couple of minutes your alert ($(Get-IncidentAlertName)) fires" -ForegroundColor Yellow
+            Write-Host "  and the agent starts fixing on its own, within the limits you set." -ForegroundColor Yellow
+            Write-Host "  Open the thread it started, let it finish its first pass, then read its" -ForegroundColor Yellow
+            Write-Host "  report. It fixes some services itself and may hold others for your approval." -ForegroundColor Yellow
             Write-Host ""
             Write-Host "  Incident timeline (as customers experienced it):" -ForegroundColor Gray
             Write-Host "    18:07  A change rolls out to flight-ops"                 -ForegroundColor Gray
@@ -893,7 +893,7 @@ $script:Challenges = [ordered]@{
             Write-Host "    18:21  The API front door starts failing partner traffic" -ForegroundColor Gray
             Write-Host "    18:23  Your Sev1 alert fires and auto-triggers the agent" -ForegroundColor Gray
             Write-Host "    18:25  Major incident declared - you are incident commander" -ForegroundColor Gray
-            Write-Host "    18:26  The agent is already acting on its own, unattended" -ForegroundColor Gray
+            Write-Host "    18:26  The agent is already fixing, within your limits" -ForegroundColor Gray
         }
         Check = {
             $imageFlight = Get-ApplicationImage 'flight-ops'
@@ -953,7 +953,7 @@ $script:Challenges = [ordered]@{
             Write-Host "Nothing is broken in this challenge; there is no fault to find." -ForegroundColor Gray
             Write-Host "Make two files from the evidence in your Challenge 5 thread: an editable leadership deck"
             Write-Host "(.pptx, 6 slides or fewer, plain language, no commands) and a separate engineering RCA."
-            Write-Host "Invent nothing: say what was not measured, in words. Keep symptom, root cause, mitigation and permanent fix apart."
+            Write-Host "Base every figure on the evidence: say what was not measured, in words. Keep symptom, root cause, mitigation and permanent fix apart."
             Write-Host ""
             Write-Host "  Optional: close the loop through GitHub. Add the Connector and file the RCA as an" -ForegroundColor Gray
             Write-Host "  issue, then connect the GitHub MCP server and have the agent branch, commit and" -ForegroundColor Gray

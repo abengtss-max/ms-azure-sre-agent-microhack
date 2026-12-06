@@ -4,7 +4,7 @@ description: Optional extra. Load Aetherion's runbooks into the agent so it reco
 mh_step: A
 mh_challenge: A
 mh_eyebrow_note: Do it before you remove GitHub access
-mh_story: "Crew scheduling is timing out, so Marco can't confirm which crew may fly. Restarting the database looks like the obvious fix, but it's the wrong call. You ask Aria once without Aetherion's runbooks and once with them, and compare: with the runbooks it should choose the safe fix they allow."
+mh_story: "Crew scheduling is timing out, so Marco can't confirm which crew may fly. Restarting the database looks like the obvious fix, but it's the wrong call. You ask Aria once without Aetherion's runbooks and once with them, and see how the runbooks lead it to the safe fix."
 mh_story_image: assets/storyboard/img-challenge-4.webp
 mh_story_alt: "Marco, Sam and Aria ground the agent in Aetherion’s runbooks while crew scheduling is degraded. Speech bubbles: “I can’t confirm which crew can fly tonight!” “General advice isn’t enough. Let’s give Aria our runbooks.” “Good. Just don’t restart the database!”"
 mh_goal: Ground the agent in the runbooks, then recover crew-scheduling with the fix they allow.

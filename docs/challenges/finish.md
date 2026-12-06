@@ -5,7 +5,7 @@ mh_card: Turn off the Sev1 plan, the daily check and your GitHub access. Then gi
 mh_phead:
   eyebrow: Last step
   title: Finish and switch off
-  lead: You onboarded a read-only agent, fixed an incident with approval, let the agent recover on its own, led a major incident it had already started on, and briefed leadership.
+  lead: You onboarded a read-only agent, fixed an incident with approval, let the agent recover on its own, took command of a major incident the agent was already fixing, and briefed leadership.
   lead_when_complete: true
   summary: true
   chips:

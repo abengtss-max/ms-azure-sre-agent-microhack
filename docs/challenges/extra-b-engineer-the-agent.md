@@ -91,7 +91,7 @@ Do this before [Finish](finish.md): this extra needs the lab files, and Finish h
 
 </div>
 
-<p><a class="mh-nextcard" href="../finish/"><small>Next</small><b>Finish and switch off</b><span>Switch off what can still act, then tell us how it went.</span></a></p>
+<p><a class="mh-nextcard" href="../finish/"><small>Next</small><b>Finish and switch off</b><span>Turn off the Sev1 plan, the daily check and your GitHub access, then tell us how it went.</span></a></p>
 
 </div>
 

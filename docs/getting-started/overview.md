@@ -79,7 +79,7 @@ You meet them as the day goes on. You don’t need to remember them now.
 | 2 | Detect and investigate | Find the likely cause of a slowdown without changing anything |
 | 3 | Controlled recovery | Fix the same incident, approving the change |
 | 4 | Autonomous recovery and Sev1 plan | Let the agent fix a fault alone, then set up the Sev1 plan |
-| 5 | Final major incident | Check what the agent did, then lead the recovery |
+| 5 | Final major incident | See what the agent fixed on its own, then lead the rest of the recovery |
 | 6 | Leadership briefing | Explain what happened and hand over an RCA |
 
 Finished early? Extra A gives the agent Aetherion’s runbooks. Extra B builds a specialist subagent and a skill.
@@ -89,7 +89,7 @@ Finished early? Extra A gives the agent Aetherion’s runbooks. Extra B builds a
 - Do the challenges in order. Challenge 3 continues Challenge 2, and Challenge 5 needs the plan from Challenge 4.
 - Start each challenge with `start-challenge.ps1` and finish with `check-challenge.ps1`. A pass ends with “Pass: Challenge N is done.” Some checks ask you to confirm things yourself; answer honestly.
 - In most challenges, the Start command breaks something on purpose. Finding out why is your job.
-- Let the agent do the work. Use `kubectl` only to check what it tells you.
+- Let the agent do the work. Use `kubectl` only to look; the agent does the fixing.
 - Keep your [shift log](../help/shift-log.md) up to date. Later challenges need it.
 
 !!! success "Your shift starts now"

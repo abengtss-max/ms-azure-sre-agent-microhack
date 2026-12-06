@@ -64,12 +64,12 @@ See [Check what the agent costs](../help/agent-usage.md).
 
 ## M · Inspect AKS { #m-aks }
 
-See [Check the agent's work yourself](../help/verify-yourself.md).
+See [Look at the evidence yourself](../help/verify-yourself.md).
 
 ## N · Check the activity log { #n-activity }
 
-See [Check the agent's work yourself](../help/verify-yourself.md).
+See [Look at the evidence yourself](../help/verify-yourself.md).
 
 ## O · Compare the direct and API Management calls { #o-direct-apim }
 
-See [Check the agent's work yourself](../help/verify-yourself.md).
+See [Look at the evidence yourself](../help/verify-yourself.md).

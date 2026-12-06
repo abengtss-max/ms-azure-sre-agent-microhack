@@ -54,7 +54,7 @@ $source = if ($registry -like '*.azurecr.io') { 'legacy' } elseif ($state.applic
 $state | Add-Member -NotePropertyName imageSource -NotePropertyValue $source -Force
 foreach ($name in 'redisImage', 'databaseImage', 'loadGeneratorImage') {
     if (-not $state.$name) {
-        if ($source -eq 'release') { throw "The attached release has no '$name' output. Restore its approved release metadata; do not invent a baseline." }
+        if ($source -eq 'release') { throw "The attached release has no '$name' output. Restore its approved release metadata; do not guess a baseline." }
         $legacy = [pscustomobject]@{ imageSource = 'legacy' }
         $image = switch ($name) {
             'redisImage' {

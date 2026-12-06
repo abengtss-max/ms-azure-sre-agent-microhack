@@ -101,7 +101,7 @@ Note the alert name the script prints, usually `aetherion-major-incident`. Then 
 
 </div>
 
-<p><a class="mh-nextcard" href="../05-major-incident/"><small>Next</small><b>Challenge 5 · Final major incident</b><span>Check what the agent did, then lead the recovery.</span></a></p>
+<p><a class="mh-nextcard" href="../05-major-incident/"><small>Next</small><b>Challenge 5 · Final major incident</b><span>See what the agent fixed on its own, then lead the rest of the recovery.</span></a></p>
 
 </div>
 

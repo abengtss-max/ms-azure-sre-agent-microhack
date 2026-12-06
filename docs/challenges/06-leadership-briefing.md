@@ -3,7 +3,7 @@ title: Leadership briefing
 description: Brief non-technical leadership with a short editable PowerPoint deck, and hand over a separate engineering RCA.
 mh_step: "6"
 mh_challenge: 6
-mh_story: "Boarding resumes, but green tiles don't close the incident. You brief Elena and leadership. Nothing is broken now. In your Sev1 thread, the agent makes a six-slide deck for leaders and a root-cause report (RCA) for engineers. You check both."
+mh_story: "Boarding resumes, but green tiles don't close the incident. You brief Elena and leadership. Nothing is broken now. In your Sev1 thread, Aria turns the evidence it gathered into a six-slide deck for leaders and a root-cause report (RCA) for engineers. You review both and approve them."
 mh_story_image: assets/storyboard/img-challenge-8.webp
 mh_story_alt: "Sam briefs Elena and airline leadership on the resolved major incident as boarding resumes. Speech bubbles: “Impact, root cause, recovery, and what we’ll do differently.” “Clear enough for the board. Well flown.”"
 mh_goal: "Make a leadership deck in PowerPoint and a separate engineering RCA."
@@ -20,7 +20,7 @@ mh_card: Brief the airline's leaders on what happened.
 Start this challenge after Challenge 5 has passed. By then the agent's autonomous work is finished and every service is fixed.
 
 !!! warning "First turn your Sev1 plan Off"
-    The command changes the passenger load. This can cause a few failed requests. Then your Sev1 alert fires again, and your plan starts a second investigation on its own. Turn the plan Off before you run the command. [Guide: Turn the Sev1 plan Off](../help/sev1-plan.md#turn-it-off){ .mh-guide }
+    The command changes the passenger load. A few requests can fail and fire your Sev1 alert again, and your plan would start a second investigation. Turn the plan Off before you run the command, so you stay in your Challenge 5 thread. [Guide: Turn the Sev1 plan Off](../help/sev1-plan.md#turn-it-off){ .mh-guide }
 
 ```powershell title="PowerShell 7 · in the lab folder"
 .\scripts\start-challenge.ps1 6
@@ -46,9 +46,9 @@ It adds no fault and brings the passenger load back to normal. Continue when eve
     ```text { .mh-prompt .mh-prompt--long title="Prompt · paste into your Sev1 thread" }
     Write the close-out for the major incident in this thread, for Aetherion
     AirOps airline leadership and for the engineers who take over. Use only
-    the evidence in this thread, plus read-only Activity Log queries. Never
-    invent a figure, time or cause. If
-    something was not measured, say so once, in plain words, instead of using
+    the evidence in this thread, plus read-only Activity Log queries. Base
+    every figure, time and cause on that evidence. If something was not
+    measured, say so once, in plain words, instead of using
     a placeholder. Make no resource changes and publish nothing.
 
     Create two separate files and save both as downloads.
@@ -94,7 +94,7 @@ It adds no fault and brings the passenger load back to normal. Continue when eve
 
 - [ ] the platform is healthy
 - [ ] the deck is an editable `.pptx` of six plain-language slides with no commands or placeholders, ending in a decision
-- [ ] nothing is invented: what wasn't measured is said once, in words, and each action has a proposed owner and date
+- [ ] every figure comes from the evidence: what wasn't measured is said once, in words, and each action has a proposed owner and date
 - [ ] the RCA is a separate file with ordered remediation steps, verification, rollback, remaining risks and evidence gaps
 
 ```powershell title="Then run the check · PowerShell 7"
@@ -111,7 +111,7 @@ It adds no fault and brings the passenger load back to normal. Continue when eve
 
 Finished early? Do the [extras](extra-a-ground-the-agent.md) before [Finish](finish.md): it asks you to remove what they need.
 
-<p><a class="mh-nextcard" href="../finish/"><small>Next</small><b>Finish and switch off</b><span>Switch off what can still act, then tell us how it went. Do the extras first if you want them.</span></a></p>
+<p><a class="mh-nextcard" href="../finish/"><small>Next</small><b>Finish and switch off</b><span>Turn off the Sev1 plan, the daily check and your GitHub access, then tell us how it went. Do the extras first if you want them.</span></a></p>
 
 </div>
 

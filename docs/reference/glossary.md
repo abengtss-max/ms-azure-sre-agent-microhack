@@ -24,7 +24,7 @@ The one place every term is defined. Hover over or tab to an underlined term to 
 | Image tag | The version label of a container image. |
 | Incident thread | The chat the agent opens by itself when your Sev1 plan picks up an alert. |
 | KQL | Kusto Query Language, used to search Log Analytics. |
-| kubectl | The Kubernetes command-line tool. Use it only to check the agent. |
+| kubectl | The Kubernetes command-line tool. In this lab you use it only to look; the agent does the fixing. |
 | Latency, p95 | How long a request takes. p95: 95 of every 100 requests are faster. |
 | Live report | A view you describe in chat; the agent saves it and reloads current data. |
 | Log Analytics | Stores and searches container and platform logs. |

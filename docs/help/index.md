@@ -68,9 +68,9 @@ mh_phead:
 
     Six slides, plain language, no commands.
 
--   [__Check the agent’s work yourself__](verify-yourself.md)
+-   [__Look at the evidence yourself__](verify-yourself.md)
 
-    Read-only commands to confirm what it says.
+    Read-only commands that show the same evidence the agent uses.
 
 -   [__Check what the agent costs__](agent-usage.md)
 
