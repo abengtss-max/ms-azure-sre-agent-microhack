@@ -28,11 +28,55 @@ function Invoke-AetherionAzJson {
 function Initialize-AetherionAzureCli {
     $env:AZURE_EXTENSION_USE_DYNAMIC_INSTALL = 'yes_without_prompt'
     $env:AZURE_EXTENSION_RUN_AFTER_DYNAMIC_INSTALL = 'true'
+    Hide-AetherionExtensionWarnings
+}
+
+# Where the Azure CLI keeps its extensions, by the same rules the Azure CLI uses (checked against Azure CLI 2.94): the folder named
+# in AZURE_EXTENSION_DIR if that is set; otherwise "cliextensions" inside AZURE_CONFIG_DIR if that is set; otherwise the default
+# "cliextensions" folder inside .azure in the user's home folder (attendees who set nothing, and a Codespace).
+function Get-AetherionAzExtensionDirectory {
+    param([string]$HomeDirectory = $HOME)
+    if ($env:AZURE_EXTENSION_DIR) { return $env:AZURE_EXTENSION_DIR }
+    $configDirectory = if ($env:AZURE_CONFIG_DIR) { $env:AZURE_CONFIG_DIR } else { Join-Path $HomeDirectory '.azure' }
+    return (Join-Path $configDirectory 'cliextensions')
+}
+
+# The Azure CLI extension monitor-control-service has an invalid escape sequence in its own source. Newer Python versions report it
+# as a SyntaxWarning (followed by a sample command with "eastus") on every run, because the Azure CLI starts Python in isolated mode
+# (which ignores PYTHONWARNINGS) and never keeps compiled files for extensions. Compiling the installed extensions once, with only
+# that one warning silenced, stops it: Python does not parse a file again while its compiled copy is current. Every other warning
+# and error from the Azure CLI still shows. Failure here is harmless; the warning would just stay visible.
+function Hide-AetherionExtensionWarnings {
+    try {
+        $azCommand = Get-Command az -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($azCommand.CommandType -ne 'Application') { return }
+        $extensionDirectory = Get-AetherionAzExtensionDirectory
+        if (-not (Test-Path -LiteralPath $extensionDirectory)) { return }
+        # The compiled files must come from the same Python that runs the Azure CLI. Read it from the az launcher (Windows installer
+        # and Linux packages); "az --version" names it too, but takes several seconds, so it is only the fallback.
+        if (-not $script:AetherionAzPython) {
+            $candidate = $null
+            $launcher = $azCommand.Source
+            if ((Get-Item -LiteralPath $launcher).Length -lt 8KB) {
+                $text = Get-Content -LiteralPath $launcher -Raw
+                if ($text -match '"%~dp0\\\.\.\\python\.exe"') { $candidate = [IO.Path]::GetFullPath((Join-Path (Split-Path $launcher) '..\python.exe')) }
+                elseif ($text -match '(?m)^\s*"?(/[^\s"]*python[0-9.]*)"?\s+-\w*m\s+azure\.cli') { $candidate = $Matches[1] }
+            }
+            if (-not $candidate -or -not (Test-Path -LiteralPath $candidate)) {
+                $candidate = @(az --version 2>$null) | ForEach-Object { if ($_ -match "^Python location '(.+)'") { $Matches[1] } } | Select-Object -First 1
+            }
+            $script:AetherionAzPython = $candidate
+        }
+        $python = $script:AetherionAzPython
+        if (-not $python -or -not (Test-Path -LiteralPath $python)) { return }
+        & $python -W ignore::SyntaxWarning -m compileall -q -- $extensionDirectory 2>&1 | Out-Null
+    }
+    catch { Write-Verbose "Compiling the Azure CLI extensions was skipped: $($_.Exception.Message)" }
 }
 
 # Installs, once and without a prompt, the Azure CLI extensions the validation commands rely on.
 function Install-AetherionAzureExtensions {
-    param([string[]]$Names = @('application-insights', 'log-analytics'))
+    param([string[]]$Names = @('application-insights', 'log-analytics', 'monitor-control-service'))
     Initialize-AetherionAzureCli
     $list = Invoke-AetherionAzJson -Arguments @('extension', 'list') -Operation 'Reading installed Azure CLI extensions'
     $installed = @(foreach ($item in @($list)) { foreach ($extension in @($item)) { $extension.name } })
@@ -41,6 +85,7 @@ function Install-AetherionAzureExtensions {
         az extension add --name $name --yes --only-show-errors | Out-Null
         Assert-AetherionCommand $LASTEXITCODE "Installing the Azure CLI extension '$name'"
     }
+    Hide-AetherionExtensionWarnings
 }
 
 # Runs one az command with a time limit, so a call that never returns becomes a plain failure instead of a silent wait. The

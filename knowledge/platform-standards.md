@@ -46,15 +46,14 @@ For an unhealthy microservice, escalate in this order:
 - Image: the saved immutable `applicationImage` release reference; never guess `:latest`
 - Kubernetes secret: `aetherion-secrets`
 - Config map: `aetherion-config`
-- Each attendee owns a dedicated subscription. App resources use `rg-aetherion`;
-  external k6 uses the paired `rg-aetherion-loadgen`. AKS/agent-managed groups are
-  separate. Facilitators own verified cleanup; agent Reader stays on the app group.
+- App resources use `rg-aetherion`. AKS/agent-managed groups and any other resource
+  groups are separate: don't change them. Agent Reader stays on the app group.
 
 ## What "healthy" looks like
 
 - All six app deployments report `availableReplicas >= 1`.
 - `/api/status` returns HTTP 200, `overall: operational`, with every required service
   reporting `ok: true` under the 400 ms steady-state budget. C5 allows the existing
-  800 ms crew incident ceiling during peak load; C6 returns load to normal.
+  800 ms crew incident ceiling during peak load.
 - APIM returns 200 for `/aetherion/api/status` under normal load.
 - No sustained exception spike in Application Insights.

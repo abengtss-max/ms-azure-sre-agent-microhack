@@ -1,4 +1,4 @@
-metadata description = 'Aetherion AirOps - Azure SRE Agent NanoHack environment. One attendee per subscription. Teaching environment only - not production hardened.'
+metadata description = 'Aetherion AirOps - Azure SRE Agent MicroHack environment. One attendee per subscription. Teaching environment only - not production hardened.'
 
 @description('Prefix used for all resource names. Lowercase letters and numbers only.')
 @minLength(3)

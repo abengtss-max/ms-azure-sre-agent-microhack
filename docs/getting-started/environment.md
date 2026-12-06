@@ -223,7 +223,7 @@ Every command on this site runs in this folder. In a new window, go back with `S
 .\scripts\provision-environment.ps1 -SubscriptionId "<assigned-subscription-id>"
 ```
 
-Keep this window open until the script ends: closing it stops the setup. On your own computer, the first run also installs two Azure CLI extensions (about half a minute).
+Keep this window open until the script ends: closing it stops the setup. On your own computer, the first run also installs the Azure CLI extensions it needs (under a minute).
 
 !!! info "What to expect"
     - A **Still working** line each minute is normal. While you wait, read [Meet Aetherion](overview.md).

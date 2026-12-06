@@ -952,7 +952,7 @@ $script:Challenges = [ordered]@{
             Write-Host "The platform is stable and boarding has resumed. Close out the major incident." -ForegroundColor Gray
             Write-Host "Nothing is broken in this challenge; there is no fault to find." -ForegroundColor Gray
             Write-Host "Make two files from the evidence in your Challenge 5 thread: an editable leadership deck"
-            Write-Host "(.pptx, 6 slides or fewer, plain language, no commands) and a separate engineering RCA."
+            Write-Host "(.pptx, 6 slides, plain language, no commands) and a separate engineering RCA."
             Write-Host "Base every figure on the evidence: say what was not measured, in words. Keep symptom, root cause, mitigation and permanent fix apart."
             Write-Host ""
             Write-Host "  Optional: close the loop through GitHub. Add the Connector and file the RCA as an" -ForegroundColor Gray

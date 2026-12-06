@@ -16,7 +16,7 @@ mh_phead:
     **Fix:** check `az account show` shows your subscription. Ask your facilitator about access, policy or quota.
 
 ??? question "Setup stops with no output near the end"
-    **Why:** an older Azure CLI waited for you to approve installing an extension, and the prompt was hidden. Current setup installs the two extensions it needs, by itself, before it starts.
+    **Why:** an older Azure CLI waited for you to approve installing an extension, and the prompt was hidden. Current setup installs the extensions it needs, by itself, before it starts.
 
     **Fix:** get the latest lab files with `git pull`, then run the same command again. If it still shows nothing for 3 minutes, press **Enter** once, then run the same command again.
 

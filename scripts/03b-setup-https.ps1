@@ -3,7 +3,7 @@
 #
 # Modern, non-nginx TLS: cert-manager + Let's Encrypt + Envoy Gateway (Gateway API).
 #   - Envoy Gateway terminates TLS at a public LoadBalancer that carries the
-#     sreagenthack-<random> DNS label -> <label>.<region>.cloudapp.azure.com
+#     sreagentnano-<id> DNS label -> <label>.<region>.cloudapp.azure.com
 #   - cert-manager auto-issues (and auto-renews) a Let's Encrypt certificate for
 #     that hostname via an HTTP-01 challenge solved through the same Gateway.
 #   - An HTTPRoute forwards traffic to the existing in-cluster `gateway` service.

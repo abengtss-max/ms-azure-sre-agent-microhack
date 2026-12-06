@@ -24,7 +24,7 @@ if (-not (Test-Path $envFile)) {
 }
 $state = Read-AetherionState
 $subscription = Get-AetherionStateSubscriptionId $state
-# Validation uses two Azure CLI extensions. Install them up front, without a prompt, rather than let the first query wait on one.
+# Validation uses a few Azure CLI extensions. Install them up front, without a prompt, rather than let the first query wait on one.
 Install-AetherionAzureExtensions
 $expectedImage = Get-ExpectedAetherionApplicationImage $state
 

@@ -15,7 +15,7 @@ header `Ocp-Apim-Subscription-Key`. APIM forwards to the AKS `gateway` public IP
   redirects traffic away from the real backend - most often a
   `set-backend-service` override left behind by a release or an experiment.
 - **Symptoms:**
-  - k6 / clients see 5xx responses from the gateway.
+  - Clients see 5xx responses from the gateway.
   - The Ops Center looks healthy directly on the gateway IP but fails through
     APIM - the giveaway that the fault is at the edge, not in the services.
   - APIM analytics show errors with no matching failures in Application Insights.

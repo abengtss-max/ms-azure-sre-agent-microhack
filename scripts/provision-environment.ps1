@@ -145,7 +145,7 @@ if ($SubscriptionId) {
 $account = Invoke-AetherionAzJson -Arguments @('account', 'show') -Operation 'Reading the account; run az login first'
 if ($existing) { Assert-AetherionSubscription -State $existing -SubscriptionId $account.id }
 $SubscriptionId = $account.id
-# Validation needs two Azure CLI extensions: install them now, once, so the last step never waits on an install.
+# Validation needs a few Azure CLI extensions: install them now, once, so the last step never waits on an install.
 Install-AetherionAzureExtensions
 if ($existing.pgServerName -and (-not $existing.pgSkuName -or -not $existing.pgSkuTier)) {
     $server = Invoke-AetherionAzJson -Arguments @('postgres', 'flexible-server', 'show', '--resource-group', $ResourceGroup,
@@ -470,7 +470,7 @@ if (-not $NoLaunch -and (Test-Path $envFile)) {
 }
 
 Write-Host ""
-Write-Host 'Your facilitator removes the environment and agent after the event. Do not run teardown yourself.' -ForegroundColor Yellow
+Write-Host 'Your facilitator removes the environment and agent after the event. Working alone? The Finish page shows how to remove them.' -ForegroundColor Yellow
 exit 0
 }
 catch {

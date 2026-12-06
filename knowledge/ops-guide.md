@@ -7,7 +7,7 @@
 
 | Signal | Location |
 |--------|----------|
-| Live service health + latency | Ops Center GUI (HTTPS `https://sreagenthack-XXXXX.<region>.cloudapp.azure.com/`, or direct `http://<gateway-ip>/`) and `/api/status` |
+| Live service health + latency | Ops Center GUI (HTTPS `https://sreagentnano-<id>.<region>.cloudapp.azure.com/`, or direct `http://<gateway-ip>/`) and `/api/status` |
 | App traces, requests, exceptions, dependencies | Application Insights `aetherion-appi` |
 | Container + node logs/metrics | Log Analytics `aetherion-law` (Container Insights) |
 | API traffic, 429s, latency | APIM analytics |
@@ -53,11 +53,3 @@ dependencies
 3. Correlate with Application Insights failures and Log Analytics restarts.
 4. Form a hypothesis, apply **one** reversible remediation, observe 3-5 minutes.
 5. Confirm recovery via `/api/status` returning all-green, then document.
-
-## Load generator
-
-A k6 **Azure Container Instance** (in a separate, un-monitored resource group)
-drives continuous traffic through the public APIM gateway. Modes:
-- `normal` - steady baseline traffic.
-- `surge` - ramped spike used to exercise autoscaling and expose bottlenecks.
-Switch with `./scripts/deploy-loadgen.ps1 -Mode surge` (`-Mode normal` to reset).
