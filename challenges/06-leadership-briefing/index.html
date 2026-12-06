@@ -1881,7 +1881,7 @@
   <span class="md-ellipsis">
     
   
-    Check the agent's work yourself
+    Look at the evidence yourself
   
 
     
@@ -2509,7 +2509,7 @@
   <div class="mh-chead__eyebrow"><b>Challenge 6 of 6</b></div>
   <h1>Leadership briefing</h1>
   <div class="mh-chead__text">
-    <p class="mh-chead__story">Boarding resumes, but green tiles don't close the incident. You brief Elena and leadership. Nothing is broken now. In your Sev1 thread, the agent makes a six-slide deck for leaders and a root-cause report (RCA) for engineers. You check both.</p>
+    <p class="mh-chead__story">Boarding resumes, but green tiles don't close the incident. You brief Elena and leadership. Nothing is broken now. In your Sev1 thread, Aria turns the evidence it gathered into a six-slide deck for leaders and a root-cause report (RCA) for engineers. You review both and approve them.</p>
     <div class="mh-goal"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
 <svg
   class="lucide lucide-target"
@@ -2573,7 +2573,7 @@
 <p>Start this challenge after Challenge 5 has passed. By then the agent's autonomous work is finished and every service is fixed.</p>
 <div class="admonition warning">
 <p class="admonition-title">First turn your Sev1 plan Off</p>
-<p>The command changes the passenger load. This can cause a few failed requests. Then your Sev1 alert fires again, and your plan starts a second investigation on its own. Turn the plan Off before you run the command. <a class="mh-guide" href="../../help/sev1-plan/#turn-it-off">Guide: Turn the Sev1 plan Off</a></p>
+<p>The command changes the passenger load. A few requests can fail and fire your Sev1 alert again, and your plan would start a second investigation. Turn the plan Off before you run the command, so you stay in your Challenge 5 thread. <a class="mh-guide" href="../../help/sev1-plan/#turn-it-off">Guide: Turn the Sev1 plan Off</a></p>
 </div>
 <div class="language-powershell highlight"><span class="filename">PowerShell 7 · in the lab folder</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="nb">start-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">6</span>
 </code></pre></div>
@@ -2595,9 +2595,9 @@
 <p>Paste the prompt. It is complete: you add nothing.</p>
 <div class="language-text mh-prompt mh-prompt--long highlight"><span class="filename">Prompt · paste into your Sev1 thread</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Write the close-out for the major incident in this thread, for Aetherion
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>AirOps airline leadership and for the engineers who take over. Use only
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>the evidence in this thread, plus read-only Activity Log queries. Never
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>invent a figure, time or cause. If
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>something was not measured, say so once, in plain words, instead of using
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>the evidence in this thread, plus read-only Activity Log queries. Base
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>every figure, time and cause on that evidence. If something was not
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>measured, say so once, in plain words, instead of using
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>a placeholder. Make no resource changes and publish nothing.
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>Create two separate files and save both as downloads.
@@ -2641,7 +2641,7 @@
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> the platform is healthy</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> the deck is an editable <code>.pptx</code> of six plain-language slides with no commands or placeholders, ending in a decision</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> nothing is invented: what wasn't measured is said once, in words, and each action has a proposed owner and date</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> every figure comes from the evidence: what wasn't measured is said once, in words, and each action has a proposed owner and date</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> the <abbr title="Root cause analysis. What happened, why, and what will change.">RCA</abbr> is a separate file with ordered remediation steps, verification, rollback, remaining risks and evidence gaps</li>
 </ul>
 <div class="language-powershell highlight"><span class="filename">Then run the check · PowerShell 7</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">.\</span><span class="n">scripts</span><span class="p">\</span><span class="n">check-challenge</span><span class="p">.</span><span class="n">ps1</span> <span class="n">6</span>
@@ -2651,7 +2651,7 @@
 <p class="mh-keep"><strong>Keep for later:</strong> the deck, the RCA and your report link, in your shift log.</p>
 </div>
 <p>Finished early? Do the <a href="../extra-a-ground-the-agent/">extras</a> before <a href="../finish/">Finish</a>: it asks you to remove what they need.</p>
-<p><a class="mh-nextcard" href="../finish/"><small>Next</small><b>Finish and switch off</b><span>Switch off what can still act, then tell us how it went. Do the extras first if you want them.</span></a></p>
+<p><a class="mh-nextcard" href="../finish/"><small>Next</small><b>Finish and switch off</b><span>Turn off the Sev1 plan, the daily check and your GitHub access, then tell us how it went. Do the extras first if you want them.</span></a></p>
 </div>
 <div class="mh-stage mh-stage--stuck">
 <h2 id="stuck">If you're stuck<a class="headerlink" href="#stuck" title="Permanent link">&para;</a></h2>

@@ -1881,7 +1881,7 @@
   <span class="md-ellipsis">
     
   
-    Check the agent's work yourself
+    Look at the evidence yourself
   
 
     
@@ -2509,7 +2509,7 @@
   <div class="mh-chead__eyebrow"><b>Challenge 5 of 6</b></div>
   <h1>Final major incident</h1>
   <div class="mh-chead__text">
-    <p class="mh-chead__story">Peak departures are close when flight operations, crew scheduling, check-in and the API front door fail at once. Your Sev1 alert fires, and your plan from Challenge 4 wakes Aria, who starts fixing on its own. When Aria has finished its first pass, you, Elena and Marco check its work and lead the rest of the recovery.</p>
+    <p class="mh-chead__story">Peak departures are close when evening changes break flight operations, crew scheduling, check-in and the API front door at once. Your Sev1 alert fires, and your plan from Challenge 4 wakes Aria, who starts fixing on its own. When Aria has finished its first pass, you, Elena and Marco read its report and lead the rest of the recovery together.</p>
     <div class="mh-goal"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
 <svg
   class="lucide lucide-target"
@@ -2526,7 +2526,7 @@
   <circle cx="12" cy="12" r="10" />
   <circle cx="12" cy="12" r="6" />
   <circle cx="12" cy="12" r="2" />
-</svg></span><div><strong>Your goal:</strong><p>Check what the agent did, then lead the recovery.</p></div></div>
+</svg></span><div><strong>Your goal:</strong><p>See what the agent fixed on its own, then lead the rest of the recovery.</p></div></div>
   </div>
   <div class="mh-chips">
     <span class="mh-chip mh-chip--auto"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
@@ -2589,16 +2589,16 @@
 <li>Wait until the agent has finished its first pass. This takes 10 to 20 minutes. It is done when the message box says "Ask a question…" again and the square stop button is gone. On <strong>Incidents</strong>, select <strong>Refresh</strong>: the agent status shows Completed.</li>
 <li>While you wait, read what the agent does and note each action in your shift log. Don't type in the thread yet: a message sent while it works changes what it's doing.</li>
 <li>
-<p>Paste the prompt. Check each action against the change history. Which one can’t be undone exactly? <a class="mh-guide" href="../../help/verify-yourself/">Guide: Check its work</a></p>
+<p>Paste the prompt. The agent lists each change it made and how to roll it back. Compare the list with the change history: which fix has no exact rollback, and why is it still safe? <a class="mh-guide" href="../../help/verify-yourself/">Guide: Look at the evidence yourself</a></p>
 <div class="language-text mh-prompt mh-prompt--long highlight"><span class="filename">Prompt · paste into the Sev1 thread</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>You picked this incident up before I did. My limits: make only reversible
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>changes inside rg-aetherion, never delete a data resource, and tell me how
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>to roll back each change. List every unattended action and how I can verify
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>it. What remains broken, what should I fix first, and which earlier evidence
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>or runbooks apply?
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>to roll back each change. List each change you made before I joined, how to
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>roll it back and the evidence that it worked. What is still broken, what
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>should we fix first, and which earlier evidence or runbooks apply?
 </code></pre></div>
 </li>
 <li>
-<p>Ask what is still broken with the follow-up prompt. Completed only means the turn ended.</p>
+<p>Ask what is still broken with the follow-up prompt. Completed means the agent's first pass is done; now you lead the rest.</p>
 <div class="language-text mh-prompt highlight"><span class="filename">Follow-up prompt · paste into the same thread</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>What is still broken, in order of passenger impact? For each, give the
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>evidence and the smallest reversible fix. An image change must name the exact
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>image and wait for my approval.
@@ -2643,7 +2643,7 @@
 </code></pre></div>
 <p class="mh-done__expect">The check ends with <code>Pass: Challenge 5 is done.</code></p>
 <div class="mh-done__actions"></div>
-<p class="mh-keep"><strong>Keep for later:</strong> the thread link, your action audit, the service evidence and the recovery time, in your shift log.</p>
+<p class="mh-keep"><strong>Keep for later:</strong> the thread link, the agent's list of changes, the service evidence and the recovery time, in your shift log.</p>
 </div>
 <p><a class="mh-nextcard" href="../06-leadership-briefing/"><small>Next</small><b>Challenge 6 · Leadership briefing</b><span>Brief the airline's leaders on what happened.</span></a></p>
 </div>
@@ -2663,7 +2663,7 @@
 <li>Card titles can sound like changes (for example "Starting Azure resource"). Judge a card by the command line on it.</li>
 <li>The agent ends with a question such as "What incident or alert ID should I attach this to?": you don't need to answer.</li>
 <li>Alerts can't take comments, so record progress in the thread. The agent only acknowledges the alert.</li>
-<li>Resolved doesn't mean every service recovered. Verify each one yourself, directly and through API Management.</li>
+<li>Resolved can appear before every service is back. Confirm each one directly and through API Management.</li>
 <li>No thread: check your plan settings and that the alert fired, then ask your facilitator.</li>
 <li>Direct call returns 200 but the API Management call fails: look at the API front door.</li>
 </ul>
@@ -2680,7 +2680,7 @@
 <tbody>
 <tr>
 <td>18:07</td>
-<td>Flight release changes</td>
+<td>Evening changes go out</td>
 </tr>
 <tr>
 <td>18:12</td>

@@ -29,7 +29,7 @@
     
     
       
-        <title>Check the agent's work yourself - Azure SRE Agent MicroHack</title>
+        <title>Look at the evidence yourself - Azure SRE Agent MicroHack</title>
       
     
     
@@ -132,14 +132,14 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Azure SRE Agent MicroHack">
-  <meta property="og:title" content="Check the agent's work yourself · Azure SRE Agent MicroHack">
+  <meta property="og:title" content="Look at the evidence yourself · Azure SRE Agent MicroHack">
   <meta property="og:description" content="Hands-on MicroHack (3-4 hours): use the Azure SRE Agent to detect, investigate and recover live incidents on the Aetherion AirOps Tier-0 aviation platform.">
   <meta property="og:image" content="https://abengtss-max.github.io/ms-azure-sre-agent-microhack/assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://abengtss-max.github.io/ms-azure-sre-agent-microhack/help/verify-yourself/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Check the agent's work yourself · Azure SRE Agent MicroHack">
+  <meta name="twitter:title" content="Look at the evidence yourself · Azure SRE Agent MicroHack">
   <meta name="twitter:description" content="Hands-on MicroHack (3-4 hours): use the Azure SRE Agent to detect, investigate and recover live incidents on the Aetherion AirOps Tier-0 aviation platform.">
   <meta name="twitter:image" content="https://abengtss-max.github.io/ms-azure-sre-agent-microhack/assets/og-cover.jpg">
   <link rel="icon" type="image/png" sizes="16x16" href="../../assets/aetherion-airops-favicon-16.png">
@@ -166,7 +166,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#check-the-agents-work-yourself" class="md-skip">
+        <a href="#look-at-the-evidence-yourself" class="md-skip">
           Skip to content
         </a>
       
@@ -201,7 +201,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Check the agent's work yourself
+              Look at the evidence yourself
             
           </span>
         </div>
@@ -1789,7 +1789,7 @@
   <span class="md-ellipsis">
     
   
-    Check the agent's work yourself
+    Look at the evidence yourself
   
 
     
@@ -1807,7 +1807,7 @@
   <span class="md-ellipsis">
     
   
-    Check the agent's work yourself
+    Look at the evidence yourself
   
 
     
@@ -2419,8 +2419,8 @@
   
 
 
-<h1 id="check-the-agents-work-yourself">Check the agent's work yourself<a class="headerlink" href="#check-the-agents-work-yourself" title="Permanent link">&para;</a></h1>
-<p>Used in <a href="../../challenges/01-onboard-and-baseline/#part-b-baseline-and-live-report">Challenge 1</a> and <a href="../../challenges/05-major-incident/#steps">Challenge 5</a>. Use these to confirm what the agent tells you. They only read; they change nothing. Run the commands in PowerShell 7, in the lab folder. The Application Insights check is in the Azure portal.</p>
+<h1 id="look-at-the-evidence-yourself">Look at the evidence yourself<a class="headerlink" href="#look-at-the-evidence-yourself" title="Permanent link">&para;</a></h1>
+<p>Used in <a href="../../challenges/01-onboard-and-baseline/#part-b-baseline-and-live-report">Challenge 1</a> and <a href="../../challenges/05-major-incident/#steps">Challenge 5</a>. Use these to see the same evidence the agent uses. They only read; they change nothing. Run the commands in PowerShell 7, in the lab folder. The Application Insights check is in the Azure portal.</p>
 <h2 id="pods-and-rollouts">Pods and rollouts<a class="headerlink" href="#pods-and-rollouts" title="Permanent link">&para;</a></h2>
 <div class="language-powershell highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">kubectl</span> <span class="n">get</span> <span class="n">pods</span> <span class="n">-n</span> <span class="n">aetherion</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">kubectl</span> <span class="n">describe</span> <span class="n">deploy</span> <span class="n">flight-ops</span> <span class="n">-n</span> <span class="n">aetherion</span>
