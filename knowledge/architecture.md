@@ -56,10 +56,9 @@ Two front doors sit in front of the cluster:
 | Telemetry | Application Insights `aetherion-appi` | App traces/metrics/logs |
 | Logs | Log Analytics `aetherion-law` | Central log store (AKS + AppInsights) |
 | Container metrics | Azure Monitor workspace `aetherion-amw-*` (managed Prometheus) | Pod and node CPU/memory time series, scraped from AKS |
-| Telemetry dashboard | Managed Grafana `aetherion-grafana-*` | 13 Azure Monitor data panels for independent verification; any Portal Grafana comparison is separately gated |
 | Native Live Report | Inside the attendee's Azure SRE Agent | Attendee creates Aetherion Operations Baseline in C1, saves it in Live Reports and reloads it during C2-C6 using connected read-only tools |
 
-Native Live Reports are not provisioned Grafana dashboards, chat-only answers or
+Native Live Reports are not chat-only answers or
 the C6 PDF. Preserve UTC-timestamped baseline measurements separately: report
 versions retain layout/configuration, not historical data. Missing or stale
 report data is an evidence gap, not healthy status; do not broaden resource

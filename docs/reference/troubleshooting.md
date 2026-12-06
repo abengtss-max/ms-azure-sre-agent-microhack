@@ -76,13 +76,13 @@ mh_phead:
     **Fix:** get `release-images.json` from your facilitator and run setup again. For a pod that won’t start, run `kubectl describe pod <name> -n aetherion`.
 
 ??? question "Setup says the request logs are still arriving"
-    **Why:** you can start the MicroHack now. Setup has confirmed that requests reach Application Insights, which is what the Sev1 alert needs. The request *logs* behind the Grafana report normally appear within about 2 to 5 minutes. This is Azure, not your setup. Rebuilt a deleted resource group within 14 days? Azure reuses the old log workspace, and logs can take about 30 minutes.
+    **Why:** you can start the MicroHack now. Setup has confirmed that requests reach Application Insights, which is what the Sev1 alert needs. The request *logs* behind your live report and the Application Insights pages in the Azure portal normally appear within about 2 to 5 minutes. This is Azure, not your setup. Rebuilt a deleted resource group within 14 days? Azure reuses the old log workspace, and logs can take about 30 minutes.
 
     **Fix:** nothing, and you do not need to wait. Before Challenge 1's live report, confirm with `.\scripts\04-validate.ps1 -TelemetryLogsOnly`. If the logs are still missing after 30 minutes, ask your facilitator.
 
     **To avoid the delay:** when you rebuild within 14 days of deleting an environment, use a new resource group name, for example `-ResourceGroup rg-aetherion-2`. Agree the name with your facilitator first, because the guide refers to `rg-aetherion`.
 
-??? question "HTTPS or Grafana isn't ready after setup"
+??? question "HTTPS isn't ready after setup"
     **Fix:** fix the error the script printed, then run `.\scripts\04-validate.ps1`. The HTTP link is for diagnosis only.
 
 ??? question "Your local settings file is missing"

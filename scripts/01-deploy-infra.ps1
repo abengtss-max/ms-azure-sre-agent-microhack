@@ -11,8 +11,7 @@ param(
     [ValidateSet('Consumption', 'Developer')][string]$ApimSkuName = 'Consumption',
     [string]$PgSkuName = 'Standard_D2ds_v5',
     [ValidateSet('Burstable', 'GeneralPurpose')][string]$PgSkuTier = 'GeneralPurpose',
-    [bool]$CreateRegistry = $true,
-    [switch]$UseAzureMonitorDashboard
+    [bool]$CreateRegistry = $true
 )
 
 $ErrorActionPreference = 'Stop'
@@ -29,7 +28,6 @@ if ($state) {
     foreach ($setting in 'Location', 'NamePrefix', 'KubernetesVersion', 'ApimSkuName', 'PgSkuName', 'PgSkuTier', 'AksNodeCount', 'AksNodeVmSize') {
         if (-not $PSBoundParameters.ContainsKey($setting) -and $state.$setting) { Set-Variable -Name $setting -Value $state.$setting }
     }
-    if (-not $PSBoundParameters.ContainsKey('UseAzureMonitorDashboard')) { $UseAzureMonitorDashboard = [bool]$state.useAzureMonitorDashboard }
     if (-not $PSBoundParameters.ContainsKey('CreateRegistry') -and $state.imageSource -eq 'release') { $CreateRegistry = $false }
     if ($state.resourceGroup -ne $ResourceGroup) { throw "State belongs to '$($state.resourceGroup)', not '$ResourceGroup'." }
     if ($state.location -and $state.location -ne $Location) { throw 'Do not move an existing environment to a different region.' }
@@ -49,9 +47,6 @@ if ($state) {
     $state = [pscustomobject]@{}
 }
 
-Write-Host 'Resolving the signed-in ARM identity without a Microsoft Graph dependency...' -ForegroundColor Cyan
-$deployerObjectId = Get-AetherionSignedInObjectId
-$principalType = if ($account.user.type -eq 'servicePrincipal') { 'ServicePrincipal' } else { 'User' }
 $pgPassword = if ($state.pgAdminPassword) { $state.pgAdminPassword } else { 'Aeth!' + [guid]::NewGuid().ToString('N') + '9x' }
 if ($state.apimName) {
     # Azure cannot change an existing APIM tier; fail before any state is rewritten.
@@ -66,7 +61,7 @@ foreach ($entry in @{
     aksNodeCount = $AksNodeCount; aksNodeVmSize = $AksNodeVmSize
     apimSkuName = $ApimSkuName; createRegistry = $CreateRegistry
     edition = 'nanohack'
-    useAzureMonitorDashboard = [bool]$UseAzureMonitorDashboard; provisioningStatus = 'building'
+    provisioningStatus = 'building'
 }.GetEnumerator()) { $state | Add-Member -NotePropertyName $entry.Key -NotePropertyValue $entry.Value -Force }
 Save-AetherionState $state
 
@@ -113,10 +108,10 @@ $deploymentName = "aetherion-infra-$([DateTime]::UtcNow.ToString('yyyyMMddHHmmss
 Write-Host 'Deploying infrastructure...' -ForegroundColor Cyan
 $outputsJson = $null
 $deployParameters = @(
-    "namePrefix=$NamePrefix", "location=$Location", "pgAdminPassword=$pgPassword", "deployerObjectId=$deployerObjectId",
-    "deployerPrincipalType=$principalType", "aksNodeCount=$AksNodeCount", "aksNodeVmSize=$AksNodeVmSize", "kubernetesVersion=$aksVersion",
+    "namePrefix=$NamePrefix", "location=$Location", "pgAdminPassword=$pgPassword",
+    "aksNodeCount=$AksNodeCount", "aksNodeVmSize=$AksNodeVmSize", "kubernetesVersion=$aksVersion",
     "apimSkuName=$ApimSkuName", "pgSkuName=$PgSkuName", "pgSkuTier=$PgSkuTier", "createRegistry=$($CreateRegistry.ToString().ToLowerInvariant())",
-    "useAzureMonitorDashboard=$($UseAzureMonitorDashboard.IsPresent.ToString().ToLowerInvariant())", "incidentAlertName=$alertName",
+    "incidentAlertName=$alertName",
     "applicationImage=$($state.applicationImage)", "redisImage=$($state.redisImage)",
     "databaseImage=$($state.databaseImage)", "loadGeneratorImage=$($state.loadGeneratorImage)",
     # The server takes its settings one at a time; they are applied in the background right after the deployment (01c-pg-query-store.ps1).

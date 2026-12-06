@@ -25,13 +25,14 @@ $state = [pscustomobject]@{
     location = $(if ($deployment.properties.parameters.location.value) { $deployment.properties.parameters.location.value } else { $group.location })
     edition = 'nanohack'; provisioningStatus = 'unverified'
     namePrefix = $deployment.properties.parameters.namePrefix.value
-    useAzureMonitorDashboard = [bool]$deployment.properties.parameters.useAzureMonitorDashboard.value
 }
 foreach ($setting in 'kubernetesVersion', 'aksNodeCount', 'aksNodeVmSize', 'apimSkuName', 'pgSkuName', 'pgSkuTier') {
     $value = $deployment.properties.parameters.$setting.value
     if ($null -ne $value) { $state | Add-Member -NotePropertyName $setting -NotePropertyValue $value -Force }
 }
+# An environment built before Managed Grafana was removed still has its Grafana outputs; they are not kept in the state.
 foreach ($property in $deployment.properties.outputs.PSObject.Properties) {
+    if ($property.Name -in 'grafanaName', 'grafanaEndpoint', 'liveReportId') { continue }
     $state | Add-Member -NotePropertyName $property.Name -NotePropertyValue $property.Value.value -Force
 }
 Save-AetherionState $state
@@ -89,26 +90,6 @@ Assert-AetherionCommand $LASTEXITCODE 'Reading the attached APIM subscription ke
 if (-not $key) { throw 'APIM returned no subscription key.' }
 $state | Add-Member -NotePropertyName apimSubscriptionKey -NotePropertyValue $key -Force
 Save-AetherionState $state
-$report = Invoke-AetherionAzJson -Arguments @('grafana', 'dashboard', 'show', '--name', $state.grafanaName,
-    '--resource-group', $ResourceGroup, '--dashboard', 'aetherion-overview', '--subscription', $SubscriptionId) -Operation 'Verifying the existing Grafana dashboard definition'
-$model = if ($report.dashboard) { $report.dashboard } else { $report }
-if (-not $model.uid -or @($model.panels | Where-Object { $_.type -notin 'row', 'text' }).Count -ne 13) {
-    throw 'The existing Grafana dashboard is incomplete. Run 03c-setup-grafana.ps1 before validating.'
-}
-if (-not $state.grafanaEndpoint) { throw 'The deployment has no Managed Grafana endpoint. Restore its deployment outputs before attaching the report.' }
-$reportUrl = "$($state.grafanaEndpoint.TrimEnd('/'))/d/$($model.uid)"
-$state | Add-Member -NotePropertyName managedLiveReportUrl -NotePropertyValue $reportUrl -Force
-$state | Add-Member -NotePropertyName liveReportUrl -NotePropertyValue $reportUrl -Force
-$state | Add-Member -NotePropertyName liveReportReady -NotePropertyValue $true -Force
-if ($state.useAzureMonitorDashboard) {
-    $definition = Invoke-AetherionAzJson -Arguments @('rest', '--method', 'get', '--uri',
-        "https://management.azure.com$($state.liveReportId)/dashboardDefinitions/default?api-version=2025-09-01-preview") -Operation 'Reading the existing Portal Grafana pilot dashboard'
-    $portal = $definition.properties.serializedData | ConvertFrom-Json
-    $uids = @($portal.panels | Where-Object { $_.type -notin 'row', 'text' } | ForEach-Object { $_.datasource.uid } | Select-Object -Unique)
-    if ($uids.Count -ne 1 -or -not $uids[0]) { throw 'The Portal Grafana dashboard does not have a single verified datasource UID.' }
-    $state | Add-Member -NotePropertyName portalDatasourceUid -NotePropertyValue $uids[0] -Force
-    $state | Add-Member -NotePropertyName liveReportUrl -NotePropertyValue "https://portal.azure.com/#@/resource$($state.liveReportId)/overview" -Force
-}
 $server = Invoke-AetherionAzJson -Arguments @('postgres', 'flexible-server', 'show', '--resource-group', $ResourceGroup,
     '--name', $state.pgServerName, '--subscription', $SubscriptionId) -Operation 'Reading the attached PostgreSQL configuration'
 $state | Add-Member -NotePropertyName pgSkuName -NotePropertyValue $server.sku.name -Force
@@ -116,6 +97,6 @@ $state | Add-Member -NotePropertyName pgSkuTier -NotePropertyValue $server.sku.t
 Save-AetherionState $state
 Write-Host 'Attached without renaming resources. Run 04-validate.ps1 before Challenge 1; attachment alone is not readiness.' -ForegroundColor Green
 Write-Host "Subscription: $SubscriptionId | Resource group: $ResourceGroup"
-Write-Host "Operations Center: $($state.httpsUrl) | Grafana: $($state.liveReportUrl)"
+Write-Host "Operations Center: $($state.httpsUrl)"
 Write-Host "Alert: $($state.incidentAlertName)"
 Write-Warning 'Local state includes credentials. Never commit or share it.'

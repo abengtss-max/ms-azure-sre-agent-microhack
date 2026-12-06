@@ -118,5 +118,4 @@ Assert-AetherionCommand $LASTEXITCODE 'Starting the required baseline load gener
 Write-Host "Application deployed and load started." -ForegroundColor Green
 Write-Host "  Operations Center (direct): http://$gwIp/" -ForegroundColor Gray
 Write-Host "  API via APIM:        $($state.apimGatewayUrl)/aetherion/api/status" -ForegroundColor Gray
-Write-Host "  Grafana:             $($state.grafanaEndpoint)" -ForegroundColor Gray
 exit 0

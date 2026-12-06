@@ -5,7 +5,7 @@ The agent fits into the tools your team already uses. In this MicroHack you use 
 | Area | Used here | Also works with |
 |---|---|---|
 | Source code | GitHub | Azure DevOps |
-| Signals | Azure Monitor, Application Insights, Log Analytics, Grafana | Datadog, Dynatrace, Splunk |
+| Signals | Azure Monitor, Application Insights, Log Analytics | Datadog, Dynatrace, Splunk, Grafana |
 | Incidents and tickets | Azure Monitor alerts and response plans | ServiceNow, PagerDuty, Jira |
 
 - Ground it first: connect code and runbooks before dashboards.

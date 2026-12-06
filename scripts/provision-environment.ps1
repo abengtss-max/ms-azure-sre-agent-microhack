@@ -4,9 +4,9 @@
 #
 #   ./provision-environment.ps1
 #
-# Steps: preflight -> register providers -> deploy infra/app -> HTTPS/Grafana -> validate.
+# Steps: preflight -> register providers -> deploy infra/app -> HTTPS -> validate.
 # Safe to re-run: each underlying step is idempotent.
-# On success it opens the tabs attendees need (Operations Center, Grafana, Azure portal
+# On success it opens the tabs attendees need (Operations Center, Azure portal
 # resource group). Pass -NoLaunch to skip opening browser tabs.
 
 param(
@@ -26,8 +26,6 @@ param(
     [string]$ReleaseFile = "",
     [switch]$BuildImage,
     [switch]$PreflightOnly,
-    [switch]$UseAzureMonitorDashboard,
-    [ValidatePattern('^$|^[a-zA-Z0-9_-]{1,40}$')][string]$PortalDatasourceUid = '',
     [switch]$SkipProviders,
     [switch]$SkipValidate,
     [switch]$NoBanner,
@@ -72,11 +70,6 @@ if ($existing) {
     }
     if ($existing.location -and $existing.location -ne $Location) { throw 'An existing environment cannot be moved to another region by rerunning provisioning.' }
     if ($existing.namePrefix -and $existing.namePrefix -ne $NamePrefix) { throw 'Keep the existing name prefix when resuming this environment.' }
-    if (-not $PSBoundParameters.ContainsKey('UseAzureMonitorDashboard')) { $UseAzureMonitorDashboard = [bool]$existing.useAzureMonitorDashboard }
-    if (-not $PSBoundParameters.ContainsKey('PortalDatasourceUid') -and $existing.portalDatasourceUid) { $PortalDatasourceUid = $existing.portalDatasourceUid }
-}
-if ($UseAzureMonitorDashboard -and -not $PortalDatasourceUid) {
-    throw 'The Portal dashboard pilot needs -PortalDatasourceUid from an actual Portal dashboard export. Do not guess it; the normal Managed Grafana path remains supported.'
 }
 
 $script:stepLog = [Collections.Generic.List[object]]::new()
@@ -120,7 +113,7 @@ function Show-Banner {
     Write-Host "   ║  AZURE SRE AGENT MICROHACK  ·  OPERATION CLEAR SKIES      ║" -ForegroundColor DarkCyan
     Write-Host "   ║                                                          ║" -ForegroundColor DarkCyan
     Write-Host "   ║  Mission   : Keep a Tier-0 aviation platform flying      ║" -ForegroundColor DarkCyan
-    Write-Host "   ║  Stack     : AKS · APIM · PostgreSQL · Redis · Grafana   ║" -ForegroundColor DarkCyan
+    Write-Host "   ║  Stack     : AKS · APIM · PostgreSQL · Redis · Monitor   ║" -ForegroundColor DarkCyan
     Write-Host "   ║  Agent     : Reader → Contributor → Autonomous           ║" -ForegroundColor DarkCyan
     Write-Host "   ║  Status    : PROVISIONING FLIGHT DECK...                 ║" -ForegroundColor DarkCyan
     Write-Host "   ╚══════════════════════════════════════════════════════════╝" -ForegroundColor DarkCyan
@@ -128,7 +121,7 @@ function Show-Banner {
     Write-Host "   🛫 Spinning up runways ......... AKS cluster"       -ForegroundColor Gray
     Write-Host "   📡 Raising control tower ....... API Management"    -ForegroundColor Gray
     Write-Host "   🗄  Fueling data systems ........ PostgreSQL + Redis" -ForegroundColor Gray
-    Write-Host "   📊 Lighting the dashboards ..... Grafana + Monitor" -ForegroundColor Gray
+    Write-Host "   📊 Lighting the dashboards ..... Azure Monitor"  -ForegroundColor Gray
     Write-Host "   🧠 Prepping the SRE Agent ...... Knowledge base ready" -ForegroundColor Gray
     Write-Host ""
 }
@@ -302,8 +295,7 @@ foreach ($entry in @{
     edition = 'nanohack'; subscriptionId = $SubscriptionId; resourceGroup = $ResourceGroup
     location = $Location; namePrefix = $NamePrefix; kubernetesVersion = $KubernetesVersion
     pgSkuName = $PgSkuName; pgSkuTier = $PgSkuTier; aksNodeCount = $AksNodeCount
-    aksNodeVmSize = $AksNodeVmSize; useAzureMonitorDashboard = [bool]$UseAzureMonitorDashboard
-    portalDatasourceUid = $PortalDatasourceUid
+    aksNodeVmSize = $AksNodeVmSize
     provisionRunId = $(if ($existing.provisionRunId) { $existing.provisionRunId } else { [guid]::NewGuid().ToString('D') })
     provisioningStatus = 'building'; imageSource = $(if ($BuildImage) { 'acr-build' } else { 'release' })
 }.GetEnumerator()) { $initial | Add-Member -NotePropertyName $entry.Key -NotePropertyValue $entry.Value -Force }
@@ -315,7 +307,7 @@ if ($release) {
 Save-AetherionState $initial
 Add-AetherionTiming 'Region choice, permissions and release checks' ((Get-Date) - $stage).TotalSeconds
 
-$totalSteps = 7
+$totalSteps = 6
 if (-not $SkipProviders) { $totalSteps++ }
 if (-not $BuildImage) { $totalSteps-- }
 if ($SkipValidate) { $totalSteps-- }
@@ -329,7 +321,7 @@ if (-not $RehearseRegionFailure) {
     $step++
     Write-Step $step $totalSteps 'Checking capacity and agent prerequisites'
     if (Test-RegionVerifiedThisRun -Region $Location) {
-        Write-Host "  Already verified for this subscription a moment ago (quota, PostgreSQL, API Management, Managed Grafana, Container Instances, SRE Agent region)." -ForegroundColor Gray
+        Write-Host "  Already verified for this subscription a moment ago (quota, PostgreSQL, API Management, Container Instances, SRE Agent region)." -ForegroundColor Gray
     }
     else {
         $capacity = Invoke-AetherionPreflight @preflightArguments
@@ -354,7 +346,7 @@ Invoke-AetherionStep -Name 'The infrastructure step' -Script (Join-Path $here "0
     ResourceGroup = $ResourceGroup; SubscriptionId = $SubscriptionId; Location = $Location; NamePrefix = $NamePrefix
     AksNodeCount = $AksNodeCount; AksNodeVmSize = $AksNodeVmSize; KubernetesVersion = $KubernetesVersion
     ApimSkuName = $ApimSkuName; PgSkuName = $PgSkuName; PgSkuTier = $PgSkuTier
-    CreateRegistry = [bool]$BuildImage; UseAzureMonitorDashboard = [bool]$UseAzureMonitorDashboard
+    CreateRegistry = [bool]$BuildImage
 }
 Set-AetherionMilestone 'InfrastructureReady'
 
@@ -377,15 +369,10 @@ $step++
 Write-Step $step $totalSteps "Enabling HTTPS on the gateway domain"
 Invoke-AetherionStep -Name 'The HTTPS step' -Script (Join-Path $here "03b-setup-https.ps1") -FailureText 'HTTPS setup failed.'
 
-# --- Step 6: pin the Grafana overview dashboard (home) ------------------------
-$step++
-Write-Step $step $totalSteps "Pinning the Grafana overview dashboard"
-Invoke-AetherionStep -Name 'The Grafana step' -Script (Join-Path $here "03c-setup-grafana.ps1") -FailureText 'The Grafana dashboard could not be provisioned.'
-
 # Work started during the infrastructure step (monitoring add-ons, database settings) must be finished before anything is validated.
 Complete-AetherionBackgroundJobs
 
-# --- Step 7: validate ---------------------------------------------------------
+# --- Step 6: validate ---------------------------------------------------------
 if (-not $SkipValidate) {
     $step++
     Write-Step $step $totalSteps "Validating the environment"
@@ -395,9 +382,9 @@ if (-not $SkipValidate) {
         throw 'Validation failed. The environment is not ready; inspect the failed checks and rerun the same provisioning command.'
     }
     $validated = Read-AetherionState
-    if ($validated.provisioningStatus -ne 'ready' -or -not $validated.httpsUrl -or -not $validated.liveReportReady -or
+    if ($validated.provisioningStatus -ne 'ready' -or -not $validated.httpsUrl -or
         -not $validated.validatedAtUtc -or ([DateTimeOffset]$validated.validatedAtUtc).UtcDateTime -lt $validationStarted) {
-        throw 'Validation returned without a fresh ready record, trusted HTTPS and Grafana dashboard. The environment is not ready.'
+        throw 'Validation returned without a fresh ready record and trusted HTTPS. The environment is not ready.'
     }
     Set-AetherionMilestone 'FunctionalReady'
     if ($validated.telemetryLogsReady) { Set-AetherionMilestone 'TelemetryLogsReady'; Set-AetherionMilestone 'ValidationComplete' }
@@ -444,15 +431,14 @@ Write-Host ""
 Show-AetherionTimings -TotalSeconds $elapsed.TotalSeconds
 Show-AetherionMilestones
 if (-not $SkipValidate -and -not (Read-AetherionState).telemetryLogsReady) {
-    Write-Host '  The request logs behind the Grafana report are still arriving in Azure (normal for a new environment, up to about 25 minutes).' -ForegroundColor Yellow
-    Write-Host '  You can start now. If a Grafana graph is empty, wait a few minutes or run .\scripts\04-validate.ps1 -TelemetryLogsOnly' -ForegroundColor Yellow
+    Write-Host '  The request logs behind Application Insights and your live report are still arriving in Azure (normal for a new environment, up to about 25 minutes).' -ForegroundColor Yellow
+    Write-Host '  You can start now. If an Application Insights chart is empty, wait a few minutes or run .\scripts\04-validate.ps1 -TelemetryLogsOnly' -ForegroundColor Yellow
 }
 if (Test-Path $envFile) {
     $state = Get-Content $envFile -Raw | ConvertFrom-Json
     $opsCenter = if ($state.httpsUrl) { $state.httpsUrl } else { "http://$($state.gatewayIp)/" }
     Write-Host "  Operations Center: $opsCenter" -ForegroundColor Gray
     Write-Host "  API Management:    $($state.apimGatewayUrl)/aetherion/api/status" -ForegroundColor Gray
-    Write-Host "  Grafana:           $($state.liveReportUrl)" -ForegroundColor Gray
     Write-Host "  Resource group:    $($state.resourceGroup)" -ForegroundColor Gray
     Write-Host "  Agent region:      choose $(Get-AetherionRegionLabel $state.location) as the Region when you create your SRE Agent" -ForegroundColor Gray
     Write-Host "  Alert name:        $(if ($state.incidentAlertName) { $state.incidentAlertName } else { 'aetherion-major-incident' })" -ForegroundColor Gray
@@ -466,7 +452,6 @@ if (-not $NoLaunch -and (Test-Path $envFile)) {
 
     $tabs = [ordered]@{}
     if ($opsUrl)                 { $tabs["Operations Center"] = $opsUrl }
-    if ($state.liveReportUrl) { $tabs['Grafana dashboard'] = $state.liveReportUrl }
     if ($subId -and $state.resourceGroup) {
         $tabs["Azure portal (resource group + SRE Agent)"] =
             "https://portal.azure.com/#@/resource/subscriptions/$subId/resourceGroups/$($state.resourceGroup)/overview"

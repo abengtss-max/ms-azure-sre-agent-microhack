@@ -4,7 +4,7 @@
 [CmdletBinding()]
 param(
     [string]$ResourceGroup,
-    # Provisioning passes this: the request logs behind the Grafana report can lag far behind the application (23 minutes was
+    # Provisioning passes this: the request logs behind your live report can lag far behind the application (23 minutes was
     # measured after a deleted workspace was recovered). That is checked once; if it is not there yet the environment is still
     # ready to START, the status is recorded as pending and 04-validate.ps1 -TelemetryLogsOnly completes it later.
     [switch]$DeferTelemetryLogs,
@@ -38,7 +38,7 @@ if (-not [string]::IsNullOrWhiteSpace($ResourceGroup) -and -not [string]::IsNull
     }
 }
 
-# Do request rows exist where the attendee will look? The Application Insights blades and the Grafana panels read through
+# Do request rows exist where the attendee will look? The Application Insights blades and the agent's live report read through
 # two different query paths that were seen to become ready at different times, so both must return rows.
 $script:workspaceCustomerId = $null
 function Test-RequestLogsQueryable {
@@ -74,7 +74,7 @@ if ($TelemetryLogsOnly) {
     $state | Add-Member -NotePropertyName telemetryLogsReady -NotePropertyValue $ready -Force
     if ($ready -and -not $state.telemetryLogsReadyUtc) { $state | Add-Member -NotePropertyName telemetryLogsReadyUtc -NotePropertyValue ([DateTime]::UtcNow.ToString('o')) -Force }
     Save-AetherionState $state
-    if ($ready) { Write-Host 'Request telemetry logs are available: the Grafana report and the Application Insights blades have data.' -ForegroundColor Green; exit 0 }
+    if ($ready) { Write-Host 'Request telemetry logs are available: your live report and the Application Insights pages have data.' -ForegroundColor Green; exit 0 }
     Write-Host 'Request telemetry logs are not available yet. A new Application Insights can take from a few minutes to about 25 minutes. Run this command again in a few minutes.' -ForegroundColor Yellow
     exit 2
 }
@@ -155,8 +155,6 @@ Check 'Required Container Insights and managed Prometheus are enabled' {
     return $cluster.addonProfiles.omsagent.enabled -and $cluster.azureMonitorProfile.metrics.enabled
 }
 
-Check 'The Grafana dashboard is set up' { return $state.liveReportReady -and -not [string]::IsNullOrWhiteSpace($state.liveReportUrl) }
-
 Check "Gateway reachable directly (HTTP 200 on /api/status)" {
     $r = Invoke-WebRequest -Uri "http://$($state.gatewayIp)/api/status" -UseBasicParsing -TimeoutSec 15
     return $r.StatusCode -eq 200
@@ -223,14 +221,14 @@ Check "Request telemetry is reaching Application Insights (the Sev1 alert signal
     return $false
 }
 
-# The request LOGS (Log Analytics) feed the Grafana report panels and the Application Insights blades. A brand-new workspace
+# The request LOGS (Log Analytics) feed your agent's live report and the Application Insights blades. A brand-new workspace
 # usually has them within 3 minutes of the first request, but Azure has taken 23 minutes. Nothing the attendee does to START
 # the MicroHack needs them (the first use is the live report in Challenge 1), so provisioning checks once and records the
 # result; the check is never dropped: -TelemetryLogsOnly completes it, and standalone runs wait for it.
 $logsReady = $false
 if ($DeferTelemetryLogs) {
     $logsReady = Test-RequestLogsQueryable
-    if ($logsReady) { Write-Host '  [PASS] Request logs are queryable (Grafana report and Application Insights blades)' -ForegroundColor Green }
+    if ($logsReady) { Write-Host '  [PASS] Request logs are queryable (live report and Application Insights pages)' -ForegroundColor Green }
     else { Write-Host '  [PENDING] Request logs are not queryable yet. You can start; this is confirmed later with .\scripts\04-validate.ps1 -TelemetryLogsOnly' -ForegroundColor Yellow }
 }
 else {
@@ -246,7 +244,7 @@ else {
             Write-Host ("        still waiting for request logs: {0:N0} min so far (Azure can take up to {1} min)." -f ($lastBeat - $began).TotalMinutes, $TelemetryLogsWaitMinutes) -ForegroundColor DarkGray
         }
     }
-    if ($logsReady) { Write-Host '  [PASS] Request logs are queryable (Grafana report and Application Insights blades)' -ForegroundColor Green }
+    if ($logsReady) { Write-Host '  [PASS] Request logs are queryable (live report and Application Insights pages)' -ForegroundColor Green }
     # The environment itself is healthy without them, so a late log path does not mark it failed or force a rebuild on the next run.
     else { Write-Host "  [PENDING] Request logs are still not queryable after $TelemetryLogsWaitMinutes minutes. The environment works; check again with .\scripts\04-validate.ps1 -TelemetryLogsOnly" -ForegroundColor Yellow }
 }

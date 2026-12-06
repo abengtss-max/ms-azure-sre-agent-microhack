@@ -40,11 +40,10 @@ for agent source grounding; never connect the lab repository instead.
 | `knowledge/`, `agents/`, `skills/` | Optional grounding and extensions |
 | `app/`, `infra/`, `k8s/`, `load/` | Platform source/configuration |
 
-Use the printed **HTTPS Ops Center** and **Grafana dashboard** links for
-independent telemetry. In Challenge 1, **create your own native Azure SRE Agent
+Use the printed **HTTPS Ops Center** link to see live service health.
+In Challenge 1, **create your own native Azure SRE Agent
 Live Report**, save it in the agent's gallery and reload it during later
-challenges. Provisioning does not create that report. Managed Grafana and any
-separately gated Portal Grafana comparison are different tools.
+challenges. Provisioning does not create that report.
 The Ops Center is independent of APIM; check API-edge health separately.
 
 This is a **non-production teaching environment**, not safety-of-flight avionics.

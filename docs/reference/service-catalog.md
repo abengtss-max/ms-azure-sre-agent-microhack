@@ -23,7 +23,6 @@ Every service runs from one Node.js image, in the AKS namespace `aetherion`.
 | Cache | Redis, in the cluster | Booking and check-in sessions |
 | App telemetry | Application Insights | Requests, dependencies and errors |
 | Logs | Log Analytics | Container logs and KQL |
-| Dashboards | Azure Managed Grafana | A second view for checking |
 | Live report | Inside Azure SRE Agent | Created in Challenge 1, reloaded later |
 | Change history | Activity log and GitHub | What changed, and when |
 | Load | k6 in Azure Container Instances | Steady and surge traffic |

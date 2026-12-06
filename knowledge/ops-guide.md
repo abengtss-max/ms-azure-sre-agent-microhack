@@ -10,7 +10,6 @@
 | Live service health + latency | Ops Center GUI (HTTPS `https://sreagenthack-XXXXX.<region>.cloudapp.azure.com/`, or direct `http://<gateway-ip>/`) and `/api/status` |
 | App traces, requests, exceptions, dependencies | Application Insights `aetherion-appi` |
 | Container + node logs/metrics | Log Analytics `aetherion-law` (Container Insights) |
-| Dashboards | Managed Grafana `aetherion-grafana-*` (Azure Monitor data source) |
 | API traffic, 429s, latency | APIM analytics |
 
 ## Cloud role names (Application Insights)

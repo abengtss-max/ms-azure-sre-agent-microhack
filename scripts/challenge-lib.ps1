@@ -639,10 +639,10 @@ $script:Challenges = [ordered]@{
         Kind  = 'baseline'
         Start = {
             Write-Host "No incident - the platform is green on purpose while you get oriented." -ForegroundColor Gray
-            Write-Host "Open the Operations Center and Grafana, connect your SRE Agent to the resource group"
+            Write-Host "Open the Operations Center, connect your SRE Agent to the resource group"
             Write-Host "in Review mode and record timestamped healthy measurements."
             Write-Host "In SRE Agent -> Live reports -> New report, create 'Aetherion Operations Baseline'."
-            Write-Host "Open it from the gallery and Reload to verify current app data; Grafana is separate."
+            Write-Host "Open it from the gallery and Reload to verify current app data."
             Write-Host "Schedule the normal chat's daily health check at 08:00 UTC, not report rebuilding."
         }
         Check = {

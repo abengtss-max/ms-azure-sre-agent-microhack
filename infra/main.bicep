@@ -15,12 +15,6 @@ param pgAdminLogin string = 'aetherionadmin'
 @secure()
 param pgAdminPassword string
 
-@description('Object ID (principal) of the person/service running the deployment. Used to grant Grafana Admin.')
-param deployerObjectId string
-
-@allowed([ 'User', 'ServicePrincipal' ])
-param deployerPrincipalType string = 'User'
-
 @description('Create the legacy attendee ACR only when an explicit image build is requested.')
 param createRegistry bool = true
 
@@ -29,9 +23,6 @@ param applicationImage string = ''
 param redisImage string = ''
 param databaseImage string = ''
 param loadGeneratorImage string = ''
-
-@description('Create the preview Portal Grafana dashboard for a separately authorized comparison, not an SRE Agent Live Report.')
-param useAzureMonitorDashboard bool = false
 
 @description('Preserve the existing rule name on redeployment; new dedicated-subscription environments use aetherion-major-incident.')
 param incidentAlertName string = 'aetherion-major-incident'
@@ -79,12 +70,9 @@ var lawName = '${namePrefix}-law'
 var appiName = '${namePrefix}-appi'
 var pgName = toLower('${namePrefix}-pg-${suffix}')
 var apimName = toLower('${namePrefix}-apim-${suffix}')
-var grafanaName = take(toLower('${namePrefix}graf${suffix}'), 23)
 var amwName = take(toLower('${namePrefix}-amw-${suffix}'), 44)
 
 var acrPullRoleId = '7f951dda-4ed3-4680-a7ca-43fe172d538d'
-var monitoringReaderRoleId = '43d0d8ad-25c7-4714-9337-8ba259a9fe05'
-var grafanaAdminRoleId = '22926164-76b3-42b3-bc55-97df8dab3e41'
 
 resource law 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: lawName
@@ -310,46 +298,6 @@ resource apimSubscription 'Microsoft.ApiManagement/service/subscriptions@2023-05
   }
 }
 
-resource grafana 'Microsoft.Dashboard/grafana@2023-09-01' = {
-  name: grafanaName
-  location: location
-  sku: { name: 'Standard' }
-  identity: { type: 'SystemAssigned' }
-  properties: {
-    apiKey: 'Enabled'
-    publicNetworkAccess: 'Enabled'
-  }
-}
-
-resource grafanaMonitoringReader 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(resourceGroup().id, grafana.id, monitoringReaderRoleId)
-  scope: resourceGroup()
-  properties: {
-    principalId: grafana.identity.principalId
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', monitoringReaderRoleId)
-    principalType: 'ServicePrincipal'
-  }
-}
-
-resource grafanaAdmin 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(resourceGroup().id, deployerObjectId, grafanaAdminRoleId)
-  scope: grafana
-  properties: {
-    principalId: deployerObjectId
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', grafanaAdminRoleId)
-    principalType: deployerPrincipalType
-  }
-}
-
-resource liveReport 'Microsoft.Dashboard/dashboards@2025-09-01-preview' = if (useAzureMonitorDashboard) {
-  name: '${namePrefix}-live-report'
-  location: location
-  tags: {
-    'hidden-title': 'Aetherion AirOps - Portal Grafana (pilot)'
-  }
-  properties: {}
-}
-
 // -----------------------------------------------------------------------------
 // Major-incident alerting (Challenge 5)
 // A fixed-severity (Sev 1) Azure Monitor alert on Application Insights failed
@@ -426,8 +374,5 @@ output appInsightsName string = appi.name
 output logAnalyticsName string = law.name
 output logAnalyticsId string = law.id
 output azureMonitorWorkspaceId string = amw.id
-output grafanaName string = grafana.name
-output grafanaEndpoint string = grafana.properties.endpoint
-output liveReportId string = useAzureMonitorDashboard ? liveReport!.id : ''
 output incidentAlertName string = incidentAlert.name
 output incidentActionGroupName string = incidentActionGroup.name

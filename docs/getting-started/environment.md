@@ -231,15 +231,14 @@ Keep this window open until the script ends: closing it stops the setup. On your
     - In a Codespace, **could not open automatically** next to the links is normal. Copy the links into your shift log.
 
 ```text { .mh-output title="What you'll see (shortened)" }
-STEP 1/7  Checking capacity and agent prerequisites
-STEP 2/7  Waiting for resource providers
-STEP 3/7  Reconciling infrastructure in the same resource group
+STEP 1/6  Checking capacity and agent prerequisites
+STEP 2/6  Waiting for resource providers
+STEP 3/6  Reconciling infrastructure in the same resource group
           Still working: Azure is creating your environment. Waited 4:28 so far;
           this step usually takes 8 to 11 minutes in total.
-STEP 4/7  Deploying the application and starting load
-STEP 5/7  Enabling HTTPS on the gateway domain
-STEP 6/7  Pinning the Grafana overview dashboard
-STEP 7/7  Validating the environment
+STEP 4/6  Deploying the application and starting load
+STEP 5/6  Enabling HTTPS on the gateway domain
+STEP 6/6  Validating the environment
   [PASS] Gateway reachable directly (HTTP 200 on /api/status)
   [PASS] APIM routes to backend (HTTP 200 on /aetherion/api/status)
   [PENDING] Request logs are not queryable yet. You can start; ...
@@ -262,7 +261,7 @@ Ready for you to start the MicroHack
 
 | Resource group | What's in it |
 |---|---|
-| `rg-aetherion` | AKS, PostgreSQL, API Management, Managed Grafana and monitoring |
+| `rg-aetherion` | AKS, PostgreSQL, API Management and monitoring |
 | `rg-aetherion-loadgen` | k6 load on Container Instances |
 | The cluster's node resource group | Created and managed by Azure |
 
@@ -281,7 +280,7 @@ Ready for you to start the MicroHack
 ### Before Challenge 1
 
 - [ ] the script shows **All checks passed** and the READY banner (a **[PENDING]** request-logs line is fine)
-- [ ] your [shift log](../help/shift-log.md) has the Operations Center link, the Grafana link, your resource group and your alert name. [Guide: Find your links](../help/find-your-links.md){ .mh-guide }
+- [ ] your [shift log](../help/shift-log.md) has the Operations Center link, your resource group and your alert name. [Guide: Find your links](../help/find-your-links.md){ .mh-guide }
 
 </div>
 

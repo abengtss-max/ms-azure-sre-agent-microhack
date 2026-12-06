@@ -239,7 +239,7 @@ function Show-AetherionTimings {
 $script:AetherionProviders = @(
     'Microsoft.ContainerService', 'Microsoft.App', 'Microsoft.ManagedIdentity', 'Microsoft.ContainerRegistry', 'Microsoft.DBforPostgreSQL',
     'Microsoft.ApiManagement', 'Microsoft.OperationalInsights', 'Microsoft.OperationsManagement', 'Microsoft.Insights', 'Microsoft.Monitor',
-    'Microsoft.AlertsManagement', 'Microsoft.Dashboard', 'Microsoft.Authorization', 'Microsoft.Network', 'Microsoft.Compute',
+    'Microsoft.AlertsManagement', 'Microsoft.Authorization', 'Microsoft.Network', 'Microsoft.Compute',
     'Microsoft.ContainerInstance', 'Microsoft.Storage'
 )
 # Needed by later steps only (the SRE Agent is created by the attendee, the load generator comes with the app).
@@ -430,7 +430,7 @@ function Invoke-AetherionStep {
 # --- Milestones: when could the attendee do what ------------------------------------------------------------------
 # InfrastructureReady: Azure finished the deployment. ApplicationReady: the application runs and is reachable.
 # FunctionalReady: every check the MicroHack needs to START has passed (the attendee can begin).
-# TelemetryLogsReady: the request logs behind the Grafana report and the Application Insights blades are queryable.
+# TelemetryLogsReady: the request logs behind your live report and the Application Insights blades are queryable.
 # ValidationComplete: functional and telemetry both confirmed.
 if (-not $global:AetherionMilestones) { $global:AetherionMilestones = [Collections.Generic.List[object]]::new() }
 function Set-AetherionMilestone {

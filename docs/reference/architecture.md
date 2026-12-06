@@ -20,7 +20,6 @@ Traffic enters through the API front door and reaches the services and their dat
 - Application Insights (`aetherion-appi`): requests, dependencies and errors.
 - Log Analytics (`aetherion-law`): container logs, searched with KQL.
 - Managed Prometheus: CPU and memory over time, so you can tell busy from waiting.
-- Grafana dashboard: a second view for double-checking the agent.
 - Your live report: built inside the agent in Challenge 1.
 - Activity log and GitHub: what changed, and when.
 

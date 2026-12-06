@@ -66,7 +66,6 @@ function Get-AetherionRegionProviderFacts {
     $targets = @(
         @{ Key = 'agent';   Namespace = 'Microsoft.App';               Type = 'agents' }
         @{ Key = 'apim';    Namespace = 'Microsoft.ApiManagement';     Type = 'service' }
-        @{ Key = 'grafana'; Namespace = 'Microsoft.Dashboard';         Type = 'grafana' }
         @{ Key = 'aci';     Namespace = 'Microsoft.ContainerInstance'; Type = 'containerGroups' }
     )
     $calls = foreach ($target in $targets) {
@@ -121,7 +120,7 @@ function Get-AetherionRegionFacts {
 function Get-AetherionSimulatedShortages {
     $raw = $env:AETHERION_SIMULATE_UNAVAILABLE
     if ([string]::IsNullOrWhiteSpace($raw) -or -not (Test-AetherionFaultsEnabled)) { return @() }
-    return @($raw -split ',' | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ -match '^(postgres|vm|quota|aks|agent|apim|grafana|aci)@[a-z0-9]+$' })
+    return @($raw -split ',' | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ -match '^(postgres|vm|quota|aks|agent|apim|aci)@[a-z0-9]+$' })
 }
 
 # Pure decision: does this region offer everything, for this subscription?
@@ -144,7 +143,7 @@ function Test-AetherionRegionFacts {
     foreach ($allowedList in @($ProviderFacts['policy'] | Where-Object { $null -ne $_ })) {
         if (@($allowedList).Count -gt 0 -and $region -notin @($allowedList)) { $failures.Add("An Azure Policy on your subscription only allows: $((@($allowedList) | ForEach-Object { Get-AetherionRegionLabel $_ }) -join ', ').") }
     }
-    foreach ($pair in @(@('agent', 'The SRE Agent'), @('apim', 'API Management'), @('grafana', 'Managed Grafana'), @('aci', 'Container Instances'))) {
+    foreach ($pair in @(@('agent', 'The SRE Agent'), @('apim', 'API Management'), @('aci', 'Container Instances'))) {
         if ($region -notin @($ProviderFacts[$pair[0]])) { $failures.Add("$($pair[1]) is not offered in $label.") }
     }
 
@@ -429,6 +428,8 @@ function Write-AetherionProvisionLog {
 # group also carries this run's id. An environment already marked ready is never relocated.
 # Resource types the setup itself creates (the template, Azure's own add-ons for the cluster and Application Insights, and the
 # load generator). A group that holds anything else is not provably ours to delete as a whole.
+# The two microsoft.dashboard types are no longer created. They stay in the list so that an environment built before Managed
+# Grafana was removed can still be cleaned up or relocated.
 $script:AetherionExpectedTypes = @(
     'microsoft.operationalinsights/workspaces', 'microsoft.insights/components', 'microsoft.monitor/accounts', 'microsoft.containerregistry/registries',
     'microsoft.containerservice/managedclusters', 'microsoft.dbforpostgresql/flexibleservers', 'microsoft.apimanagement/service', 'microsoft.dashboard/grafana',

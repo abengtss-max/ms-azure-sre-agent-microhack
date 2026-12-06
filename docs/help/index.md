@@ -14,7 +14,7 @@ mh_phead:
 
 -   [__Find your links__](find-your-links.md)
 
-    The Operations Center, Grafana and your resource group.
+    The Operations Center and your resource group.
 
 </div>
 

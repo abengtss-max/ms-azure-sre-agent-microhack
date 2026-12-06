@@ -4,18 +4,16 @@ You need these in [Set up](../getting-started/environment.md) and [Challenge 1](
 
 **Before you start:** the setup script has finished.
 
-1. Copy the Operations Center and Grafana links from the setup output into your [shift log](shift-log.md).
+1. Copy the Operations Center link from the setup output into your [shift log](shift-log.md).
 2. Open the Operations Center. Every service tile should be green and the risk gauge low. [How to read it](operations-center.md)
-3. Open Grafana and sign in with your Azure account. Open the **Aetherion** dashboard and check data is flowing. A few failed requests in Grafana are normal, even with a red panel: use the Operations Center tiles for health.
-4. In the [Azure portal](https://portal.azure.com), search for `rg-aetherion` and pin it with the star.
+3. In the [Azure portal](https://portal.azure.com), search for `rg-aetherion` and pin it with the star.
 
 [![The Operations Center with every service tile green](../assets/howto/find-your-links-operations-center-with-every.png){ loading=lazy }](../assets/howto/find-your-links-operations-center-with-every.png)
 
-**It worked if** every tile is green and Grafana shows recent data.
+**It worked if** every service tile is green and Requests / min changes every few seconds.
 
-Grafana is a second view for double-checking the agent. Your live report is different: you create it inside the agent in Challenge 1.
+Your live report comes later: you create it inside the agent in Challenge 1.
 
 ??? question "If something looks wrong"
     - Lost the Operations Center link: run `(Get-Content .\scripts\.env.aetherion.json -Raw | ConvertFrom-Json).httpsUrl`.
-    - Grafana asks for access: sign in with the same account you use for Azure. If it still refuses, ask your facilitator to run the access step again.
     - There’s no HTTPS link: setup isn’t finished. Run the setup script again.

@@ -18,7 +18,6 @@ The one place every term is defined. Hover over or tab to an underlined term to 
 | Connector | A connection that lets the agent read a tool, such as GitHub or Log Analytics. |
 | Deployment, pod | A deployment keeps copies of a service running; each copy is a pod. |
 | Drift | A change away from your baseline. |
-| Grafana | A dashboard tool: your second view for checking the agent. |
 | Grounded | The agent uses your own runbooks, not only general advice. |
 | HPA | Horizontal Pod Autoscaler: adds or removes copies of a service as load changes. |
 | Image tag | The version label of a container image. |

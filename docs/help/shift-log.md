@@ -7,7 +7,6 @@ AETHERION SHIFT LOG
 
 Setup
   Operations Center link:
-  Grafana link:
   App resource group:          rg-aetherion
   Alert name (from setup):
 

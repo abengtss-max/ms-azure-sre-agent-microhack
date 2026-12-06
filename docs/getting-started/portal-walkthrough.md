@@ -10,7 +10,7 @@ See [Find your links](../help/find-your-links.md).
 
 See [Find your links](../help/find-your-links.md).
 
-## C · Open Grafana { #c-grafana }
+## C · Find your links { #c-grafana }
 
 See [Find your links](../help/find-your-links.md).
 
