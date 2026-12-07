@@ -2595,7 +2595,7 @@
 >
   <circle cx="12" cy="12" r="10" />
   <path d="M12 6v6l4 2" />
-</svg></span>Script runs about 15 min</span><span class="mh-chip"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
+</svg></span>Script runs about 15 to 20 min</span><span class="mh-chip"><span class="mh-i" aria-hidden="true"><!-- @license lucide-static v1.82.0 - ISC -->
 <svg
   class="lucide lucide-key"
   xmlns="http://www.w3.org/2000/svg"
@@ -2651,7 +2651,10 @@
 <div class="language-powershell highlight"><span class="filename">PowerShell 7</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">az</span> <span class="n">version</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">helm</span> <span class="n">version</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">git</span> <span class="p">-</span><span class="n">-version</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">az</span> <span class="n">bicep</span> <span class="n">upgrade</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">az</span> <span class="n">bicep</span> <span class="n">version</span>
 </code></pre></div>
+<p>Bicep is the tool that builds the Azure template. Azure CLI installs it once and never updates it, so an old copy stays old and setup stops with an error that starts with <code>BCP</code>. <code>az bicep upgrade</code> makes it current. <code>az bicep version</code> must print <code>0.36.177</code> or newer. Setup also checks this before it creates anything.</p>
 </li>
 <li>
 <p>Install kubectl, the version that matches the cluster, and keep it on the path for every new window. Without the third and fourth lines, kubectl is missing again in the next window.</p>
@@ -2685,7 +2688,10 @@
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">helm</span> <span class="n">version</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">kubectl</span> <span class="n">version</span> <span class="p">-</span><span class="n">-client</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">git</span> <span class="p">-</span><span class="n">-version</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">az</span> <span class="n">bicep</span> <span class="n">upgrade</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">az</span> <span class="n">bicep</span> <span class="n">version</span>
 </code></pre></div>
+<p>The last line must print <code>0.36.177</code> or newer. Bicep is the tool that builds the Azure template, and <code>az bicep upgrade</code> makes your copy current.</p>
 </li>
 </ol>
 </div>
@@ -2718,7 +2724,10 @@
 <div class="language-powershell highlight"><span class="filename">PowerShell 7</span><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">az</span> <span class="n">version</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">helm</span> <span class="n">version</span>
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">git</span> <span class="p">-</span><span class="n">-version</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">az</span> <span class="n">bicep</span> <span class="n">upgrade</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">az</span> <span class="n">bicep</span> <span class="n">version</span>
 </code></pre></div>
+<p>Bicep is the tool that builds the Azure template. Azure CLI installs it once and never updates it, so an old copy stays old and setup stops with an error that starts with <code>BCP</code>. <code>az bicep upgrade</code> makes it current. <code>az bicep version</code> must print <code>0.36.177</code> or newer. Setup also checks this before it creates anything.</p>
 </li>
 <li>
 <p>Install kubectl, the version that matches the cluster. Add <code>sudo</code> in front if <code>/usr/local/bin</code> isn't writable:</p>
@@ -2753,8 +2762,10 @@
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">helm</span> <span class="n">version</span>
 <a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">kubectl</span> <span class="n">version</span> <span class="p">-</span><span class="n">-client</span>
 <a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="n">git</span> <span class="p">-</span><span class="n">-version</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">az</span> <span class="n">bicep</span> <span class="n">upgrade</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">az</span> <span class="n">bicep</span> <span class="n">version</span>
 </code></pre></div>
-<p>The first line must print <code>7</code>.</p>
+<p>The first line must print <code>7</code>. The last line must print <code>0.36.177</code> or newer. Bicep is the tool that builds the Azure template, and <code>az bicep upgrade</code> makes your copy current.</p>
 </li>
 </ol>
 </div>
@@ -2810,6 +2821,7 @@
 <p class="admonition-title">What to expect</p>
 <ul>
 <li>A <strong>Still working</strong> line each minute is normal. While you wait, read <a href="../overview/">Meet Aetherion</a>.</li>
+<li>A yellow line that says setup is trying again is normal: keep waiting.</li>
 <li>Success shows <strong>All checks passed</strong> and a <strong>READY</strong> banner. The line <strong>Ready for you to start the MicroHack</strong> is in the timing table under it. A <strong>[PENDING]</strong> request-logs line is fine: <a href="../../reference/troubleshooting/#setup">why</a>.</li>
 <li>In a Codespace, <strong>could not open automatically</strong> next to the links is normal. Copy the links into your shift log.</li>
 </ul>
@@ -2818,7 +2830,7 @@
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>STEP 2/6  Waiting for resource providers
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>STEP 3/6  Reconciling infrastructure in the same resource group
 <a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>          Still working: Azure is creating your environment. Waited 4:28 so far;
-<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>          this step usually takes 8 to 11 minutes in total.
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>          this step usually takes 8 to 14 minutes in total.
 <a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>STEP 4/6  Deploying the application and starting load
 <a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>STEP 5/6  Enabling HTTPS on the gateway domain
 <a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>STEP 6/6  Validating the environment
