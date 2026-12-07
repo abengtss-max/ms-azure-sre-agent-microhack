@@ -26,7 +26,7 @@ mh_stages:
   - icon: terminal
     title: Set up
     text: Copy the app repository, sign in, and run one script that builds your environment.
-    chip: Script runs about 15 min
+    chip: Script runs about 15 to 20 min
   - icon: users
     title: Meet the team and the agent
     text: Meet Aetherion AirOps, the people you work with, and the two controls you use all day.

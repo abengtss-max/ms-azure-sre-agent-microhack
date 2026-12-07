@@ -250,7 +250,9 @@ for ($attempt = 1; $attempt -le 12; $attempt++) {
         $httpsFailure = $_.Exception.Message
     }
     if ($attempt -eq 12) { throw "HTTPS endpoint did not become ready after $attempt attempts. Last error: $httpsFailure" }
-    Write-Warning "HTTPS listener is not ready (attempt $attempt/12): $httpsFailure. Retrying in 5 seconds."
+    # The listener usually needs a few tries (67 of 100 environments printed this once or twice): a normal line at first, a warning only if it keeps failing.
+    if ($attempt -le 3) { Write-Host "HTTPS is not answering yet (attempt $attempt of 12). Trying again in 5 seconds." -ForegroundColor Gray }
+    else { Write-Warning "HTTPS listener is not ready (attempt $attempt/12): $httpsFailure. Retrying in 5 seconds." }
     Start-Sleep -Seconds 5
 }
 

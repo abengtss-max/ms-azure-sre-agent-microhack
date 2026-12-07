@@ -8,7 +8,7 @@ AETHERION SHIFT LOG
 Setup
   Operations Center link:
   App resource group:          rg-aetherion
-  Alert name (from setup):
+  Alert name (from setup):     aetherion-major-incident
 
 Challenge 1 · Onboard and baseline
   Agent name:

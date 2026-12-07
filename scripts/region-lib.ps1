@@ -302,6 +302,10 @@ function Start-AetherionInfraDeployment {
             }
             Start-Sleep -Seconds (Get-AetherionBackoffSeconds -Attempt $try -Kind $check.Kind)
         }
+        # Our deployment does not exist and none is running, so on a conflict Azure is busy with something else on this environment
+        # (for example the cluster is being updated). Trying again at once cannot help: Invoke-AetherionInfraWithRetry waits for
+        # the cluster to be free and then tries again.
+        if ($kind.Kind -eq 'DeploymentConflict') { throw "AETHERION-BUSY: Azure is still finishing another change on this environment ($($kind.Code)). $text" }
         if ($try -ge 5 -or ((Get-Date) - $outageStarted).TotalMinutes -ge $OutageMinutes) { throw "AETHERION-NETWORK: Azure did not accept the deployment after $try tries ($($kind.Kind)): $text" }
         Start-Sleep -Seconds (Get-AetherionBackoffSeconds -Attempt $try -Kind $kind.Kind)
     }
@@ -404,15 +408,129 @@ function Invoke-AetherionInfraDeployment {
         }
         if ($provisioningState -in 'Failed', 'Canceled') { throw "Infrastructure deployment $provisioningState. $failedText" }
         if ((Get-Date) -gt $deadline) { throw "Infrastructure deployment did not finish within $TimeoutMinutes minutes." }
-        # Azure takes 8 to 11 minutes here and nothing else prints, which looks like a hang: say that it is still working.
+        # Azure takes 8 to 14 minutes here (measured with 100 environments at once) and nothing else prints, which looks like a hang:
+        # say that it is still working.
         if (((Get-Date) - $lastBeat).TotalSeconds -ge $HeartbeatSeconds) {
             $lastBeat = Get-Date
-            $waited = (Get-Date) - $began
-            Write-Host ('Still working: Azure is creating your environment. Waited {0}:{1:00} so far; this step usually takes 8 to 11 minutes in total.' -f [int][math]::Floor($waited.TotalMinutes), $waited.Seconds) -ForegroundColor DarkGray
+            Write-AetherionStillWorking -Waited ((Get-Date) - $began)
         }
         if ($OnProgress) { & $OnProgress $Name $provisioningState }
         Start-Sleep -Seconds $PollSeconds
     }
+}
+
+# The line printed once a minute while Azure builds the environment (and while setup waits for it to finish a change).
+function Write-AetherionStillWorking {
+    param([Parameter(Mandatory)][timespan]$Waited)
+    Write-Host ('Still working: Azure is creating your environment. Waited {0}:{1:00} so far; this step usually takes 8 to 14 minutes in total.' -f [int][math]::Floor($Waited.TotalMinutes), $Waited.Seconds) -ForegroundColor DarkGray
+}
+
+# Azure refuses the template while the cluster is still being changed, and setup's own monitoring add-ons job is one of the things
+# that change it. So before the template is sent again: wait until that job has finished and the cluster reports no running
+# operation. Returns $true when the cluster is free (or does not exist yet) and $false when the time ran out. A failed read is not
+# "free": it is retried until the time runs out.
+function Wait-AetherionClusterReady {
+    param(
+        [Parameter(Mandatory)][string]$ResourceGroup,
+        [Parameter(Mandatory)][string]$SubscriptionId,
+        [Parameter(Mandatory)][string]$AksName,
+        $MonitoringJob = $null,
+        [double]$TimeoutMinutes = 10,
+        [int]$PollSeconds = 5,
+        [int]$HeartbeatSeconds = 60,
+        [datetime]$Since = (Get-Date)
+    )
+    $deadline = (Get-Date).AddMinutes($TimeoutMinutes)
+    $lastBeat = Get-Date
+    while ($true) {
+        $jobDone = (-not $MonitoringJob) -or ($MonitoringJob.State -notin 'NotStarted', 'Running', 'Blocked', 'Suspending', 'Suspended')
+        $read = Invoke-AetherionAz -FaultPoint 'aks' -MaxAttempts 2 -Arguments @('aks', 'show', '--resource-group', $ResourceGroup, '--name', $AksName,
+            '--subscription', $SubscriptionId, '--query', 'provisioningState', '--output', 'tsv', '--only-show-errors')
+        $state = $null
+        if ($read.Exit -eq 0) { $state = "$($read.Output)".Trim() }
+        elseif ($read.Error -match 'ResourceNotFound|ResourceGroupNotFound|could not be found|was not found') { $state = 'NotFound' }
+        if ($jobDone -and $state -in 'Succeeded', 'Failed', 'Canceled', 'NotFound') { return $true }
+        if ((Get-Date) -gt $deadline) { return $false }
+        if (((Get-Date) - $lastBeat).TotalSeconds -ge $HeartbeatSeconds) {
+            $lastBeat = Get-Date
+            Write-AetherionStillWorking -Waited ((Get-Date) - $Since)
+        }
+        Start-Sleep -Seconds $PollSeconds
+    }
+}
+
+# Sends the infrastructure template, and once more if the first attempt fails for a reason a repeat can fix. Before the second
+# attempt (and whenever Azure answers that it is still busy) it waits for the cluster to be free: setup's monitoring add-ons job may
+# be changing it, and Azure refuses the template until that is done. Context.MonitoringJob is set by OnProgress when the cluster is
+# ready. Sending the cluster again can reset settings the template does not list, such as the monitoring add-ons, so after a second
+# attempt the old add-ons job is dropped (Context.MonitoringJob = $null) and the caller runs the add-ons step again.
+# Returns Outputs (the outputs JSON), Attempts and Resent.
+function Invoke-AetherionInfraWithRetry {
+    param(
+        [Parameter(Mandatory)][string]$ResourceGroup,
+        [Parameter(Mandatory)][string]$SubscriptionId,
+        [Parameter(Mandatory)][string]$TemplateFile,
+        [Parameter(Mandatory)][string[]]$Parameters,
+        [Parameter(Mandatory)][string]$AksName,
+        [Parameter(Mandatory)][hashtable]$Context,
+        [scriptblock]$OnProgress,
+        [datetime]$Since = (Get-Date),
+        [int]$RetrySeconds = 20,
+        [double]$ClusterWaitMinutes = 10,
+        [hashtable]$WatchOptions = @{}
+    )
+    $waitDeadline = (Get-Date).AddMinutes($ClusterWaitMinutes)
+    $attempt = 1
+    while ($true) {
+        $deploymentName = "aetherion-infra-$([DateTime]::UtcNow.ToString('yyyyMMddHHmmss'))"
+        try {
+            $outputs = Invoke-AetherionInfraDeployment -Name $deploymentName -ResourceGroup $ResourceGroup -SubscriptionId $SubscriptionId `
+                -TemplateFile $TemplateFile -Parameters $Parameters -OnProgress $OnProgress @WatchOptions
+            break
+        }
+        catch {
+            $message = $_.Exception.Message
+            if ($message -match 'AETHERION-CAPACITY\[CapacityDefinitive\]|AETHERION-NETWORK') { throw }
+            if ($message -match 'AETHERION-BUSY') {
+                # Azure is busy with another change on this environment: wait, then try again. This does not use up an attempt.
+                $minutesLeft = ($waitDeadline - (Get-Date)).TotalMinutes
+                if ($minutesLeft -le 0) {
+                    throw 'Azure is still finishing another change on your environment. Wait a few minutes, then run the same command again: setup continues from where it stopped.'
+                }
+                Write-Host 'Azure is still finishing another change on your environment. Setup waits for it and then tries again.' -ForegroundColor Cyan
+                Write-AetherionProvisionLog 'infra-busy-wait' @{ attempt = $attempt }
+                $null = Wait-AetherionClusterReady -ResourceGroup $ResourceGroup -SubscriptionId $SubscriptionId -AksName $AksName -MonitoringJob $Context.MonitoringJob -TimeoutMinutes $minutesLeft -Since $Since
+                continue
+            }
+            $failureKind = Get-AetherionFailureKind $message
+            # Policy, permission and missing-feature problems do not change on a retry, and are never a reason to move.
+            if ($failureKind.Kind -in 'Policy', 'Authorization', 'FeatureMissing', 'BicepTooOld') { throw }
+            if ($attempt -ge 2) {
+                if ($message -match 'AETHERION-CAPACITY\[') { throw }
+                Write-Host $message -ForegroundColor Red
+                throw 'Infrastructure deployment failed twice. Review the error above; no ready result is recorded. Soft-deleted names without saved ownership require facilitator review.'
+            }
+            Write-Host $message -ForegroundColor Red
+            Write-Warning 'Azure had a temporary problem. Setup tries once more in 20 seconds; you don''t need to do anything.'
+            $null = Wait-AetherionInfraDeploymentIdle -ResourceGroup $ResourceGroup -SubscriptionId $SubscriptionId
+            $waitStarted = Get-Date
+            $ready = Wait-AetherionClusterReady -ResourceGroup $ResourceGroup -SubscriptionId $SubscriptionId -AksName $AksName -MonitoringJob $Context.MonitoringJob -TimeoutMinutes $ClusterWaitMinutes -Since $Since
+            Write-AetherionProvisionLog 'infra-retry-wait' @{ seconds = [int](((Get-Date) - $waitStarted).TotalSeconds); clusterReady = $ready }
+            Start-Sleep -Seconds $RetrySeconds
+            $attempt++
+        }
+    }
+    $resent = $attempt -ge 2
+    if ($resent -and $Context.MonitoringJob) {
+        $oldJob = $Context.MonitoringJob
+        $null = Wait-Job $oldJob -Timeout 60
+        $null = Receive-Job $oldJob -ErrorAction SilentlyContinue
+        Remove-Job $oldJob -Force -ErrorAction SilentlyContinue
+        $Context.MonitoringJob = $null
+        Write-Host 'The cluster was sent to Azure again, so setup checks its monitoring add-ons once more.' -ForegroundColor Cyan
+        Write-AetherionProvisionLog 'monitoring-recheck' @{ reason = 'template sent again' }
+    }
+    return [pscustomobject]@{ Outputs = $outputs; Attempts = $attempt; Resent = $resent }
 }
 
 # --- Log (no secrets) ---------------------------------------------------------------------

@@ -440,3 +440,21 @@ function Test-AetherionPgSku {
     }
     return Find-PgSku $Capabilities ''
 }
+
+# The oldest Bicep tool that compiles infra/main.bicep. Tested on 7 Dec 2026: 0.35.1 and 0.36.1 stop with BCP120; 0.36.177, 0.37.4,
+# 0.38.33, 0.46.1 and 0.49.2 compile. Azure CLI installs Bicep once and never updates it, so an old copy stays old.
+$script:AetherionMinimumBicep = '0.36.177'
+
+# State is Ok, Old, or Unknown. Unknown (not installed yet, or output we cannot read) never blocks: Azure CLI installs Bicep on first use.
+function Test-AetherionBicepVersion {
+    param([string]$Minimum = $script:AetherionMinimumBicep)
+    $text = (& az bicep version 2>&1 | Out-String)
+    if ($text -notmatch 'Bicep CLI version (\d+\.\d+\.\d+)') {
+        return [pscustomobject]@{ State = 'Unknown'; Version = ''; Detail = "Bicep version not read. Azure CLI installs it when it is needed. If setup stops with BCP120, run: az bicep upgrade" }
+    }
+    $found = $Matches[1]
+    if ([version]$found -lt [version]$Minimum) {
+        return [pscustomobject]@{ State = 'Old'; Version = $found; Detail = "Your Bicep tool is version $found, and setup needs $Minimum or newer. Run: az bicep upgrade   Then run the same command again." }
+    }
+    return [pscustomobject]@{ State = 'Ok'; Version = $found; Detail = "Bicep $found (setup needs $Minimum or newer)." }
+}

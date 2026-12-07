@@ -69,6 +69,8 @@ function Get-AetherionOutageMinutes {
 $script:AetherionRecovery = @{
     Policy               = 'Stop'
     Authorization        = 'Stop'
+    FeatureMissing       = 'Stop'
+    BicepTooOld          = 'Stop'
     ProviderRegistration = 'RegisterAndRetry'
     CapacityDefinitive   = 'Relocate'
     CapacityTransient    = 'RetrySameRegionThenRelocate'
@@ -84,6 +86,11 @@ function Get-AetherionFailureKind {
     param([AllowEmptyString()][AllowNull()][string]$Text)
     if ($null -eq $Text) { $Text = '' }
     $policy = 'RequestDisallowedByPolicy|PolicyViolation|RequestDisallowedByAzure|disallowed by policy'
+    # A subscription feature that is not switched on (a repeat cannot help; the facilitator has to register it). Must come before the provider kind:
+    # Azure's code SubscriptionNotRegisteredForFeature also starts with SubscriptionNotRegistered.
+    $featureMissing = 'SubscriptionNotRegisteredForFeature|not registered for feature|AllowBringYourOwnPublicIpAddress'
+    # The Bicep tool could not compile the shipped template: an old tool (the template itself is tested). A repeat cannot help.
+    $bicep = 'Error BCP\d{3}'
     $provider = 'MissingSubscriptionRegistration|NoRegisteredProviderFound|SubscriptionNotRegistered|not registered to use namespace'
     $quota = 'InsufficientVCPUQuota|QuotaExceeded|SubscriptionIsOverQuotaForSku|InsufficientQuota|exceeding approved .{0,40}quota'
     $sku = 'SkuNotAvailable|SkuNotSupported|NotAvailableForSubscription|ServerSkuNotSupported|ProvisioningDisabled'
@@ -91,7 +98,7 @@ function Get-AetherionFailureKind {
     $capacity = 'We do not have sufficient capacity'
     $transient = 'AllocationFailed|ZonalAllocationFailed|OverconstrainedAllocationRequest|OverconstrainedZonalAllocationRequest'
     $authz = 'AuthorizationFailed|LinkedAuthorizationFailed|AuthorizationPermissionMismatch|does not have authorization to perform|AADSTS\d+|az login|ExpiredAuthenticationToken|InvalidAuthenticationToken'
-    $conflict = 'DeploymentActive|AnotherOperationInProgress|another operation is in progress|operation is not allowed because there.s an in progress'
+    $conflict = 'DeploymentActive|AnotherOperationInProgress|another operation is in progress|operation is not allowed because there.s an in[ -]progress|OperationNotAllowed.{0,400}in[ -]progress'
     $throttle = 'TooManyRequests|Too Many Requests|throttl|RequestRateIsLarge|429 Client Error|status code.{0,10}429'
     $dnstls = 'x509:|certificate verify failed|CERTIFICATE_VERIFY_FAILED|certificate has expired|certificate signed by unknown|NXDOMAIN|acme: |ACME'
     $network = 'ConnectionError|Connection aborted|Connection reset|ConnectTimeout|ReadTimeout|timed out|Max retries exceeded|Failed to establish a new connection|getaddrinfo failed|Name or service not known|Temporary failure in name resolution|NameResolutionError|ProxyError|RemoteDisconnected|EOF occurred|SSLError|network is unreachable|No connection could be made|actively refused|forcibly closed|no such host|dial tcp|Unable to connect to the server|HttpClient\.Timeout|request was canceled|proxyconnect|cluster unreachable|connection refused|i/o timeout|TLS handshake timeout|context deadline exceeded|The operation was canceled|A task was canceled'
@@ -100,6 +107,8 @@ function Get-AetherionFailureKind {
     # A policy error wins: moving region would not help. Then missing registration, then real capacity.
     $found = @(
         @{ Kind = 'Policy'; Pattern = $policy }
+        @{ Kind = 'FeatureMissing'; Pattern = $featureMissing }
+        @{ Kind = 'BicepTooOld'; Pattern = $bicep }
         @{ Kind = 'ProviderRegistration'; Pattern = $provider }
         @{ Kind = 'CapacityDefinitive'; Category = 'Quota'; Pattern = $quota }
         @{ Kind = 'CapacityDefinitive'; Category = 'SkuUnavailable'; Pattern = $sku }
@@ -119,18 +128,33 @@ function Get-AetherionFailureKind {
     # transient AllocationFailed pattern.
     foreach ($entry in $found) {
         if ($Text -match $entry.Pattern) {
-            return [pscustomobject]@{ Kind = $entry.Kind; Category = $entry.Category; Code = $Matches[0]; Recovery = $script:AetherionRecovery[$entry.Kind] }
+            $code = $Matches[0]
+            # The feature Azure names (Namespace/Name), for the message to the facilitator; empty when the text does not name one.
+            $feature = ''
+            if ($entry.Kind -eq 'FeatureMissing') {
+                if ($Text -match "feature\W{0,4}(Microsoft\.[A-Za-z]+/[A-Za-z0-9]+)") { $feature = $Matches[1] }
+                elseif ($Text -match 'AllowBringYourOwnPublicIpAddress') { $feature = 'Microsoft.Network/AllowBringYourOwnPublicIpAddress' }
+            }
+            return [pscustomobject]@{ Kind = $entry.Kind; Category = $entry.Category; Code = $code; Recovery = $script:AetherionRecovery[$entry.Kind]; Feature = $feature }
         }
     }
-    return [pscustomobject]@{ Kind = 'Other'; Category = $null; Code = ''; Recovery = $script:AetherionRecovery['Other'] }
+    return [pscustomobject]@{ Kind = 'Other'; Category = $null; Code = ''; Recovery = $script:AetherionRecovery['Other']; Feature = '' }
 }
 
 # What the attendee reads for each kind of failure. Capacity kinds are handled by the relocation flow.
 function Get-AetherionFailureAdvice {
-    param([Parameter(Mandatory)][string]$Kind, [string]$Code = '')
+    param([Parameter(Mandatory)][string]$Kind, [string]$Code = '', [string]$Feature = '', [string]$SubscriptionId = '')
     switch ($Kind) {
         'Policy' { 'An Azure Policy on your subscription blocked this step (for example an allowed-locations rule). Moving to another region would not help, so setup did not move anything. Tell your facilitator which policy blocked it.' }
         'Authorization' { 'You do not have permission for this step, or your Azure sign-in expired. Run az login, check you have Owner (or Contributor plus User Access Administrator) on this subscription, then run the same command again.' }
+        'FeatureMissing' {
+            $subscriptionOption = if ($SubscriptionId) { " --subscription $SubscriptionId" } else { '' }
+            if ($Feature -match '^(?<ns>[^/]+)/(?<name>.+)$') {
+                "Your subscription needs the Azure feature $Feature, and it is not switched on. Nothing was deleted. Ask your facilitator to run these two commands for your subscription, then run the same command again:`n  az feature register --namespace $($Matches.ns) --name $($Matches.name)$subscriptionOption`n  az provider register --namespace $($Matches.ns)$subscriptionOption"
+            }
+            else { "Azure says a feature is not switched on for your subscription (see the red text above). Nothing was deleted. Ask your facilitator to register it with az feature register, then run the same command again." }
+        }
+        'BicepTooOld' { "The deployment template did not compile. This almost always means your Bicep tool is old. Nothing was created. Run: az bicep upgrade   Check it with: az bicep version (setup needs $($script:AetherionMinimumBicep) or newer). Then run the same command again." }
         'ProviderRegistration' { 'An Azure service was not registered on your subscription yet. Setup registers the services it needs; run the same command again.' }
         'Network' { 'Setup lost contact with Azure. Nothing was deleted, and anything already running in Azure keeps running. Check your connection, then run the same command again: setup reconnects to what is running instead of starting a second copy.' }
         'Throttle' { 'Azure is slowing requests down because many are arriving at once. Wait a minute, then run the same command again.' }
@@ -288,17 +312,43 @@ function Start-AetherionProviderRegistration {
         $kind = (Get-AetherionFailureKind ($failures -join ' ')).Kind
         throw "AETHERION-PROVIDER[$kind]: Azure refused to register: $($failures -join '; ')"
     }
-    # Features that must be on before the cluster can get its public address (checked in parallel with the providers).
+    # A subscription feature that some governed tenants need before AKS can create its public address (comment in the first commit that
+    # added it: tenants that intercept public-IP creation). Most subscriptions neither offer nor need it, so a feature that cannot be
+    # switched on is never a reason to stop: setup carries on, and a later step that really needs it is recognised (FeatureMissing).
+    # Outcome: Registered | Waiting (Azure says it is switching on) | NotOffered | NeedsApproval | Refused | Unknown.
     $featureStates = foreach ($feature in $script:AetherionRequiredFeatures) {
-        $f = Invoke-AetherionAz -Arguments @('feature', 'show', '--namespace', $feature.Namespace, '--name', $feature.Name, '--subscription', $SubscriptionId, '--query', 'properties.state', '--output', 'tsv', '--only-show-errors')
-        $state = "$($f.Output)".Trim()
-        if ($f.Exit -eq 0 -and $state -ne 'Registered') {
-            Write-Host "  [$($feature.Namespace)/$($feature.Name)] = $state -> registering" -ForegroundColor Yellow
-            $null = Invoke-AetherionAz -Arguments @('feature', 'register', '--namespace', $feature.Namespace, '--name', $feature.Name, '--subscription', $SubscriptionId, '--only-show-errors')
+        $label = "$($feature.Namespace)/$($feature.Name)"
+        $show = Invoke-AetherionAz -Arguments @('feature', 'show', '--namespace', $feature.Namespace, '--name', $feature.Name, '--subscription', $SubscriptionId, '--query', 'properties.state', '--output', 'tsv', '--only-show-errors')
+        $state = "$($show.Output)".Trim()
+        $outcome = 'Registered'
+        if ($show.Exit -ne 0) { $outcome = if ($show.Error -match 'FeatureNotFound|could not be found') { 'NotOffered' } else { 'Unknown' } }
+        elseif ($state -eq 'Registering') { $outcome = 'Waiting' }
+        elseif ($state -eq 'Pending') { $outcome = 'NeedsApproval' }
+        elseif ($state -ne 'Registered') {
+            $register = Invoke-AetherionAz -Arguments @('feature', 'register', '--namespace', $feature.Namespace, '--name', $feature.Name, '--subscription', $SubscriptionId, '--query', 'properties.state', '--output', 'tsv', '--only-show-errors')
+            $after = "$($register.Output)".Trim()
+            if ($register.Exit -ne 0) { $outcome = 'Refused' }
+            elseif ($after -eq 'Registered') { $outcome = 'Registered' }
+            elseif ($after -eq 'Pending') { $outcome = 'NeedsApproval' }
+            else { $outcome = 'Waiting' }
         }
-        [pscustomobject]@{ Namespace = $feature.Namespace; Name = $feature.Name; WasRegistered = ($f.Exit -eq 0 -and $state -eq 'Registered') }
-    }
-    return [pscustomobject]@{
+        # At most one normal grey line, and only when the feature will not be switched on. A feature that is switching on is announced
+        # by the wait itself, right before the step that needs it.
+        $why = switch ($outcome) {
+            'NotOffered' { 'is not offered to your subscription' }
+            'NeedsApproval' { 'needs approval on your subscription' }
+            'Refused' { 'could not be switched on for your subscription' }
+            'Unknown' { 'could not be read' }
+            default { $null }
+        }
+        if ($why) { Write-Host "The Azure feature $label $why. Most subscriptions do not need it, so setup continues." -ForegroundColor Gray }
+        [pscustomobject]@{
+            Namespace = $feature.Namespace; Name = $feature.Name; Outcome = $outcome
+            WasRegistered = ($state -eq 'Registered')
+            Wait = ($outcome -eq 'Waiting')
+            ReRegister = ($outcome -eq 'Registered' -and $state -ne 'Registered')
+        }
+    }    return [pscustomobject]@{
         SubscriptionId = $SubscriptionId; Namespaces = @($Namespaces); Requested = $missing; AlreadyRegistered = @($Namespaces).Count - $missing.Count
         Features = @($featureStates); StartedAt = $started; IssuedSeconds = [int]((Get-Date) - $started).TotalSeconds
     }
@@ -310,7 +360,9 @@ function Wait-AetherionProviderRegistration {
         [Parameter(Mandatory)]$Plan,
         [string[]]$Only = @(),
         [int]$TimeoutMinutes = 20,
-        [int]$PollSeconds = 5
+        [int]$PollSeconds = 5,
+        [int]$FeatureTries = 30,
+        [int]$FeaturePollSeconds = 10
     )
     $wanted = if ($Only.Count -gt 0) { $Only } else { @($Plan.Namespaces) }
     $deadline = (Get-Date).AddMinutes($TimeoutMinutes)
@@ -328,20 +380,32 @@ function Wait-AetherionProviderRegistration {
         }
         Start-Sleep -Seconds $PollSeconds
     }
-    # A feature that was just switched on only takes effect once its provider is registered again.
-    foreach ($feature in @($Plan.Features | Where-Object { -not $_.WasRegistered })) {
-        $tries = 0
-        do {
-            $f = Invoke-AetherionAz -Arguments @('feature', 'show', '--namespace', $feature.Namespace, '--name', $feature.Name, '--subscription', $Plan.SubscriptionId, '--query', 'properties.state', '--output', 'tsv', '--only-show-errors')
-            $state = "$($f.Output)".Trim()
-            if ($state -eq 'Registered') { break }
-            $tries++; Start-Sleep -Seconds 10
-        } while ($tries -lt 30)
-        if ($state -ne 'Registered') { throw "AETHERION-PROVIDER[Feature]: Feature $($feature.Namespace)/$($feature.Name) did not register within five minutes. Ask the facilitator before continuing." }
-        $null = Invoke-AetherionAz -Arguments @('provider', 'register', '--namespace', $feature.Namespace, '--subscription', $Plan.SubscriptionId, '--only-show-errors')
-        $feature.WasRegistered = $true
-    }
-    return [int]((Get-Date) - $started).TotalSeconds
+    # A feature that was just switched on only takes effect once its provider is registered again. Waits only while Azure says the feature is
+    # switching on (Registering), at most five minutes, right before the step that needs it. Any other answer, and a time-out, mean: carry on.
+    foreach ($feature in @($Plan.Features | Where-Object { $_.Wait -or $_.ReRegister })) {
+        $label = "$($feature.Namespace)/$($feature.Name)"
+        if ($feature.Wait) {
+            $announced = $false
+            $state = ''
+            for ($tries = 0; $tries -lt $FeatureTries; $tries++) {
+                $f = Invoke-AetherionAz -Arguments @('feature', 'show', '--namespace', $feature.Namespace, '--name', $feature.Name, '--subscription', $Plan.SubscriptionId, '--query', 'properties.state', '--output', 'tsv', '--only-show-errors')
+                $state = "$($f.Output)".Trim()
+                if ($state -ne 'Registering') { break }
+                if (-not $announced) {
+                    Write-Host "Switching on the Azure feature $label. This can take a few minutes." -ForegroundColor Gray
+                    $announced = $true
+                }
+                Start-Sleep -Seconds $FeaturePollSeconds
+            }
+            $feature.Wait = $false
+            if ($state -eq 'Registered') { $feature.ReRegister = $true }
+            elseif (-not $announced) { Write-Host "The Azure feature $label could not be switched on for your subscription. Most subscriptions do not need it, so setup continues." -ForegroundColor Gray }
+        }
+        if ($feature.ReRegister) {
+            $null = Invoke-AetherionAz -Arguments @('provider', 'register', '--namespace', $feature.Namespace, '--subscription', $Plan.SubscriptionId, '--only-show-errors')
+            $feature.ReRegister = $false
+        }
+    }    return [int]((Get-Date) - $started).TotalSeconds
 }
 
 # Background work started by the numbered scripts (thread jobs). Global on purpose, like the timing table: the scripts run in

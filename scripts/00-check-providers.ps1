@@ -22,5 +22,5 @@ $account = Invoke-AetherionAzJson -Arguments @('account', 'show') -Operation 'Re
 Write-Host "Checking $($script:AetherionProviders.Count) resource providers..." -ForegroundColor Cyan
 $plan = Start-AetherionProviderRegistration -SubscriptionId $account.id
 $waited = Wait-AetherionProviderRegistration -Plan $plan
-Write-Host "All required providers and features are registered (waited $waited s)." -ForegroundColor Green
+Write-Host "All required providers are registered (waited $waited s)." -ForegroundColor Green
 exit 0

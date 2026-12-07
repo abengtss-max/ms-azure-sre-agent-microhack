@@ -558,9 +558,40 @@ function Get-IncidentAlertName {
 # All the text a plan filters the title on. The plan stores it in three fields
 # (titleContains, titleContainsAny, titleContainsAll); read them all so a correctly
 # configured plan is never marked wrong because of which field the portal used.
-function Get-PlanTitleText($plan) {
+function Get-PlanTitleParts($plan) {
     $parts = @("$($plan.titleContains)") + @($plan.titleContainsAny | ForEach-Object { "$_" }) + @($plan.titleContainsAll | ForEach-Object { "$_" })
-    return (($parts | Where-Object { $_ }) -join ' ')
+    return @($parts | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+}
+function Get-PlanTitleText($plan) {
+    return ((Get-PlanTitleParts $plan) -join ' ')
+}
+
+# The text a plan must NOT filter on. The portal's "Title does not contain" box is stored in a title-not field; the exact field names are not
+# recorded anywhere, so every property that starts with titleNot is read (a string or a list). Empty and whitespace-only values do not count.
+function Get-PlanExclusionParts($plan) {
+    $parts = foreach ($property in @($plan.PSObject.Properties | Where-Object { $_.Name -like 'titleNot*' } | Sort-Object Name)) {
+        foreach ($value in @($property.Value)) { if ($null -ne $value) { "$value".Trim() } }
+    }
+    return @($parts | Where-Object { $_ })
+}
+
+# One plain sentence for a plan that has text in "Title does not contain" (the page asks for the box to be empty). Empty string when it is empty.
+function Get-PlanExclusionProblem([string]$ExclusionText) {
+    $text = "$ExclusionText".Trim()
+    if (-not $text) { return '' }
+    return "Title does not contain has '$text'. Open your plan, delete that text so the box is empty, and save. Then run the check again."
+}
+
+# "Title contains" means the ALERT'S title must contain the text. The plan only fires when that text is the alert name (or a part of it),
+# so a longer text such as the plan name aetherion-major-incident-sev1 never matches, even though it contains the alert name.
+# Returns an empty string when the text is right, otherwise one plain sentence about what was found.
+function Get-PlanTitleProblem([string]$TitleText, [string]$AlertName) {
+    $text = "$TitleText".Trim()
+    if (-not $text) { return "Title contains is empty. Type $AlertName." }
+    if ($text -ieq $AlertName) { return '' }
+    if ($text -like "$AlertName-*" -and $text -match '(?i)-sev1$') { return "Title contains has the plan name ($text). It needs the alert name: $AlertName." }
+    if ($text -match '(?i)^your |alert name|saved|[<>]') { return "Title contains still has placeholder text ($text). Type $AlertName." }
+    return "Title contains is $text. It needs the alert name: $AlertName."
 }
 
 # Challenge 4: the Sev1 response plan, read from the same store the portal reads.
@@ -575,7 +606,7 @@ function Get-ResponsePlanSummary {
     if ($plans.Count -eq 0) { return @{ Count = 0 } }
     $mine = Get-IncidentAlertName
     $sev1plans = @($plans | Where-Object { $_.isEnabled -and ($_.priorities -contains 'Sev1') })
-    $sev1 = $sev1plans | Where-Object { (Get-PlanTitleText $_) -like "*$mine*" } | Select-Object -First 1
+    $sev1 = $sev1plans | Where-Object { @(Get-PlanTitleParts $_ | Where-Object { $_ -ieq $mine }).Count -gt 0 } | Select-Object -First 1
     if (-not $sev1) { $sev1 = $sev1plans | Select-Object -First 1 }
     return @{
         Count        = $plans.Count
@@ -583,8 +614,10 @@ function Get-ResponsePlanSummary {
         Id           = if ($sev1) { "$($sev1.id)" } else { '' }
         Autonomous   = [bool]($sev1 -and $sev1.agentMode -eq 'autonomous')
         NoSubagent   = [bool]($sev1 -and ([string]::IsNullOrWhiteSpace($sev1.handlingAgent) -or $sev1.handlingAgent -eq 'meta_agent'))
-        TitleIsMine  = [bool]($sev1 -and (Get-PlanTitleText $sev1) -like "*$mine*")
-        NoExclusions = [bool]($sev1 -and @($sev1.titleNotContains | Where-Object { $_ }).Count -eq 0)
+        TitleIsMine  = [bool]($sev1 -and @(Get-PlanTitleParts $sev1 | Where-Object { $_ -ieq $mine }).Count -gt 0)
+        TitleText    = if ($sev1) { Get-PlanTitleText $sev1 } else { '' }
+        NoExclusions = [bool]($sev1 -and @(Get-PlanExclusionParts $sev1).Count -eq 0)
+        ExclusionText = if ($sev1) { (Get-PlanExclusionParts $sev1) -join ', ' } else { '' }
         CooldownOff  = [bool]($sev1 -and -not $sev1.mergeEnabled)
     }
 }
@@ -837,8 +870,12 @@ $script:Challenges = [ordered]@{
                 $planFix = 'Help > Set up the Sev1 response plan'
                 $pOn = Confirm-Verified 'Your plan is On with Severity Sev1' `
                 { if ($null -eq $rp) { $null } else { [bool]$rp.Found } } $(if ($rp -and $rp.Found) { "plan '$($rp.Id)'" } else { '' }) -Fix $planFix
-                $pTitle = Confirm-Verified "Title contains is your exact alert name ($alert), and Title does not contain is empty" `
-                { if ($null -eq $rp -or -not $rp.Found) { $null } else { $rp.TitleIsMine -and $rp.NoExclusions } } -Fix $planFix
+                $pTitle = Confirm-Verified "Title contains is your alert name ($alert)" `
+                { if ($null -eq $rp -or -not $rp.Found) { $null } else { $rp.TitleIsMine } } `
+                $(if ($rp -and $rp.Found -and -not $rp.TitleIsMine) { Get-PlanTitleProblem $rp.TitleText $alert } else { '' }) -Fix $planFix
+                $pExclude = Confirm-Verified 'Title does not contain is empty' `
+                { if ($null -eq $rp -or -not $rp.Found) { $null } else { $rp.NoExclusions } } `
+                $(if ($rp -and $rp.Found -and -not $rp.NoExclusions) { Get-PlanExclusionProblem $rp.ExclusionText } else { '' }) -Fix $planFix
                 $pSub = Confirm-Verified 'Response subagent is Meta Agent (the default)' `
                 { if ($null -eq $rp -or -not $rp.Found) { $null } else { $rp.NoSubagent } } -Fix $planFix
                 $pAuto = Confirm-Verified 'Agent autonomy level is Autonomous' `
@@ -847,11 +884,11 @@ $script:Challenges = [ordered]@{
                 { if ($null -eq $rp -or -not $rp.Found) { $null } else { $rp.CooldownOff } } -Fix $planFix
                 $pQuick = Confirm-Verified 'Yours is the only response plan' `
                 { if ($null -eq $rp) { $null } else { $rp.Count -le 1 } } $(if ($rp) { "$($rp.Count) plan(s) defined" } else { '' }) -Fix 'Delete the default quickstart plan'
-                $plan = ($pOn -and $pTitle -and $pSub -and $pAuto -and $pCool -and $pQuick)
+                $plan = ($pOn -and $pTitle -and $pExclude -and $pSub -and $pAuto -and $pCool -and $pQuick)
                 if (-not $plan) {
                     Write-Host ""
-                    Write-Host "  Fix the plan now. Any item above that failed means your alert could fire and your plan" -ForegroundColor Yellow
-                    Write-Host "  would ignore it, or react to someone else's alert. You would find out only when" -ForegroundColor Yellow
+                    Write-Host "  Fix the plan now. An item above that failed can mean your plan ignores your alert," -ForegroundColor Yellow
+                    Write-Host "  reacts to someone else's alert, or does not match the page. You would find out only when" -ForegroundColor Yellow
                     Write-Host "  Challenge 5 is open. Your alert name: $alert" -ForegroundColor Yellow
                 }
             }

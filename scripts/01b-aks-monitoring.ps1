@@ -48,6 +48,12 @@ foreach ($addon in 'Container Insights', 'managed Prometheus') {
             continue
         }
     }
+    elseif ($monitoring.azureMonitorProfile.metrics.enabled -eq $true) {
+        # After the template was sent to the cluster again, one add-on may have been kept and the other reset: only enable what is off.
+        # (Uses the cluster read made for Container Insights; turning that one on does not change this setting.)
+        Write-Host 'Managed Prometheus is already enabled for this environment.' -ForegroundColor Green
+        continue
+    }
     Write-Host "Enabling required $addon..." -ForegroundColor Cyan
     for ($attempt = 1; $attempt -le 3; $attempt++) {
         if ($addon -eq 'Container Insights') {

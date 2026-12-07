@@ -67,11 +67,13 @@ Note the alert name the script prints, usually `aetherion-major-incident`. Then 
 | Plan name | `aetherion-major-incident-sev1` |
 | Status | **On** |
 | Severity | **Sev1** |
-| Title contains | Your exact saved alert name |
-| Title does not contain | Empty |
+| Title contains | `aetherion-major-incident` |
+| Title does not contain | Leave it empty |
 | Response subagent | **Meta Agent** (the default) |
 | Agent autonomy level | **Autonomous** |
 | Alert reinvestigation cooldown | **Disabled**, not the default three hours |
+
+**Title contains**: type your alert's name, not the plan name. Setup printed it as **Alert name** at the end. If it printed a different name, use that one.
 
 </div>
 

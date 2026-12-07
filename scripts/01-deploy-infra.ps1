@@ -104,7 +104,6 @@ Save-AetherionState $state
 Write-Host "AKS version: $aksVersion (available stable patch; existing clusters are never downgraded)." -ForegroundColor Gray
 
 $alertName = if ($state.incidentAlertName) { $state.incidentAlertName } else { 'aetherion-major-incident' }
-$deploymentName = "aetherion-infra-$([DateTime]::UtcNow.ToString('yyyyMMddHHmmss'))"
 Write-Host 'Deploying infrastructure...' -ForegroundColor Cyan
 $outputsJson = $null
 $deployParameters = @(
@@ -125,45 +124,27 @@ $monitoringScript = Join-Path $PSScriptRoot '01b-aks-monitoring.ps1'
 $controllersScript = Join-Path $PSScriptRoot '03a-preinstall-controllers.ps1'
 $script:controllersJob = $null
 $infraStarted = Get-Date
-$script:monitoringJob = $null
+# The monitoring add-ons job lives in this table so that Invoke-AetherionInfraWithRetry can wait for it before it sends the
+# template again, and drop it if the cluster was sent again (the add-ons step then runs once more, below).
+$infraContext = @{ MonitoringJob = $null }
 # Called on every poll: once ARM has finished the cluster, start the monitoring add-ons in the background.
 $onProgress = {
     param($runningDeployment, $runningState)
-    if ($script:monitoringJob) { return }
+    if ($infraContext.MonitoringJob) { return }
     $aksOperation = Invoke-AetherionAz -MaxAttempts 1 -FaultPoint 'ops' -Arguments @('deployment', 'operation', 'group', 'list', '--name', $runningDeployment, '--resource-group', $ResourceGroup, '--subscription', $SubscriptionId,
         '--query', "length([?properties.targetResource.resourceType=='Microsoft.ContainerService/managedClusters' && properties.provisioningState=='Succeeded'])", '--output', 'tsv', '--only-show-errors')
     $aksReady = 0
     if ($aksOperation.Exit -ne 0 -or -not [int]::TryParse("$($aksOperation.Output)".Trim(), [ref]$aksReady) -or $aksReady -lt 1) { return }
     Write-Host 'The cluster is ready. Starting its monitoring add-ons now, while the rest is still being created.' -ForegroundColor Cyan
     $jobArguments = @{ ResourceGroup = $ResourceGroup; SubscriptionId = $SubscriptionId; AksName = "$NamePrefix-aks" }
-    $script:monitoringJob = Start-ThreadJob -ScriptBlock { param($path, $arguments) & $path @arguments *>&1 } -ArgumentList $monitoringScript, $jobArguments
+    $infraContext.MonitoringJob = Start-ThreadJob -ScriptBlock { param($path, $arguments) & $path @arguments *>&1 } -ArgumentList $monitoringScript, $jobArguments
     # The HTTPS controllers only need the cluster as well; 03b-setup-https.ps1 later finds them installed.
     $script:controllersJob = Start-ThreadJob -ScriptBlock { param($path, $arguments) & $path @arguments *>&1 } -ArgumentList $controllersScript, $jobArguments
 }
-for ($attempt = 1; $attempt -le 2; $attempt++) {
-    try {
-        $outputsJson = Invoke-AetherionInfraDeployment -Name $deploymentName -ResourceGroup $ResourceGroup -SubscriptionId $SubscriptionId `
-            -TemplateFile $bicep -Parameters $deployParameters -OnProgress $onProgress
-        break
-    }
-    catch {
-        $message = $_.Exception.Message
-        if ($message -match 'AETHERION-CAPACITY\[CapacityDefinitive\]|AETHERION-NETWORK') { throw }
-        $failureKind = Get-AetherionFailureKind $message
-        # Policy and permission problems do not change on a retry, and are never a reason to move.
-        if ($failureKind.Kind -in 'Policy', 'Authorization') { throw }
-        if ($attempt -eq 2) {
-            if ($message -match 'AETHERION-CAPACITY\[') { throw }
-            Write-Host $message -ForegroundColor Red
-            throw 'Infrastructure deployment failed twice. Review the error above; no ready result is recorded. Soft-deleted names without saved ownership require facilitator review.'
-        }
-        Write-Host $message -ForegroundColor Red
-        Write-Warning 'Deployment failed; reconciling the same environment once more in 20 seconds.'
-        $null = Wait-AetherionInfraDeploymentIdle -ResourceGroup $ResourceGroup -SubscriptionId $SubscriptionId
-        Start-Sleep -Seconds 20
-        $deploymentName = "aetherion-infra-$([DateTime]::UtcNow.ToString('yyyyMMddHHmmss'))"
-    }
-}
+# A failed first attempt is repeated once, after the cluster is free (see Invoke-AetherionInfraWithRetry).
+$infraResult = Invoke-AetherionInfraWithRetry -ResourceGroup $ResourceGroup -SubscriptionId $SubscriptionId -TemplateFile $bicep `
+    -Parameters $deployParameters -AksName "$NamePrefix-aks" -Context $infraContext -OnProgress $onProgress -Since $infraStarted
+$outputsJson = $infraResult.Outputs
 if ([string]::IsNullOrWhiteSpace(($outputsJson -join "`n"))) { throw 'Deployment returned no infrastructure outputs.' }
 $deploymentSeconds = ((Get-Date) - $infraStarted).TotalSeconds
 $infraStep = 'Reconciling infrastructure in the same resource group'
@@ -184,9 +165,9 @@ Save-AetherionState $state
 # settings (server). Started jobs are registered; provision-environment.ps1 joins them.
 $monitoringArguments = @{ ResourceGroup = $ResourceGroup; SubscriptionId = $SubscriptionId; AksName = $state.aksName; LogAnalyticsId = $state.logAnalyticsId; AzureMonitorWorkspaceId = $state.azureMonitorWorkspaceId }
 $monitoringStage = Get-Date
-if ($script:monitoringJob) { Register-AetherionBackgroundJob -Job $script:monitoringJob -Name 'Monitoring add-ons (overlapped with the app steps)' -Group $infraStep -Retry ({ & $monitoringScript @monitoringArguments }.GetNewClosure()) }
+if ($infraContext.MonitoringJob) { Register-AetherionBackgroundJob -Job $infraContext.MonitoringJob -Name 'Monitoring add-ons (overlapped with the app steps)' -Group $infraStep -Retry ({ & $monitoringScript @monitoringArguments }.GetNewClosure()) }
 else {
-    # The cluster was ready before the first poll saw it (for example on a rerun): run them now.
+    # The cluster was ready before the first poll saw it (for example on a rerun), or it was sent to Azure again after a failed first attempt: run them now.
     & $monitoringScript @monitoringArguments
     if (-not $?) { throw 'Enabling the required monitoring add-ons failed; rerun the same provisioning command.' }
     Add-AetherionTiming 'Monitoring add-ons (after the deployment)' ((Get-Date) - $monitoringStage).TotalSeconds -Group $infraStep

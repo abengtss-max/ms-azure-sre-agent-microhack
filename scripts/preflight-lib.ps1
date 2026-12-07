@@ -26,6 +26,7 @@ function Invoke-AetherionPreflight {
     $missing = @('az', 'kubectl', 'helm' | Where-Object { -not (Get-Command $_ -ErrorAction SilentlyContinue) })
     Add-PreflightCheck 'Tools' { [pscustomobject]@{ Pass = $missing.Count -eq 0; Detail = $(if ($missing) { "Install: $($missing -join ', ')." } else { 'PowerShell 7, Azure CLI, kubectl and Helm are available.' }) } }
     if ($missing) { return [pscustomobject]@{ Pass = $false; Checks = $checks.ToArray(); SubscriptionId = $null } }
+    Add-PreflightCheck 'Bicep' { $bicep = Test-AetherionBicepVersion; [pscustomobject]@{ Pass = $bicep.State -ne 'Old'; Detail = $bicep.Detail } }
 
     $account = Invoke-AetherionAzJson -Arguments @('account', 'show') -Operation 'Reading the signed-in account; run az login if needed'
     if ($SubscriptionId -and $account.id -ne $SubscriptionId) {

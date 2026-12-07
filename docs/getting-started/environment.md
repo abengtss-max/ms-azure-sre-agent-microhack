@@ -6,7 +6,7 @@ mh_phead:
   title: Set up your environment
   lead: Your facilitator gives you your own Azure subscription. You run one script that builds everything in it.
   chips:
-    - { text: Script runs about 15 min, icon: clock }
+    - { text: Script runs about 15 to 20 min, icon: clock }
     - { text: You need Owner on your subscription, icon: key }
 ---
 
@@ -50,7 +50,11 @@ mh_phead:
         az version
         helm version
         git --version
+        az bicep upgrade
+        az bicep version
         ```
+
+        Bicep is the tool that builds the Azure template. Azure CLI installs it once and never updates it, so an old copy stays old and setup stops with an error that starts with `BCP`. `az bicep upgrade` makes it current. `az bicep version` must print `0.36.177` or newer. Setup also checks this before it creates anything.
 
     8. Install kubectl, the version that matches the cluster, and keep it on the path for every new window. Without the third and fourth lines, kubectl is missing again in the next window.
 
@@ -87,7 +91,11 @@ mh_phead:
         helm version
         kubectl version --client
         git --version
+        az bicep upgrade
+        az bicep version
         ```
+
+        The last line must print `0.36.177` or newer. Bicep is the tool that builds the Azure template, and `az bicep upgrade` makes your copy current.
 
 === "macOS or Linux<small>Your package manager</small>"
 
@@ -124,7 +132,11 @@ mh_phead:
         az version
         helm version
         git --version
+        az bicep upgrade
+        az bicep version
         ```
+
+        Bicep is the tool that builds the Azure template. Azure CLI installs it once and never updates it, so an old copy stays old and setup stops with an error that starts with `BCP`. `az bicep upgrade` makes it current. `az bicep version` must print `0.36.177` or newer. Setup also checks this before it creates anything.
 
     7. Install kubectl, the version that matches the cluster. Add `sudo` in front if `/usr/local/bin` isn't writable:
 
@@ -159,9 +171,11 @@ mh_phead:
         helm version
         kubectl version --client
         git --version
+        az bicep upgrade
+        az bicep version
         ```
 
-        The first line must print `7`.
+        The first line must print `7`. The last line must print `0.36.177` or newer. Bicep is the tool that builds the Azure template, and `az bicep upgrade` makes your copy current.
 
 </div>
 
@@ -227,6 +241,7 @@ Keep this window open until the script ends: closing it stops the setup. On your
 
 !!! info "What to expect"
     - A **Still working** line each minute is normal. While you wait, read [Meet Aetherion](overview.md).
+    - A yellow line that says setup is trying again is normal: keep waiting.
     - Success shows **All checks passed** and a **READY** banner. The line **Ready for you to start the MicroHack** is in the timing table under it. A **[PENDING]** request-logs line is fine: [why](../reference/troubleshooting.md#setup).
     - In a Codespace, **could not open automatically** next to the links is normal. Copy the links into your shift log.
 
@@ -235,7 +250,7 @@ STEP 1/6  Checking capacity and agent prerequisites
 STEP 2/6  Waiting for resource providers
 STEP 3/6  Reconciling infrastructure in the same resource group
           Still working: Azure is creating your environment. Waited 4:28 so far;
-          this step usually takes 8 to 11 minutes in total.
+          this step usually takes 8 to 14 minutes in total.
 STEP 4/6  Deploying the application and starting load
 STEP 5/6  Enabling HTTPS on the gateway domain
 STEP 6/6  Validating the environment

@@ -15,6 +15,16 @@ mh_phead:
 
     **Fix:** check `az account show` shows your subscription. Ask your facilitator about access, policy or quota.
 
+??? question "Setup says the template did not compile, with an error that starts with BCP"
+    **Why:** your Bicep tool is too old. Bicep builds the Azure template. Azure CLI installs it once and never updates it. Version `0.36.1` and older cannot read the lab template. Nothing was created.
+
+    **Fix:** run `az bicep upgrade`, then `az bicep version`, which must print `0.36.177` or newer. Then run the same command again. If you have an old copy of the lab, get the latest lab files with `git pull` first.
+
+??? question "Setup says a feature “did not register within five minutes”"
+    **Why:** older lab files waited for one Azure feature, `Microsoft.Network/AllowBringYourOwnPublicIpAddress`, and stopped if your subscription could not switch it on. Most subscriptions do not need it.
+
+    **Fix:** get the latest lab files with `git pull`, then run the same command again. Setup now carries on without the feature. If a later step says a feature is missing, send your facilitator that message. It holds the two commands they need to run for you.
+
 ??? question "Setup stops with no output near the end"
     **Why:** an older Azure CLI waited for you to approve installing an extension, and the prompt was hidden. Current setup installs the extensions it needs, by itself, before it starts.
 

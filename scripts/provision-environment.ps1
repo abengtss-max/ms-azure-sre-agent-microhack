@@ -138,6 +138,11 @@ foreach ($tool in @("az", "kubectl", "helm")) {
     }
 }
 
+# Before any provider is registered or anything is created: an old Bicep tool fails later with BCP120.
+$bicep = Test-AetherionBicepVersion
+if ($bicep.State -eq 'Old') { throw $bicep.Detail }
+Write-Host "Bicep          : $(if ($bicep.Version) { $bicep.Version } else { 'not installed yet (Azure CLI adds it when needed)' })" -ForegroundColor Gray
+
 if ($SubscriptionId) {
     az account set --subscription $SubscriptionId
     Assert-AetherionCommand -ExitCode $LASTEXITCODE -Operation 'Selecting the assigned subscription'
@@ -230,7 +235,7 @@ if (-not $SkipProviders -and -not $PreflightOnly) {
     try { $providerPlan = Start-AetherionProviderRegistration -SubscriptionId $SubscriptionId }
     catch {
         $providerKind = if ($_.Exception.Message -match 'AETHERION-PROVIDER\[(?<k>\w+)\]') { $Matches.k } else { 'Other' }
-        throw "$(Get-AetherionFailureAdvice -Kind $providerKind)`n$($_.Exception.Message)"
+        throw "$(Get-AetherionFailureAdvice -Kind $providerKind -SubscriptionId $SubscriptionId)`n$($_.Exception.Message)"
     }
     Add-AetherionTiming 'Resource providers: ask Azure to register them' ((Get-Date) - $stage).TotalSeconds "$($providerPlan.Requested.Count) requested, $($providerPlan.AlreadyRegistered) already registered"
 }
@@ -503,7 +508,7 @@ catch {
     if ($failure.Exception.Message -match 'AETHERION-NETWORK') { $failureKind = [pscustomobject]@{ Kind = 'Network'; Code = '' } }
     if ($failureKind.Kind -notlike 'Capacity*') {
         Write-AetherionProvisionLog 'failure' @{ kind = $failureKind.Kind; recovery = $failureKind.Recovery; step = $script:stepName }
-        Write-Host (Get-AetherionFailureAdvice -Kind $failureKind.Kind) -ForegroundColor Yellow
+        Write-Host (Get-AetherionFailureAdvice -Kind $failureKind.Kind -Feature "$($failureKind.Feature)" -SubscriptionId $SubscriptionId) -ForegroundColor Yellow
     }
     Close-Step
     Show-AetherionTimings
